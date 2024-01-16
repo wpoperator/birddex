@@ -15,7 +15,7 @@ I made the following changes:
 
 For these frontend changes, please follow the below steps to ensure my code works:
 
-1. localhost:3000 (or the initial page your test starts on)
+1. localhost:5173
 2. click X button
 
    before: X was broken

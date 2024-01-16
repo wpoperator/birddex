@@ -1,12 +1,14 @@
-### Description:
+## Hack Reactor SJP Oct 2023: Birddex by Canarydevs 
 
-This section is a high level overview of what this task includes i.e. a user story.
+### Story:
+
+As a [user] i can [do something].
 
 ### Acceptance Criteria:
 
-- [ ] As a new user, I can enter my email and password into a form on the frontend
-- [ ] This sends a request to the backend which creates a row in the DB
-- [ ] A 200 response is sent to the frontend and the user is redirected to their dashboard (a page only visible when logged in)
+- [ ] As a new [user], I can [enter my email and password into a form on the frontend]
+- [ ] This sends a [request to the backend which creates a row in the DB]
+- [ ] [A 200 response is sent to the frontend and the user is redirected to their dashboard (a page only visible when logged in)]
 
 ### Definition of Done:
 
