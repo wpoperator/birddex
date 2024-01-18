@@ -36,7 +36,7 @@ function App() {
             <Nav />
             <div className="container">
                 <Routes>
-                    <Route path="" element={<Landing />} />
+                    <Route path="/" element={<Landing />} />
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/birds" element={<Birds />} />
                 </Routes>
