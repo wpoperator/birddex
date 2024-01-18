@@ -2,8 +2,6 @@
 ***
 ### Week 14
 
-***
-
 #### Day 3 - Date: 01/17/2024
 
 ##### Tasks/Issues:

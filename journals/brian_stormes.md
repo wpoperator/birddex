@@ -3,22 +3,21 @@
 ### Week 14
 
 ***
-
 #### Day 3 - Date: 01/17/2024
 
 ##### Tasks/Issues:
--Get method for UsersRepo
+- Get method for UsersRepo
 
 ##### Progress:
--Complete
+- Complete
 
 ##### Next Steps:
--Finish Auth
+- Finish Auth
 
 ##### Blockers:
--N/A
-***
+- N/A
 
+***
 #### Day 2 - Date: 01/16/2024
 
 ##### Tasks/Issues:
