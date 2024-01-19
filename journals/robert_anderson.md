@@ -1,7 +1,44 @@
----
+### Week 14
+
+#### Day 5 - Date: 01/19/2024
+
+##### Tasks/Issues:
+
+-   Create Nav react component, persists across all pages for SPA feel.
+
+##### Progress:
+
+-   Draft Nav component built
+-   Reorganized component and route folders for Vite
+
+##### Next Steps:
+
+-   Finish frontend auth
+
+##### Blockers:
+
+-   Redirection after authentication and protected routes
+
 ---
 
-### Week 14
+#### Day 4 - Date: 01/18/2024
+
+##### Tasks/Issues:
+
+-   Mob programmed getting vite to work and started
+    login component
+
+##### Progress:
+
+-   Vite is working
+
+##### Next Steps:
+
+-   Start frontend auth
+
+##### Blockers:
+
+-   React errors
 
 ---
 
@@ -9,7 +46,7 @@
 
 ##### Tasks/Issues:
 
--   Create auth file
+-   Created auth file for jwtdown implementation
 
 ##### Progress:
 
@@ -22,7 +59,9 @@
 
 ##### Blockers:
 
--   ***
+-
+
+---
 
 #### Day 2 - Date: 01/16/2024
 
@@ -42,6 +81,4 @@
 
 ##### Blockers:
 
--   ***
-
-    ***
+-
