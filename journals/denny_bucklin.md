@@ -31,11 +31,15 @@ I didn't get any coding in yesterday, but we should be able to start pairing tod
 
 ##### Progress:
 
-Something
+I added login and signup logic to the landing page today. We still need to handle errors and perform redirects.
+
+We divvied up some of the outstanding issues. I created an issue to complete error handling.
+
+_I was able to use simple if/else logic to provide a single function to sign in or sign up. I discovered that the POST /token api doesn't take a json, its a `x-www-form-urlencoded`, so we'll need to update the README._
 
 ##### Next Steps:
 
-Something else
+Complete redirects and move on.
 
 ##### Blockers:
 
