@@ -1,172 +1,659 @@
-# Module3 Project Gamma
+***
+# :baby_chick: :bird: :rooster: :parrot: :owl: :swan: :eagle: :duck: :turkey:
+# Bird Dex
+# :dove: :peacock: :penguin: :chicken: :poultry_leg: :feather: :dodo:
 
-## Getting started
+## Team:
 
-You have a project repository, now what? The next section
-lists all of the deliverables that are due at the end of the
-week. Below is some guidance for getting started on the
-tasks for this week.
+- **Robert Anderson - Team Lead - Point of contact for Galvanize staff, Tracker Admin**
+- **Brian Stormes - Design Lead - Theming + GHI Design, Approves styles used by the team**
+- **Denny Bucklin - Backend Lead - Developing API+Model Architecture, verifies SOP's before team pushes**
+- **Phil Bunker - Docs Lead - Establish Docs formatting SOP, approve Docs from team**
 
-## Install Extensions
+***
+### Index
+[Getting Started](#getting-started-hatching_chick)
+[Design](#design)
+[Database Schemas](#database-schemas)
+[Local API Descriptions](#local-api-descriptions)
+[Third-Party API's](#third-party-apis)
 
--   Prettier: <https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode>
--   Black Formatter: <https://marketplace.visualstudio.com/items?itemName=ms-python.black-formatter>
+***
+***
+## Getting Started :hatching_chick:
+[Top](#index)
 
-## Deliverables
+**Make sure you have Docker, Git, and Node.js 18.2 or above**
 
--   [ ] Wire-frame diagrams
--   [ ] API documentation
--   [ ] Project is deployed to Caprover (BE, DB) & GitLab-pages (FE)
--   [ ] GitLab issue board is setup and in use (or project management tool of choice)
--   [ ] Journals
+<!-- TODO: Incomplete -->
 
-## Project layout
+1. Fork this repository
+2. Clone the forked repository onto your local computer:
 
-The layout of the project is just like all of the projects
-you did with `docker-compose` in module #2. You will create
-a directory in the root of the repository for each service
-that you add to your project just like those previous
-projects were setup.
-
-### Directories
-
-Several directories have been added to your project. The
-directories `docs` and `journals` are places for you and
-your team-mates to, respectively, put any documentation
-about your project that you create and to put your
-project-journal entries. See the _README.md_ file in each
-directory for more info.
-
-The other directories, `ghi` and `api`, are services, that
-you can start building off of.
-
-Inside of `ghi` is a minimal React app that has an "under construction" page.
-This app is written using the [Vite](https://vitejs.dev/) bundler. The example
-code is also using [jsdoc](https://jsdoc.app/) to provide type hints for
-JavaScript. You are not required to use JSDoc yourself, and you will be removing
-these examples and providing your own code for `App.jsx`
-
-Inside of `api` is a minimal FastAPI application.
-"Where are all the files?" you might ask? Well, the
-`main.py` file is the whole thing, and go take look inside
-of it... There's not even much in there..., hmm? That is
-FastAPI, we'll learn more about it in the coming days. Can
-you figure out what this little web-application does even
-though you haven't learned about FastAPI yet?
-
-Also in `api` is a directory for your migrations.
-If you choose to use PostgreSQL, then you'll want to use
-migrations to control your database. Unlike Django, where
-migrations were automatically created for you, you'll write
-yours by hand using DDL. Don't worry about not knowing what
-DDL means; we have you covered. There's a sample migration
-in there that creates two tables so you can see what they
-look like.
-
-The Dockerfile and Dockerfile.dev run your migrations
-for you automatically.
-
-### Installing python dependencies locally
-
-In order for VSCode's built in code completion and intelligence to
-work correctly, it needs the dependencies from the requirements.txt file
-installed. We do this inside docker, but not in the workspace.
-
-So we need to create a virtual environment and pip install the requirements.
-
-From inside the `api` folder:
-
-```bash
-python -m venv .venv
+```
+git clone https://gitlab.com/canarydevs/birddex.git
 ```
 
-Then activate the virtual environment
+3. Build and run the project using Docker with these commands:
 
-```bash
-source .venv/bin/activate
+```
+docker volume create beta-data
+docker-compose build
+docker-compose up
 ```
 
-And finally install the dependencies
+- After running these commands, make sure all of your Docker containers are running
+- View the project in the browser: http://localhost:5173/
 
-```bash
-pip install -r requirements.txt
+***
+***
+
+## Design
+[Top](#index)
+
+***
+### Description
+
+This bird watching app comprises three main pages:
+
+The landing page serves as a gateway for users to sign up or sign in and a carousel of birds found on the Nuthatch API along with species information.
+
+Once logged in, the dashboard features two carousels – one showcasing birds known to the Nuthatch API, and the other displaying birds with local sightings. The dashboard also includes a list of all bird sightings made by the user.
+
+The "All Birds" page presents a grid of all bird species within the app, visually highlighting those observed. Users can access a list of their observations by selecting a specific bird. A "Add Sighting" button is available on each image to allow the User to record a sighting via a popup modal. When adding a sighting, users have the option to indicate the location and provide an image.
+
+With a focus on simplicity, the app aims to enhance your bird watching experience by efficiently organizing sightings and providing valuable species information.
+
+***
+### Front End Wireframe
+![Front End Wireframe](docs/Wireframe.png)
+
+***
+### Project Diagram
+![Project Diagram](docs/Project-Diagram.png)
+
+***
+### Entity Relationship Diagram
+![Entity Relationship Diagram](docs/Entity-Relationship-Diagram.png)
+
+***
+### Definition of Terms
+
+#### User
+Stored as a record in the `users` table. User is expected to use their email address as their login name, which has a Unique constraint to prevent duplicate usernames. First name, last name and location are recorded on user sign up. Geocoding is performed on user creation to record latitude and longitude for the user for the "Nearby Sightings" feature utilizing the eBirds API.
+
+#### Bird
+Each bird is a record in the `birds` table, pulled via a poller from the Nuthatch API. Each record includes: common name, scientific name, and conservation status.
+
+#### Sighting
+A sighting is a recorded observation of a bird, with details such as date, location, and bird type, referencing the `birds` table for additional information. A user may have many sightings, and a bird may have many sightings.
+
+#### Image
+Images are stored as records in the `images` table. An image can reference either a bird from the `birds` table (Nuthatch) or a recorded sighting via the `sightings` table. A sighting may have many images, and a bird may have many images.
+
+***
+***
+
+## Database Schemas
+[Top](#index)
+
+###### Users
+```
+    CREATE TABLE users (
+        id SERIAL PRIMARY KEY NOT NULL,
+        email VARCHAR(100) NOT NULL UNIQUE,
+        hash_password VARCHAR(100) NOT NULL,
+        first_name VARCHAR(100) NOT NULL,
+        last_name VARCHAR(100) NOT NULL,
+        location VARCHAR(100) NOT NULL,
+        lat FLOAT NOT NULL,
+        lng FLOAT NOT NULL
+    )
+```
+###### Images
+```
+    CREATE TABLE images (
+        id SERIAL PRIMARY KEY NOT NULL,
+        image VARCHAR(300),
+        bird INTEGER REFERENCES birds(id) NOT NULL,
+        sighting INTEGER REFERENCES sightings(id) NOT NULL
+    )
+```
+###### Birds
+```
+    CREATE TABLE birds (
+        id SERIAL PRIMARY KEY NOT NULL,
+        common_name VARCHAR(100) NOT NULL,
+        sci_name VARCHAR(100) NOT NULL,
+        conservation_status VARCHAR(100) NOT NULL
+    )
+```
+###### Sightings
+```
+    CREATE TABLE sightings (
+        id SERIAL PRIMARY KEY NOT NULL,
+        date DATE NOT NULL,
+        lat FLOAT NOT NULL,
+        lng FLOAT NOT NULL,
+        bird INTEGER REFERENCES birds(id) NOT NULL,
+        user_id INTEGER REFERENCES users(id) NOT NULL
+    )
 ```
 
-Then make sure the venv is selected in VSCode by checking the lower right of the
-VSCode status bar
+***
+***
 
-### Other files
+## Local API Descriptions:
+[Top](#index)
 
-The following project files have been created as a minimal
-starting point. Please follow the guidance for each one for
-a most successful project.
+### User interactions:
 
--   `docker-compose.yaml`: there isn't much in here, just a
-    **really** simple UI and FastAPI service. Add services
-    (like a database) to this file as you did with previous
-    projects in module #2.
--   `.gitlab-ci.yml`: This is your "ci/cd" file where you will
-    configure automated unit tests, code quality checks, and
-    the building and deployment of your production system.
-    Currently, all it does is deploy an "under construction"
-    page to your production UI on GitLab and a sample backend
-    to CapRover. We will learn much more about this file.
--   `.gitignore`: This is a file that prevents unwanted files
-    from getting added to your repository, files like
-    `pyc` files, `__pycache__`, etc. We've set it up so that
-    it has a good default configuration for Python projects.
--   `.env.sample`: This file is a template to copy when
-    creating environment variables for your team. Create a
-    copy called `.env` and put your own passwords in here
-    without fear of it being committed to git (see `.env`
-    listed in `.gitignore`). You can also put team related
-    environment variables in here, things like api and signing
-    keys that shouldn't be committed; these should be
-    duplicated in your deployed environments.
+### Authentication:
 
-## How to complete the initial deploy
+Birddex uses a PostgreSQL relational database. The backend communicates with the database through a pscyopg connection.
 
-There will be further guidance on completing the initial
-deployment, but it just consists of these steps:
+| Action                         | Method | URL                                            |
+| -                              | :-:    | -                                              |
+| Create User                    | POST   | `/api/users`                                   |
+| Login                          | POST   | `/token`                                       |
+| Check User Status              | GET    | `/token`                                       |
+| Logout                         | DELETE | `/token`                                       |
 
-### Setup GitLab repo/project
+##### Create User:
 
--   make sure this project is in a group. If it isn't, stop
-    now and move it to a GitLab group
--   remove the fork relationship: In GitLab go to:
+To create a user ...
 
-    Settings -> General -> Advanced -> Remove fork relationship
+```
+URL: /api/users/
+Method: POST
+```
+```json
+{
+  "email": "string",
+  "password": "string",
+  "first_name": "string",
+  "last_name": "string",
+  "location": "string"
+}
+```
+```json
+{
+  "access_token": "string",
+  "token_type": "Bearer",
+  "user": {
+    "id": 0,
+    "email": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "location": "string",
+    "lat": 0,
+    "lng": 0
+  }
+}
+```
 
--   add these GitLab CI/CD variables:
-    -   PUBLIC_URL : this is your gitlab pages URL
-    -   VITE_APP_API_HOST: enter "blank" for now
+#### User Interactions Diagram
 
-#### Your GitLab pages URL
+![Birddex Users Diagram](docs\birddex-user-diagram.png)
 
-You can't find this in GitLab until after you've done a deploy
-but you can figure it out yourself from your GitLab project URL.
+#### Check user status
 
-If this is your project URL
+```
+URL: /token
+Method: POST
+```
+```json
+{
+  "email": "string",
+  "password": "string"
+}
+```
+###### Example Response
+```json
+{
+  "access_token": "string",
+  "token_type": "Bearer"
+}
+```
+##### Check User Status:
 
-https://gitlab.com/GROUP_NAME/PROJECT_NAME
+To check a User status ...
 
-then your GitLab pages URL will be
+```
+URL: /token
+Method: GET
+```
 
-https://GROUP_NAME.gitlab.io/PROJECT_NAME
+###### Example Response
+Returns null if no user, or:
+```json
+{
+  "access_token": "string",
+  "token_type": "Bearer",
+  "user": {
+    "id": 0,
+    "email": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "location": "string",
+    "lat": 0,
+    "lng": 0
+  }
+}
+```
 
-### Initialize CapRover
+##### User Logout:
 
-1. Attain IP address and domain from an instructor
-1. Follow the steps in the CD Cookbook in Learn.
+To logout a user ...
 
-### Update GitLab CI/CD variables
+```
+URL: /token
+Method: DELETE
+```
 
-Copy the service URL for your CapRover service and then paste
-that into the value for the REACT_APP_API_HOST CI/CD variable
-in GitLab.
+###### Example Response
+```json
+{
+  "success": true
+}
+```
 
-### Deploy it
+***
+### Sightings:
 
-Merge a change into main to kick off the initial deploy. Once the build pipeline
-finishes you should be able to see an "under construction" page on your GitLab
-pages site.
+| Action                         | Method | URL                                            |
+| -                              | :-:    | -                                              |
+| Create Sighting                | POST   | `/api/users/{user_id}/sightings`               |
+| List Sightings                 | GET    | `/api/users/{user_id}/sightings`               |
+| Show Sighting                  | GET    | `/api/users/{user_id}/sightings/{id}`          |
+| Update Sightings               | PUT    | `/api/users/{user_id}/sightings/{id}`          |
+| Delete Sighting                | DELETE | `/api/users/{user_id}/sightings/{id}`          |
+
+##### Create sighting:
+
+To create a sighting for a user ...
+
+```
+URL: /api/users/{user_id}/sightings/
+Method: POST
+```
+
+###### Example Response
+```json
+{
+  "success": true
+}
+```
+
+##### List Sightings:
+
+To list all sightings for a user ...
+
+```
+URL: /api/users/{user_id}/sightings/
+Method: GET
+```
+
+###### Example Response
+```json
+{
+  "sightings": [
+    {
+      "id": 4,
+      "date": "2024-01-12T15:30:00Z",
+      "location": "Houston, TX",
+      "bird": {
+        "common_name": "Black-bellied Whistling-Duck",  // From `birds`
+        "sciName": "Dendrocygna autumnalis",
+        "images": [                                     // From `images`
+          "https://images.unsplash.com/photo-1643650997626-0124dbb98261",
+          "https://images.unsplash.com/photo-1644610901347-b05ec91bb9b2",
+          "https://images.unsplash.com/photo-1641995171363-9bc67bfb1b7c"
+        ]
+      }
+    }
+  ]
+}
+```
+
+##### Show Sightings:
+
+To show a sighting for a user ...
+
+```
+URL: /api/users/{user_id}/sightings/{id}/
+Method: GET
+```
+
+###### Example Response
+```json
+{
+  "id": int,
+  "image": string, // get image from images db
+  "date": date,
+  "lat": float,
+  "lng": float,
+  "bird": int,   // birds Foreign Key
+  "user_id": int // users Foreign Key
+}
+```
+
+##### Update sighting:
+
+To update a sighting for a user ...
+
+```
+URL: /api/users/{user_id}/sightings/{id}/
+Method: PUT
+```
+
+###### Example Response
+```json
+{
+  ...
+}
+```
+
+##### Delete sighting:
+
+To delete a sighting for a user ...
+
+```
+URL: /api/users/{user_id}/sightings/{id}/
+Method: DELETE
+```
+
+###### Example Response
+```json
+{
+  ...
+}
+```
+
+***
+
+### Birds:
+
+| Action                         | Method | URL                                            |
+| -                              | :-:    | -                                              |
+| Create Bird                    | POST   | `/api/birds`                                   |
+| List Birds                     | GET    | `/api/birds`                                   |
+| Update Bird                    | PUT    | `/api/birds/{id}`                              |
+| Delete Bird                    | DELETE | `/api/birds/{id}`                              |
+
+##### Create Bird:
+
+To create a bird ...
+
+```
+URL: /api/birds/
+Method: POST
+```
+
+```json
+{
+  ...
+}
+```
+
+##### List Birds:
+
+To list all birds ...
+
+```
+URL: /api/birds/
+Method: GET
+```
+
+```json
+{
+  ...
+}
+```
+
+##### Update Bird:
+
+To update a bird ...
+
+```
+URL: /api/birds/{id}/
+Method: POST
+```
+
+```json
+{
+  ...
+}
+```
+
+##### Create Bird:
+
+To create a bird ...
+
+```
+URL: /api/birds/{id}/
+Method: POST
+```
+
+```json
+{
+  ...
+}
+```
+
+***
+***
+
+## Third-Party API's
+[Top](#index)
+
+***
+
+### eBirds
+
+Used to get recent user-submitted bird sightings in the region or by User's latitude and longitude.
+
+```Recent observations in a region (eg. region_code: "US")```
+```
+URL: https://api.ebird.org/v2/data/obs/{region_code}/recent/
+Method: GET
+Header: "X-eBirdApiToken": "{key}"
+```
+
+```json
+{
+  "back": 1-30             // default: 14; The number of days back to fetch observations.
+  "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
+  "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
+}
+```
+
+```Recent nearby observations```
+```
+URL: https://api.ebird.org/v2/data/obs/geo/recent/
+Method: GET
+```
+
+```json
+{
+  "back": 1-30             // default: 14; The number of days back to fetch observations.
+  "dist": 0 - 50           // default: 25; The search radius from the given position, in kilometers.
+  "lat": -90 - 90          // Required. Latitude to 2 decimal places.
+  "lng": -180 - 180        // Required. Longitude to 2 decimal places.
+  "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
+  "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
+}
+```
+
+###### Example Result:
+```json
+[
+  {
+    "speciesCode": "domgoo1",
+    "comName": "Domestic goose sp. (Domestic type)",
+    "sciName": "Anser sp. (Domestic type)",
+    "locId": "L99381",
+    "locName": "Stewart Park",
+    "obsDt": "2017-08-23 08:14",
+    "howMany": 2,
+    "lat": 42.4613413,
+    "lng": -76.5054578,
+    "obsValid": true,
+    "obsReviewed": false,
+    "locationPrivate": false
+  },
+  {
+    "speciesCode": "cangoo",
+    "comName": "Canada Goose",
+    "sciName": "Branta canadensis",
+    "locId": "L1150539",
+    "locName": "Hanshaw Rd. fields",
+    "obsDt": "2017-08-23 20:05",
+    "howMany": 30,
+    "lat": 42.4663513,
+    "lng": -76.4531064,
+    "obsValid": true,
+    "obsReviewed": false,
+    "locationPrivate": false
+  }
+]
+```
+### Nuthatch
+
+Queried on a poller to build local ```Birds``` table.  Used to provide bird information: Scientific name, common name, wingspan, and home region.  Poller will only query for results where ```hasImg``` is ```true```.  ```pageSize``` is limited to 100.
+
+| Action                         | Method | URL                                            |
+| -                              | :-:    | -                                              |
+| List Birds                     | GET    | `https://nuthatch.lastelm.software/v2/birds`   |
+
+```
+URL: https://nuthatch.lastelm.software/v2/birds/
+Method: GET
+Header:
+  "accept": "application/json"
+  "API-key": {key}
+```
+
+###### Example Query Parameters:
+```json
+{
+  "page": 1,
+  "pageSize": 100,
+  "hasImg": true,
+  "operator": "AND"
+}
+```
+
+###### Example Response:
+```json
+{
+  "entities": [
+    {
+      "images": [
+        "https://images.unsplash.com/photo-1643650997626-0124dbb98261",
+        "https://images.unsplash.com/photo-1644610901347-b05ec91bb9b2",
+        "https://images.unsplash.com/photo-1641995171363-9bc67bfb1b7c"
+      ],
+      "lengthMin": "47",
+      "lengthMax": "51",
+      "name": "Black-bellied Whistling-Duck",
+      "id": 1,
+      "sciName": "Dendrocygna autumnalis",
+      "region": [
+        "North America"
+      ],
+      "family": "Anatidae",
+      "order": "Anseriformes",
+      "status": "Low Concern"
+    },
+    {
+      "images": [
+        "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
+        "https://images.unsplash.com/photo-1663238039107-87c35fbaee67"
+      ],
+      "lengthMin": "69",
+      "lengthMax": "83",
+      "name": "Snow Goose",
+      "id": 4,
+      "sciName": "Anser caerulescens",
+      "region": [
+        "North America"
+      ],
+      "family": "Anatidae",
+      "order": "Anseriformes",
+      "status": "Low Concern"
+    }
+  ]
+}
+```
+***
+### Google Geocoding
+
+
+| Action                         | Method | URL                                                  |
+| -                              | :-:    | -                                                    |
+| Get Geocode                    | GET    | `https://maps.googleapis.com/maps/api/geocode/json`  |
+
+```
+URL: https://maps.googleapis.com/maps/api/geocode/json/
+Method: GET
+Header:
+  "address": "string"
+  "api-key": {key}
+```
+
+###### Example Query Parameters:
+```json
+```
+
+###### Example Response:
+```json
+```
+
+### (Stretch Goal) Bird Classifier
+
+Used to give bird classification prediction based on user uploaded photo to fascilitate bird selection process when adding a sighting.
+
+```
+URL: https://bird-classifier.p.rapidapi.com/BirdClassifier/prediction
+Method: POST
+Header:
+  "Content-Type": "multipart/form-data",
+  "x-rapidapi-host": "bird-classifier.p.rapidapi.com"
+  "x-rapidapi-key": "{key}"
+```
+###### Example Query Parameters:
+```json
+{
+  "results": 5,
+  "image": "Base64-encoded binary image data"
+}
+```
+###### Example Response:
+```json
+[
+  {
+    "scientificName": "Sialia sialis",
+    "probability": 0.8156863
+  },
+  {
+    "scientificName": "Sialia mexicana",
+    "probability": 0.003921569
+  },
+  {
+    "scientificName": "Haemorhous cassinii",
+    "probability": 0
+  },
+  {
+    "scientificName": "Aramus guarauna",
+    "probability": 0
+  },
+  {
+    "scientificName": "Rupornis magnirostris",
+    "probability": 0
+  }
+]
+```
+
+***
+***
