@@ -25,7 +25,7 @@ export const SignUpContainer = styled.div`
     opacity: 0;
     z-index: 1;
     ${(props) =>
-        props.signin !== true ? `transform: translateX(100%);
+        props.$signin !== true ? `transform: translateX(100%);
     opacity: 1;
     z-index: 5;
   `: null}
@@ -40,7 +40,7 @@ export const SignInContainer = styled.div`
     width: 50%;
     z-index: 2;
     ${(props) =>
-        props.signin !== true ? `transform: translateX(100%);` : null}
+        props.$signin !== true ? `transform: translateX(100%);` : null}
 `
 
 export const Form = styled.form`
@@ -106,7 +106,7 @@ export const OverlayContainer = styled.div`
     transition: transform 0.6s ease-in-out;
     z-index: 100;
     ${(props) =>
-        props.signin !== true ? `transform: translateX(-100%);` : null}
+        props.$signin !== true ? `transform: translateX(-100%);` : null}
 `
 
 export const Overlay = styled.div`
@@ -124,7 +124,7 @@ export const Overlay = styled.div`
     transform: translateX(0);
     transition: transform 0.6s ease-in-out;
     ${(props) =>
-        props.signin !== true ? `transform: translateX(50%);` : null}
+        props.$signin !== true ? `transform: translateX(50%);` : null}
 `
 
 export const OverlayPanel = styled.div`
@@ -143,15 +143,29 @@ export const OverlayPanel = styled.div`
 `
 
 export const LeftOverlayPanel = styled(OverlayPanel)`
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 40px 0;
+    text-align: center;
     transform: translateX(-20%);
-    ${(props) => (props.signin !== true ? `transform: translateX(0);` : null)}
+    ${(props) => (props.$signin !== true ? `transform: translateX(0);` : null)}
 `
 
 export const RightOverlayPanel = styled(OverlayPanel)`
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 40px 0;
+    text-align: center;
     right: 0;
     transform: translateX(0);
     ${(props) =>
-        props.signin !== true ? `transform: translateX(20%);` : null}
+        props.$signin !== true ? `transform: translateX(20%);` : null}
 `
 
 export const Paragraph = styled.p`
