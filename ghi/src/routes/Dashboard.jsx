@@ -1,3 +1,5 @@
+import Carousel from "../Components/Carousel"
+
 function Dashboard() {
     const logout = async () => {
         const url = 'http://localhost:8000/token'
@@ -29,9 +31,29 @@ function Dashboard() {
         }
     }
 
+    const birds = [
+        {
+            id: 1,
+            common_name: "Blue jay",
+            image: "",
+            description: "",
+            scientific_name: "",
+            region: "",
+            status: ""
+        },
+        {
+            id: 2,
+            common_name: "Eagle",
+            image: "",
+            description: "",
+            scientific_name: "",
+            region: "",
+            status: ""
+        }
+    ]
     return (
-        <div>
-            <button onClick={logout}>Logout</button>
+        <div style={{ marginTop: '30px', marginBottom: '90px' }}>
+            <Carousel cards={birds}/>
         </div>
     )
 }
