@@ -2,11 +2,11 @@ import React from 'react';
 import * as Components from './LandingComp.jsx';
 
 function Landing() {
-    const [signIn, toggle] = React.useState(true)
+    const [signIn, toggle] = React.useState(1)
     return (
         <Components.CenteredContainer>
             <Components.Container>
-                <Components.SignUpContainer $signin={signIn}>
+                <Components.SignUpContainer signin={signIn}>
                     <Components.Form>
                         <Components.Title>Join Us</Components.Title>
                         <Components.Input
@@ -23,7 +23,7 @@ function Landing() {
                     </Components.Form>
                 </Components.SignUpContainer>
 
-                <Components.SignInContainer $signin={signIn}>
+                <Components.SignInContainer signin={signIn}>
                     <Components.Form>
                         <Components.Title>Sign in</Components.Title>
                         <Components.Input type="email" placeholder="Email" />
@@ -38,9 +38,9 @@ function Landing() {
                     </Components.Form>
                 </Components.SignInContainer>
 
-                <Components.OverlayContainer $signin={signIn}>
-                    <Components.Overlay $signin={signIn}>
-                        <Components.LeftOverlayPanel $signin={signIn}>
+                <Components.OverlayContainer signin={signIn}>
+                    <Components.Overlay signin={signIn}>
+                        <Components.LeftOverlayPanel signin={signIn}>
                             <Components.Title>
                                 Birds! Birds! Everywhere!
                             </Components.Title>
@@ -54,7 +54,7 @@ function Landing() {
                             </Components.GhostButton>
                         </Components.LeftOverlayPanel>
 
-                        <Components.RightOverlayPanel $signin={signIn}>
+                        <Components.RightOverlayPanel signin={signIn}>
                             <Components.Title>
                                 Start birding today!
                             </Components.Title>
