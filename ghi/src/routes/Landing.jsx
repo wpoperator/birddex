@@ -1,66 +1,63 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react'
+import { useNavigate } from 'react-router-dom'
 
-import * as Components from './LandingComp.jsx';
+import * as Components from '../Components/LandingComp.jsx'
 
 const defaultUserInfo = {
-    'first_name': "",
-    'last_name': "",
-    'email': "",
-    'password': "",
-    'location': ""
+    first_name: '',
+    last_name: '',
+    email: '',
+    password: '',
+    location: '',
 }
 
 function Landing() {
     const [signIn, toggle] = React.useState(true)
-    const [userInfo, setUserInfo] = React.useState(defaultUserInfo);
+    const [userInfo, setUserInfo] = React.useState(defaultUserInfo)
 
     // TODO GET /token, respond accordingly.
-    
+
     const reset = () => {
         toggle(!signIn)
         setUserInfo(defaultUserInfo)
     }
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
+        e.preventDefault()
 
         let url
-        if (e.target.name === "signInForm") {
-            url = "http://localhost:8000/token";
+        if (e.target.name === 'signInForm') {
+            url = 'http://localhost:8000/token'
         } else {
             url = 'http://localhost:8000/api/users'
         }
 
         let fetchConfig
-        if (e.target.name === "signInForm") {
+        if (e.target.name === 'signInForm') {
             fetchConfig = {
-                method:"post",
-                body: new URLSearchParams(
-                    {
-                        "username": userInfo.email,
-                        "password": userInfo.password
-                    }
-                ),
+                method: 'post',
+                body: new URLSearchParams({
+                    username: userInfo.email,
+                    password: userInfo.password,
+                }),
                 headers: {
-                    'Content-Type':'application/x-www-form-urlencoded'
+                    'Content-Type': 'application/x-www-form-urlencoded',
                 },
-            };
-
+            }
         } else {
             fetchConfig = {
-                method:"post",
-                body:JSON.stringify(userInfo),
+                method: 'post',
+                body: JSON.stringify(userInfo),
                 headers: {
-                    'Content-Type':'application/json',
+                    'Content-Type': 'application/json',
                 },
-            };
+            }
         }
 
         try {
             const response = await fetch(url, fetchConfig)
 
-            if (response.ok){
+            if (response.ok) {
                 // TODO switch to Dashboard on success
                 setUserInfo(defaultUserInfo)
             } else {
@@ -74,14 +71,14 @@ function Landing() {
             // setErr(
             //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
             // );
-            console.log("Failed to fetch at Users API: " + e)
+            console.log('Failed to fetch at Users API: ' + e)
         }
     }
 
     const handleChange = (e) => {
         setUserInfo({
             ...userInfo,
-            [e.target.name]: e.target.value
+            [e.target.name]: e.target.value,
         })
     }
 
@@ -122,7 +119,7 @@ function Landing() {
                         <Components.Input
                             type="password"
                             placeholder="Password"
-                            name='password'
+                            name="password"
                             value={userInfo.password}
                             onChange={handleChange}
                         />
@@ -136,14 +133,14 @@ function Landing() {
                         <Components.Input
                             type="email"
                             placeholder="Email"
-                            name='email'
+                            name="email"
                             value={userInfo.email}
                             onChange={handleChange}
                         />
                         <Components.Input
                             type="password"
                             placeholder="Password"
-                            name='password'
+                            name="password"
                             value={userInfo.password}
                             onChange={handleChange}
                         />
@@ -163,9 +160,7 @@ function Landing() {
                             <Components.Paragraph>
                                 Back to birding
                             </Components.Paragraph>
-                            <Components.GhostButton
-                                onClick={reset}
-                            >
+                            <Components.GhostButton onClick={reset}>
                                 Sign In
                             </Components.GhostButton>
                         </Components.LeftOverlayPanel>
@@ -178,9 +173,7 @@ function Landing() {
                                 Sign up and begin your birding journey with our
                                 growing community.
                             </Components.Paragraph>
-                            <Components.GhostButton
-                                onClick={reset}
-                            >
+                            <Components.GhostButton onClick={reset}>
                                 Sigin Up
                             </Components.GhostButton>
                         </Components.RightOverlayPanel>
@@ -191,4 +184,4 @@ function Landing() {
     )
 }
 
-export default Landing;
+export default Landing

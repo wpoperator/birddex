@@ -1,15 +1,14 @@
 // This makes VSCode check types as if you are using TypeScript
 //@ts-check
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import ErrorNotification from './Components/ErrorNotification'
 import Construct from './Components/Construct'
 import './App.css'
-import Nav from './Components/Nav.jsx';
-import Landing from './Components/Landing.jsx';
-import Dashboard from './Components/Dashboard.jsx';
-import Birds from './Components/Birds.jsx';
-
+import Nav from './Components/Nav.jsx'
+import Landing from './routes/Landing.jsx'
+import Dashboard from './routes/Dashboard.jsx'
+import Birds from './routes/Birds.jsx'
 
 // All your environment variables in vite are in this object
 console.table(import.meta.env)
@@ -30,7 +29,6 @@ if (!API_HOST) {
  * @returns {React.ReactNode}
  */
 function App() {
-
     return (
         <BrowserRouter>
             <Nav />

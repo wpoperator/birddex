@@ -4,7 +4,6 @@ export const CenteredContainer = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100vh;
 `
 export const Container = styled.div`
     background-color: #fff;
@@ -25,10 +24,12 @@ export const SignUpContainer = styled.div`
     opacity: 0;
     z-index: 1;
     ${(props) =>
-        props.$signin !== true ? `transform: translateX(100%);
+        props.$signin !== true
+            ? `transform: translateX(100%);
     opacity: 1;
     z-index: 5;
-  `: null}
+  `
+            : null}
 `
 
 export const SignInContainer = styled.div`
