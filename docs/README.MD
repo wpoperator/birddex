@@ -1,16 +1,27 @@
 ***
+# :baby_chick: :bird: :rooster: :parrot: :owl: :swan: :eagle: :duck: :turkey:
 # Bird Dex
+# :dove: :peacock: :penguin: :chicken: :poultry_leg: :feather: :dodo:
 
-Team:
+## Team:
 
-* Robert Anderson - Team Lead - Point of contact for Galvanize staff, Tracker Admin
-* Brian Stormes - Design Lead - Theming + GHI Design, Approves styles used by the team
-* Denny Bucklin - Backend Lead - Developing API+Model Architecture, verifies SOPs before team pushes
-* Phil Bunker - Docs Lead - Establish Docs formatting SOP, approve Docs from team
+- **Robert Anderson - Team Lead - Point of contact for Galvanize staff, Tracker Admin**
+- **Brian Stormes - Design Lead - Theming + GHI Design, Approves styles used by the team**
+- **Denny Bucklin - Backend Lead - Developing API+Model Architecture, verifies SOP's before team pushes**
+- **Phil Bunker - Docs Lead - Establish Docs formatting SOP, approve Docs from team**
 
 ***
+### Index
+[Getting Started](#getting-started-hatching_chick)
+[Design](#design)
+[Database Schemas](#database-schemas)
+[Local API Descriptions](#local-api-descriptions)
+[Third-Party API's](#third-party-apis)
 
-## Getting Started
+***
+***
+## Getting Started :hatching_chick:
+[Top](#index)
 
 **Make sure you have Docker, Git, and Node.js 18.2 or above**
 
@@ -32,35 +43,66 @@ docker-compose up
 ```
 
 - After running these commands, make sure all of your Docker containers are running
-- View the project in the browser: http://localhost:3000/
+- View the project in the browser: http://localhost:5173/
 
+***
 ***
 
 ## Design
+[Top](#index)
 
-<!-- TODO: Incomplete -->
+***
+### Description
 
-Bird Dex
+This bird watching app comprises three main pages:
 
-- [...](#...)
+The landing page serves as a gateway for users to sign up or sign in and a carousel of birds found on the Nuthatch API along with species information.
 
+Once logged in, the dashboard features two carousels – one showcasing birds known to the Nuthatch API, and the other displaying birds with local sightings. The dashboard also includes a list of all bird sightings made by the user.
+
+The "All Birds" page presents a grid of all bird species within the app, visually highlighting those observed. Users can access a list of their observations by selecting a specific bird. A "Add Sighting" button is available on each image to allow the User to record a sighting via a popup modal. When adding a sighting, users have the option to indicate the location and provide an image.
+
+With a focus on simplicity, the app aims to enhance your bird watching experience by efficiently organizing sightings and providing valuable species information.
+
+***
 ### Front End Wireframe
-![Front End Wireframe](Bird-Dex-Wireframe.png)
+![Front End Wireframe](Wireframe.png)
 
+***
 ### Project Diagram
-![Project Diagram](Bird-Dex-Diagram.png)
+![Project Diagram](Project-Diagram.png)
+
+***
+### Entity Relationship Diagram
+![Entity Relationship Diagram](Entity-Relationship-Diagram.png)
+
+***
+### Definition of Terms
+
+#### User
+Stored as a record in the `users` table. User is expected to use their email address as their login name, which has a Unique constraint to prevent duplicate usernames. First name, last name and location are recorded on user sign up. Geocoding is performed on user creation to record latitude and longitude for the user for the "Nearby Sightings" feature utilizing the eBirds API.
+
+#### Bird
+Each bird is a record in the `birds` table, pulled via a poller from the Nuthatch API. Each record includes: common name, scientific name, and conservation status.
+
+#### Sighting
+A sighting is a recorded observation of a bird, with details such as date, location, and bird type, referencing the `birds` table for additional information. A user may have many sightings, and a bird may have many sightings.
+
+#### Image
+Images are stored as records in the `images` table. An image can reference either a bird from the `birds` table (Nuthatch) or a recorded sighting via the `sightings` table. A sighting may have many images, and a bird may have many images.
 
 ***
 ***
 
 ## Database Schemas
+[Top](#index)
 
-DB users
+###### Users
 ```
     CREATE TABLE users (
         id SERIAL PRIMARY KEY NOT NULL,
-        username VARCHAR(100) NOT NULL,
-        password VARCHAR(100) NOT NULL,
+        email VARCHAR(100) NOT NULL UNIQUE,
+        hash_password VARCHAR(100) NOT NULL,
         first_name VARCHAR(100) NOT NULL,
         last_name VARCHAR(100) NOT NULL,
         location VARCHAR(100) NOT NULL,
@@ -68,7 +110,7 @@ DB users
         lng FLOAT NOT NULL
     )
 ```
-DB Images
+###### Images
 ```
     CREATE TABLE images (
         id SERIAL PRIMARY KEY NOT NULL,
@@ -77,7 +119,7 @@ DB Images
         sighting INTEGER REFERENCES sightings(id) NOT NULL
     )
 ```
-DB birds
+###### Birds
 ```
     CREATE TABLE birds (
         id SERIAL PRIMARY KEY NOT NULL,
@@ -86,7 +128,7 @@ DB birds
         conservation_status VARCHAR(100) NOT NULL
     )
 ```
-DB sightings
+###### Sightings
 ```
     CREATE TABLE sightings (
         id SERIAL PRIMARY KEY NOT NULL,
@@ -101,30 +143,102 @@ DB sightings
 ***
 ***
 
-## API Descriptions
+## Local API Descriptions:
+[Top](#index)
 
-***
+### User interactions:
 
-### Login:
+### Authentication:
+
+Birddex uses a PostgreSQL relational database. The backend communicates with the database through a pscyopg connection.
 
 | Action                         | Method | URL                                            |
 | -                              | :-:    | -                                              |
-| Login                          | POST   | `/api/login`                                   |
-| Logout                         | DELETE | `/api/login`                                   |
+| Create User                    | POST   | `/api/users`                                   |
+| Login                          | POST   | `/token`                                       |
+| Check User Status              | GET    | `/token`                                       |
+| Logout                         | DELETE | `/token`                                       |
 
-##### User Login:
+##### Create User:
 
-To login a user ...
+To create a user ...
 
 ```
-URL: /api/users
+URL: /api/users/
 Method: POST
 ```
+```json
+{
+  "email": "string",
+  "password": "string",
+  "first_name": "string",
+  "last_name": "string",
+  "location": "string"
+}
+```
+```json
+{
+  "access_token": "string",
+  "token_type": "Bearer",
+  "user": {
+    "id": 0,
+    "email": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "location": "string",
+    "lat": 0,
+    "lng": 0
+  }
+}
+```
 
+#### User Interactions Diagram
+
+![Birddex Users Diagram](docs\birddex-user-diagram.png)
+
+#### Check user status
+
+```
+URL: /token
+Method: POST
+```
+```json
+{
+  "email": "string",
+  "password": "string"
+}
+```
 ###### Example Response
 ```json
 {
-  "success": boolean
+  "access_token": "string",
+  "token_type": "Bearer"
+}
+```
+##### Check User Status:
+
+To check a User status ...
+
+```
+URL: /token
+Method: GET
+```
+
+###### Example Response
+Returns null if no user, or:
+```json
+{
+  "access_token": "string",
+  "token_type": "Bearer",
+  "user": {
+    "id": 0,
+    "email": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "location": "string",
+    "lat": 0,
+    "lng": 0
+  }
 }
 ```
 
@@ -133,77 +247,18 @@ Method: POST
 To logout a user ...
 
 ```
-URL: /api/users
+URL: /token
 Method: DELETE
 ```
 
 ###### Example Response
 ```json
 {
-  "success": boolean
+  "success": true
 }
 ```
 
 ***
-
-### Users:
-
-| Action                         | Method | URL                                            |
-| -                              | :-:    | -                                              |
-| Create User                    | POST   | `/api/users/{id}`                              |
-| Show User                      | GET    | `/api/users/{id}`                              |
-| Delete User                    | DELETE | `/api/users/{id}`                              |
-
-##### Create User:
-
-To create a user ...
-
-```
-URL: http://.../api/users/
-Method: POST
-```
-
-###### Example Response
-```json
-{
-  ...
-}
-```
-
-##### Show User:
-
-To show a user ...
-
-```
-URL: http://.../api/users/
-Method: GET
-```
-
-###### Example Response
-```json
-{
-  ...
-}
-```
-
-##### Delete User:
-
-To delete a user ...
-
-```
-URL: http://.../api/users/
-Method: DELETE
-```
-
-###### Example Response
-```json
-{
-  ...
-}
-```
-
-***
-
 ### Sightings:
 
 | Action                         | Method | URL                                            |
@@ -278,7 +333,7 @@ Method: GET
   "date": date,
   "lat": float,
   "lng": float,
-  "bird": int, // birds Foreign Key
+  "bird": int,   // birds Foreign Key
   "user_id": int // users Foreign Key
 }
 ```
@@ -390,6 +445,7 @@ Method: POST
 ***
 
 ## Third-Party API's
+[Top](#index)
 
 ***
 
@@ -576,25 +632,28 @@ Header:
 ###### Example Response:
 ```json
 [
-	{
-		"scientificName": "Sialia sialis",
-		"probability": 0.8156863
-	},
-	{
-		"scientificName": "Sialia mexicana",
-		"probability": 0.003921569
-	},
-	{
-		"scientificName": "Haemorhous cassinii",
-		"probability": 0
-	},
-	{
-		"scientificName": "Aramus guarauna",
-		"probability": 0
-	},
-	{
-		"scientificName": "Rupornis magnirostris",
-		"probability": 0
-	}
+  {
+    "scientificName": "Sialia sialis",
+    "probability": 0.8156863
+  },
+  {
+    "scientificName": "Sialia mexicana",
+    "probability": 0.003921569
+  },
+  {
+    "scientificName": "Haemorhous cassinii",
+    "probability": 0
+  },
+  {
+    "scientificName": "Aramus guarauna",
+    "probability": 0
+  },
+  {
+    "scientificName": "Rupornis magnirostris",
+    "probability": 0
+  }
 ]
 ```
+
+***
+***
