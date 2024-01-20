@@ -20,6 +20,7 @@ from models import (
 
 router = APIRouter()
 
+
 # Create Bird
 @router.post("/api/birds", response_model=BirdOut | HttpError)
 async def create_bird(
@@ -30,13 +31,13 @@ async def create_bird(
 ) -> BirdOut:
     try:
         bird = repo.create(info)
-    except :
+    except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Cannot create Bird.",
+            detail=f"Cannot create bird. Exception: {str(e)}",
         )
-    # print(bird)
     return bird
+
 
 # Get Bird(s) by common_name or sci_name via query params
 #   No query params lists all birds
@@ -55,15 +56,17 @@ async def get_bird_by_nametype(
             birds = repo.get_bird_by_nametype("sci_name", sci_name)
         else:
             birds = repo.get_bird_by_nametype("'1'", '1')
-    except:
+    except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Cannot list bird",
+            detail=f"Cannot list bird. Exception: {str(e)}",
         )
 
     return birds
 
-# Populates Birds table with test data from Nuthatch (delete once poller is working)
+
+# Populates Birds table with test data from Nuthatch
+# (delete once poller is working)
 @router.get("/api/birds/populate", response_model=bool)
 async def populate_table(
     request: Request,
@@ -78,7 +81,6 @@ async def populate_table(
     #     )
 
     return populated
-
 
 
 # Get Bird (by id via path parameter)
@@ -96,4 +98,5 @@ async def populate_table(
 #             status_code=status.HTTP_400_BAD_REQUEST,
 #             detail="Cannot list bird",
 #         )
-#     return bird@router.get("/api/birds/{bird_id}", response_model=Union[BirdOut, None])
+#     return bird@router.get("/api/birds/{bird_id}", \
+#                             response_model=Union[BirdOut, None])

@@ -3,7 +3,6 @@ from jwtdown_fastapi.authentication import Token
 
 
 # User classes
-
 class UserIn(BaseModel):
     email: str
     password: str
@@ -48,6 +47,7 @@ class BirdIn(BaseModel):
     common_name: str
     sci_name: str
     conservation_status: str
+
 
 class BirdOut(BaseModel):
     id: int
