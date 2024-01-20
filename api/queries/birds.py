@@ -3,6 +3,7 @@ from queries.pool import pool
 
 import json
 
+
 class BirdsRepo:
 
     def get_bird_by_nametype(self, name_type: str, name: str):
@@ -29,7 +30,6 @@ class BirdsRepo:
             print(e)
             return {"message": "error"}
 
-
     def create(self, info: BirdIn) -> BirdOut:
         try:
             with pool.connection() as conn:
@@ -39,7 +39,11 @@ class BirdsRepo:
                         INSERT INTO birds
                             (common_name, sci_name, conservation_status)
                         VALUES (%s, %s, %s)
-                        RETURNING id, common_name, sci_name, conservation_status
+                        RETURNING
+                            id,
+                            common_name,
+                            sci_name,
+                            conservation_status
                         ''',
                         [
                             info.common_name,
@@ -58,7 +62,8 @@ class BirdsRepo:
             print(e)
             return {"message": "error"}
 
-    # Populates Birds table with test data from Nuthatch (delete once poller is working)
+    # Populates Birds table with test data from Nuthatch
+    #  (delete once poller is working)
     def populate_table(self) -> bool:
         data = """
             {
