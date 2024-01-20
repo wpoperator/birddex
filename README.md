@@ -123,7 +123,7 @@ Images are stored as records in the `images` table. An image can reference eithe
 ```
     CREATE TABLE birds (
         id SERIAL PRIMARY KEY NOT NULL,
-        common_name VARCHAR(100) NOT NULL,
+        common_name VARCHAR(100) UNIQUE NOT NULL,
         sci_name VARCHAR(100) NOT NULL,
         conservation_status VARCHAR(100) NOT NULL
     )
@@ -378,6 +378,7 @@ Method: DELETE
 | -                              | :-:    | -                                              |
 | Create Bird                    | POST   | `/api/birds`                                   |
 | List Birds                     | GET    | `/api/birds`                                   |
+| Get Bird                       | GET    | `/api/birds/{id}`                              |
 | Update Bird                    | PUT    | `/api/birds/{id}`                              |
 | Delete Bird                    | DELETE | `/api/birds/{id}`                              |
 
@@ -402,6 +403,21 @@ To list all birds ...
 
 ```
 URL: /api/birds/
+Method: GET
+```
+
+```json
+{
+  ...
+}
+```
+
+##### Get Bird:
+
+To get bird ...
+
+```
+URL: /api/birds/{id}
 Method: GET
 ```
 
