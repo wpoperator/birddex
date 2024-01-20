@@ -2,11 +2,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from authenticator import authenticator
 from routers.users import router as users_router
+from routers.birds import router as birds_router
 import os
 
 app = FastAPI()
-app.include_router(authenticator.router)
-app.include_router(users_router)
+app.include_router(authenticator.router, tags=["Users"])
+app.include_router(users_router, tags=["Users"])
+app.include_router(birds_router, tags=["Birds"])
 
 app.add_middleware(
     CORSMiddleware,
