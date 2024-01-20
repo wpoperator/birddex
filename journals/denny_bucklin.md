@@ -5,7 +5,27 @@
 
 ##### Tasks/Issues:
 
+
+
+##### Progress:
+
 Something
+
+##### Next Steps:
+
+Something else
+
+##### Blockers:
+
+anything
+
+***
+
+#### Day 6 - Date: 01/22/2024
+
+##### Tasks/Issues:
+
+On Friday I stayed up late researching front end auth and I discovered the solution. I'm ready to correct Landing.jsx.
 
 ##### Progress:
 
@@ -36,6 +56,8 @@ I added login and signup logic to the landing page today. We still need to handl
 We divvied up some of the outstanding issues. I created an issue to complete error handling.
 
 _I was able to use simple if/else logic to provide a single function to sign in or sign up. I discovered that the POST /token api doesn't take a json, its a `x-www-form-urlencoded`, so we'll need to update the README._
+
+_During after-hours reasearch, I learned that I should use `credentials: 'include'` in the fetchConfig so that the login token can be accessed. I skipped the heading "Getting tokens from HTTP-only cookies" on the JWTdown guide, planning to return later. That ended up creating lots of wasted time._
 
 ##### Next Steps:
 
