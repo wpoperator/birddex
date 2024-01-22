@@ -47,6 +47,7 @@ class BirdIn(BaseModel):
     common_name: str
     sci_name: str
     conservation_status: str
+    image: str
 
 
 class BirdOut(BaseModel):
@@ -54,3 +55,4 @@ class BirdOut(BaseModel):
     common_name: str
     sci_name: str
     conservation_status: str
+    image: str
