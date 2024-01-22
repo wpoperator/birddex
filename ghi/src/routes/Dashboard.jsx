@@ -36,7 +36,6 @@ function Dashboard() {
             id: 1,
             common_name: "Blue jay",
             image: "",
-            description: "",
             scientific_name: "",
             region: "",
             status: ""
@@ -45,7 +44,14 @@ function Dashboard() {
             id: 2,
             common_name: "Eagle",
             image: "",
-            description: "",
+            scientific_name: "",
+            region: "",
+            status: ""
+        },
+        {
+            id: 3,
+            common_name: "Hawk",
+            image: "",
             scientific_name: "",
             region: "",
             status: ""

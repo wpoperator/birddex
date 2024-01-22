@@ -6,7 +6,6 @@ console.log(props)
             <img src={props.info.image} className="card-img-top" alt="..." />
             <div className="card-body">
                 <h5 className="card-title">{props.info.common_name}</h5>
-                <p className="card-text">{props.info.description}</p>
             </div>
             <ul className="list-group list-group-flush">
                 <li className="list-group-item">{props.info.scientific_name}</li>
