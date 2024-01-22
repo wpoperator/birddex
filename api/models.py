@@ -2,6 +2,7 @@ from pydantic import BaseModel
 from jwtdown_fastapi.authentication import Token
 
 
+# User classes
 class UserIn(BaseModel):
     email: str
     password: str
@@ -39,3 +40,19 @@ class HttpError(BaseModel):
 
 class DuplicateUserError(ValueError):
     pass
+
+
+# Bird Classes
+class BirdIn(BaseModel):
+    common_name: str
+    sci_name: str
+    conservation_status: str
+    image: str
+
+
+class BirdOut(BaseModel):
+    id: int
+    common_name: str
+    sci_name: str
+    conservation_status: str
+    image: str
