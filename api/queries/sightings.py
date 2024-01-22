@@ -5,35 +5,39 @@ import json
 
 
 class SightingRepo:
-    # def get_user_sighting(self, name_type: str, name: str):
-    #     try:
-    #         with pool.connection() as conn:
-    #             with conn.cursor() as db:
-    #                 db.execute(
-    #                     """
-    #                     SELECT *
-    #                     FROM birds
-    #                     WHERE {} = '{}'
-    #                     """.format(
-    #                         name_type, name
-    #                     )
-    #                 )
-    #                 dataset = db.fetchall()
-    #                 birds = [
-    #                     BirdOut(
-    #                         id=data[0],
-    #                         common_name=data[1],
-    #                         sci_name=data[2],
-    #                         conservation_status=data[3],
-    #                         image=data[4],
-    #                     )
-    #                     for data in dataset
-    #                 ]
+    def get_user_sighting(
+        self, user_id: int, name_type: str, common_name: str
+    ):
+        print(user_id, common_name)
+        try:
+            with pool.connection() as conn:
+                with conn.cursor() as db:
+                    db.execute(
+                        """
+                        SELECT *
+                        FROM sightings
+                        WHERE user_id = 2
+                        AND common_name = 'Cackling Goose'
+                        """
+                    )
+                    dataset = db.fetchall()
+                    print(dataset)
+                    sightings = [
+                        SightingIn(
+                            id=data[0],
+                            date=data[1],
+                            lat=data[2],
+                            lng=data[3],
+                            image=data[4],
+                            bird_id=data[5],
+                            user_id=data[6],
+                        )
+                        for data in dataset
+                    ]
 
-    #                 return birds
-    #     except Exception as e:
-    #         print(e)
-    #         return {"message": "error"}
+                    return sightings
+        except Exception as e:
+            return {"message": str(e)}
 
     def create_user_sighting(self, info: SightingIn) -> SightingIn:
         try:
@@ -73,5 +77,4 @@ class SightingRepo:
                         user_id=info.user_id,
                     )
         except Exception as e:
-            print(e)
-            return {"message": "error"}
+            return {"message": str(e)}
