@@ -1,6 +1,5 @@
-
 function Card(props) {
-console.log(props)
+
     return (
         <div className="card" style={{ width: '18rem' }}>
             <img src={props.info.image} className="card-img-top" alt="..." />

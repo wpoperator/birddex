@@ -20,11 +20,6 @@ function Carousel(props) {
         setCurrent(current === props.cards.length - 1 ? 0 : current + 1)
     }
 
-    const slideLeft = () => {
-        setCurrent(current === 0 ? props.cards.length - 1 : current - 1)
-    }
-    console.log(current)
-
     return (
         <div className="container">
             <div
@@ -40,7 +35,6 @@ function Carousel(props) {
                 <div className="carousel_wrapper">
                     {props.cards.map((card, index) => {
                         return (
-                            /* (condition) ? true : false */
                             <div
                                 key={index}
                                 className={
