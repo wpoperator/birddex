@@ -33,3 +33,4 @@ class UserAuth(Authenticator):
 
 
 authenticator = UserAuth(os.environ["SIGNING_KEY"])
+

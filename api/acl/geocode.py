@@ -1,0 +1,23 @@
+import os
+GoogleKey = (os.environ["GOOGLE_API_KEY"])
+from urllib.parse import quote
+import json, requests
+
+def get_location(location):
+    location = quote(location)
+    geocode_url = f"https://maps.googleapis.com/maps/api/geocode/json?address={location}&key={GoogleKey}"
+    try:
+
+        geocode_response = requests.get(geocode_url)
+        geocode = json.loads(geocode_response.content)
+    except Exception as e:
+        return {"message": "Failed to retrieve" + e}
+
+    try:
+
+        lat = geocode["results"][0]["geometry"]["location"]["lat"]
+        lng = geocode["results"][0]["geometry"]["location"]["lng"]
+        return lat, lng
+
+    except (KeyError, IndexError) as e:
+        return 0,0
