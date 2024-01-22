@@ -8,7 +8,7 @@ steps = [
             lat FLOAT NOT NULL,
             lng FLOAT NOT NULL,
             image VARCHAR(200) NOT NULL,
-            bird INTEGER REFERENCES birds(id) NOT NULL,
+            bird_id INTEGER REFERENCES birds(id) NOT NULL,
             user_id INTEGER REFERENCES users(id) NOT NULL
         )
         """,

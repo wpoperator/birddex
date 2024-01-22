@@ -65,8 +65,8 @@ class SightingIn(BaseModel):
     lat: str
     lng: str
     image: str
-    bird: int
-    user: int
+    bird_id: int
+    user_id: int
 
 
 class SightingOut(BaseModel):
