@@ -5,25 +5,28 @@ import json
 
 
 class BirdsRepo:
-
     def get_bird_by_nametype(self, name_type: str, name: str):
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:
                     db.execute(
-                        '''
+                        """
                         SELECT *
                         FROM birds
                         WHERE {} = '{}'
-                        '''.format(name_type, name)
+                        """.format(name_type, name)
                     )
                     dataset = db.fetchall()
-                    birds = [BirdOut(
-                        id=data[0],
-                        common_name=data[1],
-                        sci_name=data[2],
-                        conservation_status=data[3]
-                    ) for data in dataset]
+                    birds = [
+                        BirdOut(
+                            id=data[0],
+                            common_name=data[1],
+                            sci_name=data[2],
+                            conservation_status=data[3],
+                            image=data[4],
+                        )
+                        for data in dataset
+                    ]
 
                     return birds
         except Exception as e:
@@ -35,35 +38,38 @@ class BirdsRepo:
             with pool.connection() as conn:
                 with conn.cursor() as db:
                     db.execute(
-                        '''
+                        """
                         INSERT INTO birds
-                            (common_name, sci_name, conservation_status)
-                        VALUES (%s, %s, %s)
+                            (common_name, sci_name, conservation_status, image)
+                        VALUES (%s, %s, %s, %s)
                         RETURNING
                             id,
                             common_name,
                             sci_name,
-                            conservation_status
-                        ''',
+                            conservation_status,
+                            image
+                        """,
                         [
                             info.common_name,
                             info.sci_name,
-                            info.conservation_status
-                        ]
+                            info.conservation_status,
+                            info.image,
+                        ],
                     )
                     id = db.fetchone()[0]
                     return BirdOut(
                         id=id,
                         common_name=info.common_name,
                         sci_name=info.sci_name,
-                        conservation_status=info.conservation_status
+                        conservation_status=info.conservation_status,
+                        image=info.image,
                     )
         except Exception as e:
             print(e)
             return {"message": "error"}
 
     # Populates Birds table with test data from Nuthatch
-    #  (delete once poller is working)
+    # (delete once poller is working)
     def populate_table(self) -> bool:
         data = """
             {
@@ -275,12 +281,15 @@ class BirdsRepo:
             """
         birds = json.loads(data)
 
-        for bird in birds['entities']:
-            self.create(BirdIn(
-                common_name=bird['name'],
-                sci_name=bird['sciName'],
-                conservation_status=bird['status']
-            ))
+        for bird in birds["entities"]:
+            self.create(
+                BirdIn(
+                    common_name=bird["name"],
+                    sci_name=bird["sciName"],
+                    conservation_status=bird["status"],
+                    image=bird["images"][0],
+                )
+            )
 
         return True
 
