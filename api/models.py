@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from datetime import date
 from jwtdown_fastapi.authentication import Token
 
 
@@ -56,3 +57,23 @@ class BirdOut(BaseModel):
     sci_name: str
     conservation_status: str
     image: str
+
+
+# Sighting Classes
+class SightingIn(BaseModel):
+    date: date
+    lat: str
+    lng: str
+    image: str
+    bird: int
+    user: int
+
+
+class SightingOut(BaseModel):
+    id: int
+    date: date
+    lat: str
+    lng: str
+    image: str
+    bird: BirdOut
+    user: UserOut
