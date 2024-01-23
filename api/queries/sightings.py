@@ -14,11 +14,14 @@ class SightingRepo:
                 with conn.cursor() as db:
                     db.execute(
                         """
-                        SELECT *
+                        SELECT *, birds.*
                         FROM sightings
-                        WHERE user_id = 2
-                        AND common_name = 'Cackling Goose'
-                        """
+                        INNER JOIN birds ON sightings.bird_id = birds.id
+                        WHERE sightings.user_id = {}
+                        AND birds.common_name = '{}'
+                        """.format(
+                            user_id, common_name
+                        )
                     )
                     dataset = db.fetchall()
                     print(dataset)
