@@ -1,5 +1,18 @@
 
-#### Day 1 - Date: 01/19/2024
+#### Day 2 - Date: 01/23/2024
+
+##### Tasks/Issues:
+- Geocode API
+##### Progress:
+- Completed Geocode API. The Geocode API uses Google geocoding api for setting the geocoded location of the user which is used to show recently sighted birds on the sit.
+
+##### Next Steps:
+- Complete Geocode API README and Poller
+##### Blockers:
+- None
+
+***
+#### Day 1 - Date: 01/22/2024
 
 ##### Tasks/Issues:
 - Complete Carousel
