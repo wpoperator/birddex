@@ -604,7 +604,7 @@ Header:
 ```
 ***
 ### Google Geocoding
-
+The Google Geocoding is used to take a given string address and return latitude and longitude as a tuple of floats which will then be used to display recent sighting in reference to the users given location.
 
 | Action                         | Method | URL                                                  |
 | -                              | :-:    | -                                                    |
@@ -620,10 +620,30 @@ Header:
 
 ###### Example Query Parameters:
 ```json
+{
+  "email": "BL@email.com",
+  "password": "Password",
+  "first_name": "Bobby",
+  "last_name": "Light",
+  "location": "California"
+}
 ```
 
 ###### Example Response:
 ```json
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIzMzhhODI3ZS0yMzU1LTRkZWMtODgxNC0xNDFhODYxNTYzYTMiLCJleHAiOjE3MDYwNDc0NTgsInN1YiI6IkJMQGVtYWlsLmNvbSIsImFjY291bnQiOnsiaWQiOjM5LCJlbWFpbCI6IkJMQGVtYWlsLmNvbSIsImZpcnN0X25hbWUiOiJCb2JieSIsImxhc3RfbmFtZSI6IkxpZ2h0IiwibG9jYXRpb24iOiJDYWxpZm9ybmlhIiwibGF0IjozNi43NzgyNjEsImxuZyI6LTExOS40MTc5MzI0fX0.clGGkMVYrbSXgbax7gJ5SNk-sJSNTfFbY5rdb1AeWOs",
+  "token_type": "Bearer",
+  "user": {
+    "id": 39,
+    "email": "BL@email.com",
+    "first_name": "Bobby",
+    "last_name": "Light",
+    "location": "California",
+    "lat": 36.778261,
+    "lng": -119.4179324
+  }
+}
 ```
 
 ### (Stretch Goal) Bird Classifier
