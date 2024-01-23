@@ -11,7 +11,7 @@ from fastapi import (
 
 from queries.sightings import SightingRepo
 
-from models import HttpError, SightingIn, SightingOut, BirdOut, UserOut
+from models import HttpError, SightingIn, SightingOut, SightingInBase
 
 router = APIRouter()
 
@@ -21,7 +21,7 @@ router = APIRouter()
     "/api/users/{user_id}/sightings/", response_model=SightingIn | HttpError
 )
 async def create_sighting(
-    info: SightingIn,
+    info: SightingInBase,
     request: Request,
     response: Response,
     user_id: int,
@@ -29,7 +29,9 @@ async def create_sighting(
 ) -> SightingIn:
     print(info)
     try:
-        sighting = repo.create_user_sighting(info)
+        sighting = repo.create_user_sighting(
+            SightingIn(user_id=user_id, **info.dict())
+        )
     except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -41,19 +43,19 @@ async def create_sighting(
 # Get Sighting
 @router.get(
     "/api/users/{user_id}/sightings",
-    response_model=Union[List[SightingIn], SightingIn, None],
+    response_model=Union[List[SightingOut], SightingOut, None],
 )
 async def get_sighting_by_user(
     request: Request,
     response: Response,
-    common_name: str,
     user_id: int,
+    common_name: str | None = None,
     repo: SightingRepo = Depends(),
-) -> Union[List[SightingIn], SightingIn, None]:
+) -> Union[List[SightingOut], SightingOut, None]:
     try:
         if common_name:
             sightings = repo.get_user_sighting(
-                user_id, "common_name", common_name
+                user_id, "birds.common_name", common_name
             )
         else:
             sightings = repo.get_user_sighting(user_id, "'1'", "1")

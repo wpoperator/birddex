@@ -60,20 +60,23 @@ class BirdOut(BaseModel):
 
 
 # Sighting Classes
-class SightingIn(BaseModel):
+class SightingInBase(BaseModel):
     date: date
-    lat: str
-    lng: str
+    lat: float
+    lng: float
     image: str
     bird_id: int
+
+
+class SightingIn(SightingInBase):
     user_id: int
 
 
 class SightingOut(BaseModel):
     id: int
     date: date
-    lat: str
-    lng: str
+    lat: float
+    lng: float
     image: str
-    bird: BirdOut
     user: UserOut
+    bird: BirdOut
