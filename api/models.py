@@ -56,3 +56,11 @@ class BirdOut(BaseModel):
     sci_name: str
     conservation_status: str
     image: str
+
+
+# Observation Classes
+class Observation(BaseModel):
+    common_name: str
+    sci_name: str
+    location: str
+    image: str | None

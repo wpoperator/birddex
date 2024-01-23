@@ -6,6 +6,8 @@ import json
 
 class BirdsRepo:
     def get_bird_by_nametype(self, name_type: str, name: str):
+        if name_type == "common_name":
+            name = name.replace("'", "\'\'")
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:
