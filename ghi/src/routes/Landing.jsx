@@ -118,105 +118,111 @@ function Landing() {
 
     return (
         <>
-        {authUser ? (<Navigate to="/dashboard" />) : null}
-        <Components.CenteredContainer>
-            <Components.Container>
-                <Components.SignUpContainer $signin={signIn}>
-                    <Components.Form onSubmit={handleSubmit} name="signUpForm">
-                        <Components.Title>Join Us</Components.Title>
-                        <Components.Input
-                            type="text"
-                            placeholder="First Name"
-                            name="first_name"
-                            value={userInfo.firstName}
-                            onChange={handleChange}
-                        />
-                        <Components.Input
-                            type="text"
-                            placeholder="Last Name"
-                            name="last_name"
-                            value={userInfo.lastName}
-                            onChange={handleChange}
-                        />
-                        <Components.Input
-                            type="location"
-                            placeholder="Location"
-                            name="location"
-                            value={userInfo.location}
-                            onChange={handleChange}
-                        />
-                        <Components.Input
-                            type="email"
-                            placeholder="Email"
-                            name="email"
-                            value={userInfo.email}
-                            onChange={handleChange}
-                        />
-                        <Components.Input
-                            type="password"
-                            placeholder="Password"
-                            name="password"
-                            value={userInfo.password}
-                            onChange={handleChange}
-                        />
-                        <Components.Button>Sign Up</Components.Button>
-                    </Components.Form>
-                </Components.SignUpContainer>
+            {authUser ? <Navigate to="/dashboard" /> : null}
+            <Components.CenteredContainer>
+                <Components.Container>
+                    <Components.SignUpContainer $signin={signIn}>
+                        <Components.Form
+                            onSubmit={handleSubmit}
+                            name="signUpForm"
+                        >
+                            <Components.Title>Join Us</Components.Title>
+                            <Components.Input
+                                type="text"
+                                placeholder="First Name"
+                                name="first_name"
+                                value={userInfo.firstName}
+                                onChange={handleChange}
+                            />
+                            <Components.Input
+                                type="text"
+                                placeholder="Last Name"
+                                name="last_name"
+                                value={userInfo.lastName}
+                                onChange={handleChange}
+                            />
+                            <Components.Input
+                                type="location"
+                                placeholder="Location"
+                                name="location"
+                                value={userInfo.location}
+                                onChange={handleChange}
+                            />
+                            <Components.Input
+                                type="email"
+                                placeholder="Email"
+                                name="email"
+                                value={userInfo.email}
+                                onChange={handleChange}
+                            />
+                            <Components.Input
+                                type="password"
+                                placeholder="Password"
+                                name="password"
+                                value={userInfo.password}
+                                onChange={handleChange}
+                            />
+                            <Components.Button>Sign Up</Components.Button>
+                        </Components.Form>
+                    </Components.SignUpContainer>
 
-                <Components.SignInContainer $signin={signIn}>
-                    <Components.Form onSubmit={handleSubmit} name="signInForm">
-                        <Components.Title>Sign in</Components.Title>
-                        <Components.Input
-                            type="email"
-                            placeholder="Email"
-                            name="email"
-                            value={userInfo.email}
-                            onChange={handleChange}
-                        />
-                        <Components.Input
-                            type="password"
-                            placeholder="Password"
-                            name="password"
-                            value={userInfo.password}
-                            onChange={handleChange}
-                        />
-                        <Components.Anchor href="#">
-                            Forgot your password?
-                        </Components.Anchor>
-                        <Components.Button>Sigin In</Components.Button>
-                    </Components.Form>
-                </Components.SignInContainer>
+                    <Components.SignInContainer $signin={signIn}>
+                        <Components.Form
+                            onSubmit={handleSubmit}
+                            name="signInForm"
+                        >
+                            <Components.Title>Sign in</Components.Title>
+                            <Components.Input
+                                type="email"
+                                placeholder="Email"
+                                name="email"
+                                value={userInfo.email}
+                                onChange={handleChange}
+                            />
+                            <Components.Input
+                                type="password"
+                                placeholder="Password"
+                                name="password"
+                                value={userInfo.password}
+                                onChange={handleChange}
+                            />
+                            <Components.Anchor href="#">
+                                Forgot your password?
+                            </Components.Anchor>
+                            <Components.Button>Sigin In</Components.Button>
+                        </Components.Form>
+                    </Components.SignInContainer>
 
-                <Components.OverlayContainer $signin={signIn}>
-                    <Components.Overlay $signin={signIn}>
-                        <Components.LeftOverlayPanel $signin={signIn}>
-                            <Components.Title>
-                                Birds! Birds! Everywhere!
-                            </Components.Title>
-                            <Components.Paragraph>
-                                Back to birding
-                            </Components.Paragraph>
-                            <Components.GhostButton onClick={reset}>
-                                Sign In
-                            </Components.GhostButton>
-                        </Components.LeftOverlayPanel>
+                    <Components.OverlayContainer $signin={signIn}>
+                        <Components.Overlay $signin={signIn}>
+                            <Components.LeftOverlayPanel $signin={signIn}>
+                                <Components.Title>
+                                    Birds! Birds! Everywhere!
+                                </Components.Title>
+                                <Components.Paragraph>
+                                    Back to birding
+                                </Components.Paragraph>
+                                <Components.GhostButton onClick={reset}>
+                                    Sign In
+                                </Components.GhostButton>
+                            </Components.LeftOverlayPanel>
 
-                        <Components.RightOverlayPanel $signin={signIn}>
-                            <Components.Title>
-                                Start birding today!
-                            </Components.Title>
-                            <Components.Paragraph>
-                                Sign up and begin your birding journey with our
-                                growing community.
-                            </Components.Paragraph>
-                            <Components.GhostButton onClick={reset}>
-                                Sigin Up
-                            </Components.GhostButton>
-                        </Components.RightOverlayPanel>
-                    </Components.Overlay>
-                </Components.OverlayContainer>
-            </Components.Container>
-        </Components.CenteredContainer>
+                            <Components.RightOverlayPanel $signin={signIn}>
+                                <Components.Title>
+                                    Start birding today!
+                                </Components.Title>
+                                <Components.Paragraph>
+                                    Sign up and begin your birding journey with
+                                    our growing community.
+                                </Components.Paragraph>
+                                <Components.GhostButton onClick={reset}>
+                                    Sigin Up
+                                </Components.GhostButton>
+                            </Components.RightOverlayPanel>
+                        </Components.Overlay>
+                    </Components.OverlayContainer>
+                </Components.Container>
+            </Components.CenteredContainer>
         </>
     )
 }
