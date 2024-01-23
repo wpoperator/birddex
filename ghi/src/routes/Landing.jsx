@@ -1,5 +1,5 @@
 import React from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 
 import * as Components from '../Components/LandingComp.jsx'
 
@@ -13,29 +13,61 @@ const defaultUserInfo = {
 
 function Landing() {
     const [signIn, toggle] = React.useState(true)
+    const [authUser, setAuthUser] = React.useState(false)
     const [userInfo, setUserInfo] = React.useState(defaultUserInfo)
-
-    // TODO GET /token, respond accordingly.
 
     const reset = () => {
         toggle(!signIn)
         setUserInfo(defaultUserInfo)
     }
 
+    // GET /token, respond accordingly.
+    const getToken = async () => {
+        const url = 'http://localhost:8000/token'
+
+        const fetchConfig = {
+            method: 'get',
+            credentials: 'include',
+        }
+
+        try {
+            const response = await fetch(url, fetchConfig)
+
+            if (response.ok) {
+                const data = await response.json()
+                if (data !== null) {
+                    setAuthUser(true)
+                }
+            } else {
+                // TODO handle unauthorized error
+                // setErr(
+                //     <div className={"alert alert-warning alert-dismissible"} role="alert">{"Invalid request at GET/token API"}</div>
+                // );
+            }
+        } catch (e) {
+            // TODO handle fetch error
+            // setErr(
+            //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
+            // );
+            console.log('Failed to fetch at Get Token API: ' + e)
+        }
+    }
+
+    React.useEffect(() => {
+        getToken()
+    }, [])
+
     const handleSubmit = async (e) => {
         e.preventDefault()
 
         let url
-        if (e.target.name === 'signInForm') {
-            url = 'http://localhost:8000/token'
-        } else {
-            url = 'http://localhost:8000/api/users'
-        }
-
         let fetchConfig
         if (e.target.name === 'signInForm') {
+            url = 'http://localhost:8000/token'
+
             fetchConfig = {
                 method: 'post',
+                credentials: 'include',
                 body: new URLSearchParams({
                     username: userInfo.email,
                     password: userInfo.password,
@@ -45,8 +77,11 @@ function Landing() {
                 },
             }
         } else {
+            url = 'http://localhost:8000/api/users'
+
             fetchConfig = {
                 method: 'post',
+                credentials: 'include',
                 body: JSON.stringify(userInfo),
                 headers: {
                     'Content-Type': 'application/json',
@@ -58,8 +93,7 @@ function Landing() {
             const response = await fetch(url, fetchConfig)
 
             if (response.ok) {
-                // TODO switch to Dashboard on success
-                setUserInfo(defaultUserInfo)
+                setAuthUser(true)
             } else {
                 // TODO handle unauthorized error
                 // setErr(
@@ -83,6 +117,8 @@ function Landing() {
     }
 
     return (
+        <>
+        {authUser ? (<Navigate to="/dashboard" />) : null}
         <Components.CenteredContainer>
             <Components.Container>
                 <Components.SignUpContainer $signin={signIn}>
@@ -181,6 +217,7 @@ function Landing() {
                 </Components.OverlayContainer>
             </Components.Container>
         </Components.CenteredContainer>
+        </>
     )
 }
 
