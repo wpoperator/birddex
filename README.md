@@ -471,69 +471,53 @@ Used to get recent user-submitted bird sightings in the region or by User's lati
 
 ```Recent observations in a region (eg. region_code: "US")```
 ```
-URL: https://api.ebird.org/v2/data/obs/{region_code}/recent/
+URL: https://api.ebird.org/v2/data/obs/US/recent/
 Method: GET
 Header: "X-eBirdApiToken": "{key}"
 ```
-
-```json
-{
-  "back": 1-30             // default: 14; The number of days back to fetch observations.
-  "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
-  "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
-}
+##### Query Parameters
+```
+URL-Encoded Query: ?maxResults=100
+maxResults=50
 ```
 
+
+##### Example Response
+```json
+[
+  {
+    "common_name": "string",
+    "sci_name": "string",
+    "location": "string",
+    "image": "string"
+  }
+]
+```
 ```Recent nearby observations```
 ```
 URL: https://api.ebird.org/v2/data/obs/geo/recent/
 Method: GET
 ```
-
-```json
-{
-  "back": 1-30             // default: 14; The number of days back to fetch observations.
-  "dist": 0 - 50           // default: 25; The search radius from the given position, in kilometers.
-  "lat": -90 - 90          // Required. Latitude to 2 decimal places.
-  "lng": -180 - 180        // Required. Longitude to 2 decimal places.
-  "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
-  "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
-}
+##### Query Parameters
+```
+URL-Encoded Query: ?lat={lat}&lng={lng}&maxResults=100
+lat: float
+lng: float
+maxResults=100
 ```
 
-###### Example Result:
+##### Example Response
 ```json
 [
   {
-    "speciesCode": "domgoo1",
-    "comName": "Domestic goose sp. (Domestic type)",
-    "sciName": "Anser sp. (Domestic type)",
-    "locId": "L99381",
-    "locName": "Stewart Park",
-    "obsDt": "2017-08-23 08:14",
-    "howMany": 2,
-    "lat": 42.4613413,
-    "lng": -76.5054578,
-    "obsValid": true,
-    "obsReviewed": false,
-    "locationPrivate": false
-  },
-  {
-    "speciesCode": "cangoo",
-    "comName": "Canada Goose",
-    "sciName": "Branta canadensis",
-    "locId": "L1150539",
-    "locName": "Hanshaw Rd. fields",
-    "obsDt": "2017-08-23 20:05",
-    "howMany": 30,
-    "lat": 42.4663513,
-    "lng": -76.4531064,
-    "obsValid": true,
-    "obsReviewed": false,
-    "locationPrivate": false
+    "common_name": "string",
+    "sci_name": "string",
+    "location": "string",
+    "image": "string"
   }
 ]
 ```
+
 ### Nuthatch
 
 Queried on a poller to build local ```Birds``` table.  Used to provide bird information: Scientific name, common name, wingspan, and home region.  Poller will only query for results where ```hasImg``` is ```true```.  ```pageSize``` is limited to 100.
