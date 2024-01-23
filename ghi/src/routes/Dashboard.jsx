@@ -46,6 +46,7 @@ function Dashboard() {
         const fetchConfig = {
             method: 'delete',
             credentials: 'include',
+            credentials: 'include',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded',
             },
