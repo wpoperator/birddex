@@ -5,6 +5,7 @@ steps = [
         CREATE TABLE sightings (
             id SERIAL PRIMARY KEY NOT NULL,
             date DATE NOT NULL,
+            location VARCHAR(100) NOT NULL,
             lat FLOAT NOT NULL,
             lng FLOAT NOT NULL,
             image VARCHAR(200) NOT NULL,

@@ -6,7 +6,7 @@ from acl import nuthatch
 class BirdsRepo:
     def get_bird_by_nametype(self, name_type: str, name: str):
         if name_type == "common_name":
-            name = name.replace("'", "\'\'")
+            name = name.replace("'", "''")
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:
@@ -15,7 +15,9 @@ class BirdsRepo:
                         SELECT *
                         FROM birds
                         WHERE {} = '{}'
-                        """.format(name_type, name)
+                        """.format(
+                            name_type, name
+                        )
                     )
                     dataset = db.fetchall()
                     birds = [
@@ -69,8 +71,6 @@ class BirdsRepo:
             print(e)
             return {"message": "error"}
 
-    # Populates Birds table with test data from Nuthatch
-    # (delete once poller is working)
     def populate_table(self) -> bool:
         birds = nuthatch.get_birds()
 
@@ -78,55 +78,3 @@ class BirdsRepo:
             self.create(bird)
 
         return True
-
-    # def get_bird_by_id(self, bird_id: int):
-    #     try:
-    #         with pool.connection() as conn:
-    #             with conn.cursor() as db:
-    #                 db.execute(
-    #                     '''
-    #                     SELECT *
-    #                     FROM birds
-    #                     WHERE id = %s
-    #                     ''',
-    #                     [
-    #                         bird_id
-    #                     ]
-    #                 )
-    #                 data = db.fetchone()
-    #                 bird = BirdOut(
-    #                     id=data[0],
-    #                     common_name=data[1],
-    #                     sci_name=data[2],
-    #                     conservation_status=data[3]
-    #                 )
-    #                 print("******* bird:", bird)
-    #                 return bird
-    #     except Exception as e:
-    #         print(e)
-    #         return {"message": "error"}
-
-    # def list_birds(self):
-    #     try:
-    #         with pool.connection() as conn:
-    #             with conn.cursor() as db:
-    #                 db.execute(
-    #                     '''
-    #                     SELECT *
-    #                     FROM birds
-    #                     ''',
-    #                     [
-    #                     ]
-    #                 )
-    #                 dataset = db.fetchall()
-    #                 birds = [BirdOut(
-    #                     id=data[0],
-    #                     common_name=data[1],
-    #                     sci_name=data[2],
-    #                     conservation_status=data[3]
-    #                 ) for data in dataset]
-    #                 print(birds)
-    #                 return birds
-    #     except Exception as e:
-    #         print(e)
-    #         return {"message": "error"}

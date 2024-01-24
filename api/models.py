@@ -74,6 +74,7 @@ class SightingIn(SightingInBase):
 class SightingOut(BaseModel):
     id: int
     date: date
+    location: str
     lat: float
     lng: float
     image: str

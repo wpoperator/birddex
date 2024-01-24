@@ -27,7 +27,7 @@ async def create_bird(
     info: BirdIn,
     request: Request,
     response: Response,
-    repo: BirdsRepo = Depends()
+    repo: BirdsRepo = Depends(),
 ) -> BirdOut:
     try:
         bird = repo.create(info)
@@ -47,7 +47,7 @@ async def get_bird_by_nametype(
     response: Response,
     repo: BirdsRepo = Depends(),
     sci_name: str | None = None,
-    common_name: str | None = None
+    common_name: str | None = None,
 ) -> Union[List[BirdOut], BirdOut, None]:
     try:
         if common_name:
@@ -55,7 +55,7 @@ async def get_bird_by_nametype(
         elif sci_name:
             birds = repo.get_bird_by_nametype("sci_name", sci_name)
         else:
-            birds = repo.get_bird_by_nametype("'1'", '1')
+            birds = repo.get_bird_by_nametype("'1'", "1")
     except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -69,34 +69,14 @@ async def get_bird_by_nametype(
 # (delete once poller is working)
 @router.get("/api/birds/populate", response_model=bool)
 async def populate_table(
-    request: Request,
-    repo: BirdsRepo = Depends()
+    request: Request, repo: BirdsRepo = Depends()
 ) -> bool:
-    # try:
-    populated = repo.populate_table()
-    # except:
-    #     raise HTTPException(
-    #         status_code=status.HTTP_400_BAD_REQUEST,
-    #         detail="Cannot populate birds table",
-    #     )
+    try:
+        populated = repo.populate_table()
+    except:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Cannot populate birds table",
+        )
 
     return populated
-
-
-# Get Bird (by id via path parameter)
-# @router.get("/api/birds/{bird_id}", response_model=Union[BirdOut, None])
-# async def get_bird_by_id(
-#     bird_id: int,
-#     request: Request,
-#     response: Response,
-#     repo: BirdsRepo = Depends()
-# ) -> Union[BirdOut, None]:
-#     try:
-#         bird = repo.get_bird_by_id(bird_id)
-#     except:
-#         raise HTTPException(
-#             status_code=status.HTTP_400_BAD_REQUEST,
-#             detail="Cannot list bird",
-#         )
-#     return bird@router.get("/api/birds/{bird_id}", \
-#                             response_model=Union[BirdOut, None])

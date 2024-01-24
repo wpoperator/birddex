@@ -49,7 +49,7 @@ async def get_sighting_by_user(
     try:
         if common_name:
             sightings = repo.get(
-                user_id, "birds.common_name", "'" + common_name + "'"
+                user_id, "birds.common_name", f"'{common_name}'"
             )
         else:
             sightings = repo.get(user_id, "'1'", "1")
@@ -85,7 +85,7 @@ async def get_sighting_details(
 
 # Update sighting details
 @router.put("/api/users/{user_id}/sightings/{id}", response_model=SightingOut)
-async def update_sighting_details(
+async def update_sighting(
     info: SightingInBase,
     request: Request,
     response: Response,
@@ -105,7 +105,7 @@ async def update_sighting_details(
 
 # Delete sighting
 @router.delete("/api/users/{user_id}/sightings/{id}", response_model=bool)
-async def delete(
+async def delete_sighting(
     request: Request,
     response: Response,
     user_id: int,

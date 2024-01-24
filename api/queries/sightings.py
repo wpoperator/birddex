@@ -11,18 +11,13 @@ class SightingsRepo:
                     lat, lng = get_location(info.location)
                     sql = """
                         INSERT INTO sightings
-                            (date, lat, lng, image, user_id, bird_id)
-                        VALUES ('{}', {}, {}, '{}', {}, {})
+                            (date, location, lat, lng, image, user_id, bird_id)
+                        VALUES ('{}', '{}', {}, {}, '{}', {}, {})
                         RETURNING
-                            id,
-                            date,
-                            lat,
-                            lng,
-                            image,
-                            user_id,
-                            bird_id
+                            id
                         """.format(
                         info.date,
+                        info.location,
                         lat,
                         lng,
                         info.image,
@@ -54,6 +49,7 @@ class SightingsRepo:
                             SELECT
                                 sightings.id,
                                 sightings.date,
+                                sightings.location,
                                 sightings.lat,
                                 sightings.lng,
                                 sightings.image,
@@ -86,24 +82,25 @@ class SightingsRepo:
                         SightingOut(
                             id=data[0],
                             date=data[1],
-                            lat=data[2],
-                            lng=data[3],
-                            image=data[4],
+                            location=data[2],
+                            lat=data[3],
+                            lng=data[4],
+                            image=data[5],
                             user=UserOut(
-                                id=data[5],
-                                email=data[6],
-                                first_name=data[7],
-                                last_name=data[8],
-                                location=data[9],
-                                lat=data[10],
-                                lng=data[11],
+                                id=data[6],
+                                email=data[7],
+                                first_name=data[8],
+                                last_name=data[9],
+                                location=data[10],
+                                lat=data[11],
+                                lng=data[12],
                             ),
                             bird=BirdOut(
-                                id=data[12],
-                                common_name=data[13],
-                                sci_name=data[14],
-                                conservation_status=data[15],
-                                image=data[16],
+                                id=data[13],
+                                common_name=data[14],
+                                sci_name=data[15],
+                                conservation_status=data[16],
+                                image=data[17],
                             ),
                         )
                         for data in dataset
@@ -124,13 +121,19 @@ class SightingsRepo:
                         """
                         UPDATE sightings
                         SET
+                            location = '{}',
                             lat = {},
                             lng = {},
                             image = '{}',
                             bird_id = {}
                         WHERE sightings.id = {}
                         """.format(
-                            lat, lng, info.image, info.bird_id, id
+                            info.location,
+                            lat,
+                            lng,
+                            info.image,
+                            info.bird_id,
+                            id,
                         )
                     )
                     conn.commit()
