@@ -1,26 +1,30 @@
 from typing import Tuple, Union, Dict
-import os
-GOOGLE_API_KEY = (os.environ["GOOGLE_API_KEY"])
 from urllib.parse import quote
-import json, requests
+import json
+import requests
+import os
 
-def get_location(location: str) -> Union[Tuple[float,float],Dict[str, str]]:
+
+GOOGLE_API_KEY = os.environ["GOOGLE_API_KEY"]
+
+
+def get_location(location: str) -> Union[Tuple[float, float], Dict[str, str]]:
     location = quote(location)
-    geocode_url = f"https://maps.googleapis.com/maps/api/geocode/json?address={location}&key={GOOGLE_API_KEY}"
+    geocode_url = "https://maps.googleapis.com/"\
+        "maps/api/geocode/json?"\
+        f"address={location}&key={GOOGLE_API_KEY}"
 
     try:
-
         geocode_response = requests.get(geocode_url)
         geocode = json.loads(geocode_response.content)
 
     except Exception as e:
-        return {"message": "Failed to retrieve" + e}
+        return {"message": f"Failed to retrieve. Error: {str(e)}"}
 
     try:
-
         lat = geocode["results"][0]["geometry"]["location"]["lat"]
         lng = geocode["results"][0]["geometry"]["location"]["lng"]
         return lat, lng
 
-    except (KeyError, IndexError) as e:
-        return 0.0,0.0
+    except (KeyError, IndexError):
+        return 0.0, 0.0

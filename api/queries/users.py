@@ -2,6 +2,7 @@ from models import UserOutWithPassword, UserIn
 from queries.pool import pool
 from acl.geocode import get_location
 
+
 class UsersRepo:
 
     def get(self, email: str):
@@ -37,9 +38,9 @@ class UsersRepo:
     def create(self, info: UserIn, hash_password: str) -> UserOutWithPassword:
         address = get_location(
             info.location)
-        if isinstance(address,(dict)):
+        if isinstance(address, (dict)):
             print(address["message"])
-            address = 0,0
+            address = 0, 0
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:
