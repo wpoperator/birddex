@@ -62,7 +62,7 @@ async def get_sighting_by_user(
     except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Cannot list bird. Exception: {str(e)}",
+            detail=f"Cannot list sighting. Exception: {str(e)}",
         )
 
     return sightings
@@ -85,39 +85,35 @@ async def get_sighting_details(
     except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Cannot list bird. Exception: {str(e)}",
+            detail=f"Cannot list sighting. Exception: {str(e)}",
         )
 
     return sighting
 
 
 # Update sighting details
-# @router.put(
-#     "/api/users/{user_id}/sightings/{id}",
-#     response_model=SightingOut | HttpError,
-# )
-# async def update_sighting_details(
-#     info: SightingInBase,
-#     request: Request,
-#     response: Response,
-#     user_id: int,
-#     id: int,
-#     repo: SightingRepo = Depends(),
-# ) -> SightingIn:
-#     # print(info)
-#     try:
-#         sighting = repo.update_sighting_details(
-#             SightingIn(user_id=user_id, **info.dict())
-#         )
-#     except (Exception, BaseException) as e:
-#         raise HTTPException(
-#             status_code=status.HTTP_400_BAD_REQUEST,
-#             detail=f"Cannot update sighting. Exception: {str(e)}",
-#         )
+@router.put("/api/users/{user_id}/sightings/{id}", response_model=SightingOut)
+async def update_sighting_details(
+    info: SightingInBase,
+    request: Request,
+    response: Response,
+    user_id: int,
+    id: int,
+    repo: SightingRepo = Depends(),
+) -> SightingOut:
+    # print(info)
+    try:
+        sighting = repo.update_sighting_details(user_id, id, info)
+    except (Exception, BaseException) as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Cannot update sighting. Exception: {str(e)}",
+        )
 
-#     return sighting
+    return sighting
 
 
+# Delete sighting
 @router.delete(
     "/api/users/{user_id}/sightings/{sighting_id}", response_model=bool
 )
