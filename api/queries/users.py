@@ -36,8 +36,8 @@ class UsersRepo:
 
     def create(self, info: UserIn, hash_password: str) -> UserOutWithPassword:
         # call geocode for lat and lng
-        lat = 0
-        lng = 0
+        lat = 37
+        lng = -95.7
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:

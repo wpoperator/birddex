@@ -14,17 +14,19 @@ from models import HttpError, Observation
 router = APIRouter()
 
 
-@router.get("/api/observations", response_model=List[Observation])
+@router.get("/ebirds/region", response_model=List[Observation])
 async def get_obs_US():
+    print("router")
     return get_obs()
 
 
-@router.get("/api/observations/{user_email}", response_model=List[Observation])
+@router.get("/ebirds/nearby", response_model=List[Observation])
 async def get_obs_nearby(
     account_data: dict = Depends(authenticator.get_current_account_data),
 ):
+    print("router")
     try:
-        return get_obs((account_data['lat'], account_data['lng']))
+        return get_obs((account_data["lat"], account_data["lng"]))
     except HttpError:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

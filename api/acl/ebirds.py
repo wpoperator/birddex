@@ -9,32 +9,27 @@ from typing import Tuple, List
 EBIRDS_API_KEY = os.environ.get("EBIRDS_API_KEY")
 
 
-def get_obs(lat_lng: Tuple[float, float] | None = None) -> List[Observation]:
+def get_obs(
+    lat_lng: Tuple[float, float] | None = None
+) -> List[Observation] | None:
     headers = {"X-eBirdApiToken": EBIRDS_API_KEY}
     if lat_lng is None:
-        params = {
-            "maxResults": 50
-        }
+        params = {"maxResults": 50}
         url = "https://api.ebird.org/v2/data/obs/US/recent"
     else:
-        params = {
-            "lat": lat_lng[0],
-            "lng": lat_lng[1],
-            "maxResults": 100
-        }
+        params = {"lat": lat_lng[0], "lng": lat_lng[1], "maxResults": 100}
         url = "https://api.ebird.org/v2/data/obs/geo/recent"
-
     try:
         response = requests.get(url, headers=headers, params=params)
         data = json.loads(response.text)
-        obs_list = []
+
         repo = BirdsRepo()
+        obs_list = []
         i = 0
         while len(obs_list) < 3 and i < len(data):
-            obs = random.choice(data)
+            obs = data.pop(random.randint(0, len(data)))
             our_birds = repo.get_bird_by_nametype(
-                "common_name",
-                obs["comName"]
+                "common_name", obs["comName"]
             )
             if len(our_birds) > 0:
                 obs_list.append(
@@ -42,9 +37,22 @@ def get_obs(lat_lng: Tuple[float, float] | None = None) -> List[Observation]:
                         common_name=obs["comName"],
                         sci_name=obs["sciName"],
                         location=obs["locName"],
-                        image=our_birds[0].image
+                        image=our_birds[0].image,
                     )
                 )
+            i += 1
+        # If we can't find enough birds in our database, just return any 3
+        i = 0
+        while len(obs_list) < 3 and i < len(data):
+            obs = data.pop(random.randint(0, len(data)))
+            obs_list.append(
+                Observation(
+                    common_name=obs["comName"],
+                    sci_name=obs["sciName"],
+                    location=obs["locName"],
+                    image=None,
+                )
+            )
             i += 1
         return obs_list
     except Exception as e:
