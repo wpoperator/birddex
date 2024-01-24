@@ -1,19 +1,18 @@
 from models import SightingIn, SightingInBase, SightingOut, BirdOut, UserOut
 from queries.pool import pool
+from acl.geocode import get_location
 
-# import json
 
-
-class SightingRepo:
-    def create_user_sighting(self, info: SightingIn) -> SightingIn:
+class SightingsRepo:
+    def create(self, info: SightingIn) -> SightingOut:
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:
-                    db.execute(
-                        """
+                    lat, lng = get_location(info.location)
+                    sql = """
                         INSERT INTO sightings
                             (date, lat, lng, image, user_id, bird_id)
-                        VALUES (%s, %s, %s, %s, %s, %s)
+                        VALUES ('{}', {}, {}, '{}', {}, {})
                         RETURNING
                             id,
                             date,
@@ -22,33 +21,31 @@ class SightingRepo:
                             image,
                             user_id,
                             bird_id
-                        """,
-                        [
-                            info.date,
-                            info.lat,
-                            info.lng,
-                            info.image,
-                            info.user_id,
-                            info.bird_id,
-                        ],
+                        """.format(
+                        info.date,
+                        lat,
+                        lng,
+                        info.image,
+                        info.user_id,
+                        info.bird_id,
                     )
-                    id = db.fetchone()[0]
-                    return SightingIn(
-                        id=id,
-                        date=info.date,
-                        lat=info.lat,
-                        lng=info.lng,
-                        image=info.image,
-                        user_id=info.user_id,
-                        bird_id=info.bird_id,
-                    )
+                    conn.autocommit = False
+                    db.execute(sql)
+                    conn.commit()
+                    sighting_data = db.fetchone()
+                    data = self.get(
+                        info.user_id, "sightings.id", sighting_data[0]
+                    )[0].dict()
+                    sighting = SightingOut(**data)
+                    return sighting
         except Exception as e:
             return {"message": str(e)}
+        finally:
+            conn.autocommit = True
 
-    def get_user_sightings(
+    def get(
         self, user_id: int, name_type: str, common_name: str
     ) -> SightingOut:
-        # print(user_id, name_type, common_name)
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:
@@ -85,7 +82,6 @@ class SightingRepo:
                         )
                     )
                     dataset = db.fetchall()
-                    # print(dataset)
                     sightings = [
                         SightingOut(
                             id=data[0],
@@ -116,13 +112,13 @@ class SightingRepo:
         except Exception as e:
             return {"message": str(e)}
 
-    def update_sighting_details(
+    def update(
         self, user_id: int, id: int, info: SightingInBase
     ) -> SightingOut:
-        # print(user_id, name_type, common_name)
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:
+                    lat, lng = get_location(info.location)
                     conn.autocommit = False
                     db.execute(
                         """
@@ -134,21 +130,20 @@ class SightingRepo:
                             bird_id = {}
                         WHERE sightings.id = {}
                         """.format(
-                            info.lat, info.lng, info.image, info.bird_id, id
+                            lat, lng, info.image, info.bird_id, id
                         )
                     )
                     conn.commit()
-                    data = self.get_user_sightings(
-                        user_id, "sightings.id", id
-                    )[0].dict()
+                    data = self.get(user_id, "sightings.id", id)[0].dict()
                     sighting = SightingOut(**data)
                     return sighting
         except Exception as e:
             print({"message": str(e)})
             return True
+        finally:
+            conn.autocommit = True
 
-    def delete_sighting(self, sighting_id: int) -> bool:
-        print(sighting_id)
+    def delete(self, id: int) -> bool:
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:
@@ -157,7 +152,7 @@ class SightingRepo:
                         DELETE FROM sightings
                         WHERE id = {};
                         """.format(
-                            sighting_id
+                            id
                         )
                     )
                     return True

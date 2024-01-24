@@ -1,5 +1,4 @@
 from typing import Union, List
-
 from fastapi import (
     Depends,
     HTTPException,
@@ -8,9 +7,7 @@ from fastapi import (
     APIRouter,
     Request,
 )
-
-from queries.sightings import SightingRepo
-
+from queries.sightings import SightingsRepo
 from models import HttpError, SightingIn, SightingOut, SightingInBase
 
 router = APIRouter()
@@ -18,20 +15,17 @@ router = APIRouter()
 
 # Create Sighting for user
 @router.post(
-    "/api/users/{user_id}/sightings/", response_model=SightingIn | HttpError
+    "/api/users/{user_id}/sightings/", response_model=SightingOut | HttpError
 )
 async def create_sighting(
     info: SightingInBase,
     request: Request,
     response: Response,
     user_id: int,
-    repo: SightingRepo = Depends(),
-) -> SightingIn:
-    # print(info)
+    repo: SightingsRepo = Depends(),
+) -> SightingOut:
     try:
-        sighting = repo.create_user_sighting(
-            SightingIn(user_id=user_id, **info.dict())
-        )
+        sighting = repo.create(SightingIn(user_id=user_id, **info.dict()))
     except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -50,21 +44,20 @@ async def get_sighting_by_user(
     response: Response,
     user_id: int,
     common_name: str | None = None,
-    repo: SightingRepo = Depends(),
+    repo: SightingsRepo = Depends(),
 ) -> Union[List[SightingOut], SightingOut, None]:
     try:
         if common_name:
-            sightings = repo.get_user_sightings(
+            sightings = repo.get(
                 user_id, "birds.common_name", "'" + common_name + "'"
             )
         else:
-            sightings = repo.get_user_sightings(user_id, "'1'", "1")
+            sightings = repo.get(user_id, "'1'", "1")
     except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Cannot list sighting. Exception: {str(e)}",
         )
-
     return sightings
 
 
@@ -78,16 +71,15 @@ async def get_sighting_details(
     response: Response,
     user_id: int,
     id: int,
-    repo: SightingRepo = Depends(),
+    repo: SightingsRepo = Depends(),
 ) -> Union[List[SightingOut], SightingOut, None]:
     try:
-        sighting = repo.get_user_sightings(user_id, "sightings.id", id)
+        sighting = repo.get(user_id, "sightings.id", id)
     except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Cannot list sighting. Exception: {str(e)}",
         )
-
     return sighting
 
 
@@ -99,30 +91,25 @@ async def update_sighting_details(
     response: Response,
     user_id: int,
     id: int,
-    repo: SightingRepo = Depends(),
+    repo: SightingsRepo = Depends(),
 ) -> SightingOut:
-    # print(info)
     try:
-        sighting = repo.update_sighting_details(user_id, id, info)
+        sighting = repo.update(user_id, id, info)
     except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Cannot update sighting. Exception: {str(e)}",
         )
-
     return sighting
 
 
 # Delete sighting
-@router.delete(
-    "/api/users/{user_id}/sightings/{sighting_id}", response_model=bool
-)
+@router.delete("/api/users/{user_id}/sightings/{id}", response_model=bool)
 async def delete(
     request: Request,
     response: Response,
     user_id: int,
-    sighting_id: int,
-    repo: SightingRepo = Depends(),
+    id: int,
+    repo: SightingsRepo = Depends(),
 ) -> bool:
-    print(sighting_id)
-    return repo.delete_sighting(sighting_id)
+    return repo.delete(id)

@@ -62,8 +62,7 @@ class BirdOut(BaseModel):
 # Sighting Classes
 class SightingInBase(BaseModel):
     date: date
-    lat: float
-    lng: float
+    location: str
     image: str
     bird_id: int
 
