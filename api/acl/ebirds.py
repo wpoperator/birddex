@@ -27,7 +27,8 @@ def get_obs(
         obs_list = []
         i = 0
         while len(obs_list) < 3 and i < len(data):
-            obs = data.pop(random.randint(0, len(data)))
+            obs = data.pop(random.randint(0, len(data) - 1))
+            print(obs)
             our_birds = repo.get_bird_by_nametype(
                 "common_name", obs["comName"]
             )
@@ -44,7 +45,9 @@ def get_obs(
         # If we can't find enough birds in our database, just return any 3
         i = 0
         while len(obs_list) < 3 and i < len(data):
-            obs = data.pop(random.randint(0, len(data)))
+            obs = data.pop(random.randint(0, len(data) - 1))
+            print("----------------------imageless------------------")
+            print(obs)
             obs_list.append(
                 Observation(
                     common_name=obs["comName"],
