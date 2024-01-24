@@ -5,7 +5,7 @@
 
 ##### Tasks/Issues:
 
-
+Something
 
 ##### Progress:
 
@@ -21,23 +21,52 @@ anything
 
 ***
 
+#### Day 7 - Date: 01/23/2024
+
+##### Tasks/Issues:
+
+Yesterday I finished my own frontend Auth implementation. _The exploration did it differently, and I need to find out if there is good reason to change it._ Last night, I researched and practiced using Redux. I really like it, and need to help the group decide if we need it. I don't think we will need it for data management, but will need it for state management, so Cards can change the state of Dashboard and Birds.
+
+Today I need to get to work on Nuthatch API.
+
+##### Progress:
+
+I was able to finish NuthatchAPI and eBirds API calls today. We had significant setbacks with Geocode API. _We found out that when there is a validation error or a account already exists error, it manifests as a CORS error in the browser._ I created a formatted string to encode the Nuthatch API call, but on the eBirds API, I remebered that I can enter `params` as an argument to `requests.get()`.
+
+##### Next Steps:
+
+We will need to test and merge everyone's branches.
+
+##### Blockers:
+
+- Need to work on our workflow
+- Need CI/CD training and testing training
+
+***
+
 #### Day 6 - Date: 01/22/2024
 
 ##### Tasks/Issues:
 
-On Friday I stayed up late researching front end auth and I discovered the solution. I'm ready to correct Landing.jsx.
+On Friday I stayed up late researching front end auth and I discovered the solution. I'm ready to correct Landing.jsx. Over the weeekend I reached out to a contact in UX design for advice, then went on to write a proof of concept for our bird cards/accordion list.
+
+Today I want to finish the Setup Vite issue, then work on diagramming the logic of the front end data. This is critical to deciding if we need RDX.
 
 ##### Progress:
 
-Something
+Phil and I merged today, so the app now has a basic frontend auth and a birds API.
+
+I helped Brian today create the API for Google Geocode. We had previously used headers or JSON to pass data to an API, so we talked about the difference when handling calls using queries.
 
 ##### Next Steps:
 
-Something else
+Tomorrow I will begin work on the Nuthatch API.
 
 ##### Blockers:
 
-anything
+- Need to work on our workflow
+- Need to create issues and divide the work
+- Need CI/CD training and testing training
 
 ***
 
@@ -100,13 +129,11 @@ Need CI/CD training and testing training.
 
 ##### Tasks/Issues:
 
-Start the JWTdown backend work. Mob programming to complete the process.
+Today we start the JWTdown backend work. Mob programming to complete the process.
 
 ##### Progress:
 
 I added the birddex-db to our project. There was a stumbling block trying to get the DATABASE_URL working. Once we identified the proper format, it initialized perfectly.
-
-
 
 ##### Next Steps:
 Finish Auth
@@ -123,7 +150,7 @@ Create and lay the groundwork for Project Gamma.
 
 ##### Progress:
 
-Completed JWTdown tutorial. Started Backend issues and made a roadmap for backend build.
+Completed JWTdown tutorial. Started Backend issues and made a roadmap for the backend build.
 
 _I noticed that I can pass back an AccountOutWithPassword to the get(username) function, and the caller can turn it into an AccountOut if needed._
 
