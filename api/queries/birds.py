@@ -1,6 +1,6 @@
 from models import BirdIn, BirdOut
 from queries.pool import pool
-from acl.nuthatch import get_birds
+from acl import nuthatch
 
 
 class BirdsRepo:
@@ -70,7 +70,7 @@ class BirdsRepo:
     # Populates Birds table with test data from Nuthatch
     # (delete once poller is working)
     def populate_table(self) -> bool:
-        birds = get_birds()
+        birds = nuthatch.get_birds()
 
         for bird in birds:
             self.create(bird)
