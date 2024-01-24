@@ -1,4 +1,50 @@
+
+#### Day 1 - Date: 01/19/2024
+
+##### Tasks/Issues:
+- Complete Carousel
+##### Progress:
+- Completed Carousel and have dumby data loaded for proof of concept. Carousel works as intended. Will need to be relocated to the lower end of the webpage later.
+
+##### Next Steps:
+- Geocode Api and Poller
+##### Blockers:
+- None
 ***
+
+### Week 15
+
+#### Day 5 - Date: 01/19/2024
+
+##### Tasks/Issues:
+- Complete Landing(signin/signup) transition function and landing css
+- Create issue in gitlab for Carousel completion
+##### Progress:
+- Completed Landing(signin/signup) transition function and landing css
+- Carosusel Issue created in gitlab
+- Carousel creation is 75% complete.
+
+##### Next Steps:
+- Add carousel to landing
+##### Blockers:
+- Carousel not functioning. We have a card but not movement of cards.
+
+***
+
+#### Day 4 - Date: 01/18/2024
+
+##### Tasks/Issues:
+- Complete Landing(signin/signup) function and landing css
+
+##### Progress:
+- 90% complete
+
+##### Next Steps:
+- Fix props errors and left/right overlay center and dynamic movement
+
+##### Blockers:
+- props
+
 ***
 ### Week 14
 
