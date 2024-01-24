@@ -1,0 +1,35 @@
+import os
+import requests
+import json
+from typing import List
+from models import BirdIn
+
+NUTHATCH_API_KEY = os.environ["NUTHATCH_API_KEY"]
+
+
+def get_birds(
+        page_number: int = 1,
+        page_size: int = 100
+) -> List[BirdIn] | None:
+    headers = {"API-Key": NUTHATCH_API_KEY}
+    base_url = "https://nuthatch.lastelm.software/v2/birds"
+    params = f"?page={page_number}&pageSize={page_size}&hasImg=true"
+
+    url = base_url + params
+    try:
+        response = requests.get(url, headers=headers)
+        content = json.loads(response.text)
+        birds = content["entities"]
+        results = []
+        for bird in birds:
+            results.append(
+                BirdIn(
+                    common_name=bird["name"],
+                    sci_name=bird["sciName"],
+                    conservation_status=bird["status"],
+                    image=bird["images"][0],
+                )
+            )
+        return results
+    except Exception as e:
+        print(e)
