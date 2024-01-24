@@ -471,79 +471,65 @@ Used to get recent user-submitted bird sightings in the region or by User's lati
 
 ```Recent observations in a region (eg. region_code: "US")```
 ```
-URL: https://api.ebird.org/v2/data/obs/{region_code}/recent/
+URL: https://api.ebird.org/v2/data/obs/US/recent/
 Method: GET
 Header: "X-eBirdApiToken": "{key}"
 ```
-
-```json
-{
-  "back": 1-30             // default: 14; The number of days back to fetch observations.
-  "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
-  "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
-}
+##### Query Parameters
+```
+URL-Encoded Query: ?maxResults=100
+maxResults=50
 ```
 
+
+##### Example Response
+```json
+[
+  {
+    "common_name": "string",
+    "sci_name": "string",
+    "location": "string",
+    "image": "string"
+  }
+]
+```
 ```Recent nearby observations```
 ```
 URL: https://api.ebird.org/v2/data/obs/geo/recent/
 Method: GET
 ```
-
-```json
-{
-  "back": 1-30             // default: 14; The number of days back to fetch observations.
-  "dist": 0 - 50           // default: 25; The search radius from the given position, in kilometers.
-  "lat": -90 - 90          // Required. Latitude to 2 decimal places.
-  "lng": -180 - 180        // Required. Longitude to 2 decimal places.
-  "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
-  "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
-}
+##### Query Parameters
+```
+URL-Encoded Query: ?lat={lat}&lng={lng}&maxResults=100
+lat: float
+lng: float
+maxResults=100
 ```
 
-###### Example Result:
+##### Example Response
 ```json
 [
   {
-    "speciesCode": "domgoo1",
-    "comName": "Domestic goose sp. (Domestic type)",
-    "sciName": "Anser sp. (Domestic type)",
-    "locId": "L99381",
-    "locName": "Stewart Park",
-    "obsDt": "2017-08-23 08:14",
-    "howMany": 2,
-    "lat": 42.4613413,
-    "lng": -76.5054578,
-    "obsValid": true,
-    "obsReviewed": false,
-    "locationPrivate": false
-  },
-  {
-    "speciesCode": "cangoo",
-    "comName": "Canada Goose",
-    "sciName": "Branta canadensis",
-    "locId": "L1150539",
-    "locName": "Hanshaw Rd. fields",
-    "obsDt": "2017-08-23 20:05",
-    "howMany": 30,
-    "lat": 42.4663513,
-    "lng": -76.4531064,
-    "obsValid": true,
-    "obsReviewed": false,
-    "locationPrivate": false
+    "common_name": "string",
+    "sci_name": "string",
+    "location": "string",
+    "image": "string"
   }
 ]
 ```
+
 ### Nuthatch
 
-Queried on a poller to build local ```Birds``` table.  Used to provide bird information: Scientific name, common name, wingspan, and home region.  Poller will only query for results where ```hasImg``` is ```true```.  ```pageSize``` is limited to 100.
+Queried on a poller to build local ```Birds``` table.  Used to provide bird information: an image url, scientific name, common name, and conservation status.  The poller will only query for results where ```hasImg``` is ```true```.  ```pageSize``` is limited to 100.
+
+The function `get_birds(pageNum=1, pageSize=100)` can be called from the module `acl.nuthatch` and takes optional arguments for page number, and page size. It returns a list of BirdIn objects.
 
 | Action                         | Method | URL                                            |
 | -                              | :-:    | -                                              |
 | List Birds                     | GET    | `https://nuthatch.lastelm.software/v2/birds`   |
 
 ```
-URL: https://nuthatch.lastelm.software/v2/birds/
+URL: https://nuthatch.lastelm.software/v2/birds
 Method: GET
 Header:
   "accept": "application/json"
@@ -551,60 +537,31 @@ Header:
 ```
 
 ###### Example Query Parameters:
-```json
-{
-  "page": 1,
-  "pageSize": 100,
-  "hasImg": true,
-  "operator": "AND"
-}
+```
+URL-Encoded Query: ?page={page_number}&pageSize={page_size}&hasImg=true
+default pageSize = 100
+default page = 1
 ```
 
+###### Example GET URL:
+
+```
+https://nuthatch.lastelm.software/v2/birds?page=1&pageSize=100&hasImg=true
+```
 ###### Example Response:
-```json
-{
-  "entities": [
-    {
-      "images": [
-        "https://images.unsplash.com/photo-1643650997626-0124dbb98261",
-        "https://images.unsplash.com/photo-1644610901347-b05ec91bb9b2",
-        "https://images.unsplash.com/photo-1641995171363-9bc67bfb1b7c"
-      ],
-      "lengthMin": "47",
-      "lengthMax": "51",
-      "name": "Black-bellied Whistling-Duck",
-      "id": 1,
-      "sciName": "Dendrocygna autumnalis",
-      "region": [
-        "North America"
-      ],
-      "family": "Anatidae",
-      "order": "Anseriformes",
-      "status": "Low Concern"
-    },
-    {
-      "images": [
-        "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
-        "https://images.unsplash.com/photo-1663238039107-87c35fbaee67"
-      ],
-      "lengthMin": "69",
-      "lengthMax": "83",
-      "name": "Snow Goose",
-      "id": 4,
-      "sciName": "Anser caerulescens",
-      "region": [
-        "North America"
-      ],
-      "family": "Anatidae",
-      "order": "Anseriformes",
-      "status": "Low Concern"
-    }
-  ]
-}
+```python
+[
+    BirdIn(
+        common_name: str,
+        sci_name: str,
+        conservation_status: str,
+        image: str
+    )
+]
 ```
 ***
 ### Google Geocoding
-
+The Google Geocoding is used to take a given string address and return latitude and longitude as a tuple of floats which will then be used to display recent sighting in reference to the users given location.
 
 | Action                         | Method | URL                                                  |
 | -                              | :-:    | -                                                    |
@@ -620,10 +577,30 @@ Header:
 
 ###### Example Query Parameters:
 ```json
+{
+  "email": "BL@email.com",
+  "password": "Password",
+  "first_name": "Bobby",
+  "last_name": "Light",
+  "location": "California"
+}
 ```
 
 ###### Example Response:
 ```json
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIzMzhhODI3ZS0yMzU1LTRkZWMtODgxNC0xNDFhODYxNTYzYTMiLCJleHAiOjE3MDYwNDc0NTgsInN1YiI6IkJMQGVtYWlsLmNvbSIsImFjY291bnQiOnsiaWQiOjM5LCJlbWFpbCI6IkJMQGVtYWlsLmNvbSIsImZpcnN0X25hbWUiOiJCb2JieSIsImxhc3RfbmFtZSI6IkxpZ2h0IiwibG9jYXRpb24iOiJDYWxpZm9ybmlhIiwibGF0IjozNi43NzgyNjEsImxuZyI6LTExOS40MTc5MzI0fX0.clGGkMVYrbSXgbax7gJ5SNk-sJSNTfFbY5rdb1AeWOs",
+  "token_type": "Bearer",
+  "user": {
+    "id": 39,
+    "email": "BL@email.com",
+    "first_name": "Bobby",
+    "last_name": "Light",
+    "location": "California",
+    "lat": 36.778261,
+    "lng": -119.4179324
+  }
+}
 ```
 
 ### (Stretch Goal) Bird Classifier

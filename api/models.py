@@ -80,3 +80,11 @@ class SightingOut(BaseModel):
     image: str
     user: UserOut
     bird: BirdOut
+
+
+# Observation Classes
+class Observation(BaseModel):
+    common_name: str
+    sci_name: str
+    location: str
+    image: str | None

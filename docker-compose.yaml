@@ -11,7 +11,9 @@ services:
             WAIT_BEFORE: 5
             WAIT_TIMEOUT: 60
             SIGNING_KEY: ${SIGNIN_KEY}
-
+            NUTHATCH_API_KEY: ${NUTHATCH_API_KEY}
+            GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+            EBIRDS_API_KEY: ${EBIRDS_API_KEY}
         build:
             context: api
             dockerfile: Dockerfile.dev
