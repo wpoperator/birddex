@@ -1,3 +1,48 @@
+### Week 15
+
+#### Day 2 - Date: 01/23/2024
+
+##### Tasks/Issues:
+
+-   Create Sightings API
+
+##### Progress:
+
+-   Completed get call for single sighting
+-   Completed put call to update sighting
+-   Completed delete call to delete sighting
+
+##### Next Steps:
+
+-   Finish merge
+
+##### Blockers:
+
+-   Merge on Gitlab
+
+---
+
+#### Day 1 - Date: 01/22/2024
+
+##### Tasks/Issues:
+
+-   Completed the post call to create a sighting
+-   Completed the get call to list all sightings for a user
+
+##### Progress:
+
+-   2/5 routes complete
+
+##### Next Steps:
+
+-   Finish Sightings API
+
+##### Blockers:
+
+-
+
+---
+
 ### Week 14
 
 #### Day 5 - Date: 01/19/2024
@@ -59,9 +104,7 @@
 
 ##### Blockers:
 
--
-
----
+-   ***
 
 #### Day 2 - Date: 01/16/2024
 
