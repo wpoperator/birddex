@@ -70,10 +70,13 @@ async def get_bird_by_nametype(
 @router.get("/api/birds/populate", response_model=bool)
 async def populate_table(
     request: Request,
-    repo: BirdsRepo = Depends()
+    repo: BirdsRepo = Depends(),
+    page_number: int = 1
 ) -> bool:
     # try:
-    populated = repo.populate_table()
+    populated = repo.populate_table(
+        page_number
+    )
     # except:
     #     raise HTTPException(
     #         status_code=status.HTTP_400_BAD_REQUEST,

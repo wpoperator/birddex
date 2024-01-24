@@ -71,8 +71,10 @@ class BirdsRepo:
 
     # Populates Birds table with test data from Nuthatch
     # (delete once poller is working)
-    def populate_table(self) -> bool:
-        birds = nuthatch.get_birds()
+    def populate_table(self, page_number: int = 1) -> bool:
+        birds = nuthatch.get_birds(
+            page_number
+        )
 
         for bird in birds:
             self.create(bird)
