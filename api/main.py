@@ -6,6 +6,7 @@ from routers.birds import router as birds_router
 from routers.sightings import router as sightings_router
 from routers.ebirds_api import router as ebirds_obs_router
 from seeder import seed_data
+import asyncio
 import os
 
 app = FastAPI()
@@ -18,7 +19,7 @@ app.include_router(ebirds_obs_router, tags=["eBird"])
 
 @app.on_event("startup")
 def startup_event():
-    seed_data()
+    asyncio.run(seed_data())
 
 
 app.add_middleware(

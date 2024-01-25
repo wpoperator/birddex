@@ -80,50 +80,50 @@ async def seed_data():
                     pass
                 else:
                     data = """
-                [
-                    {
-                        "date": "2024-01-24",
-                        "location": "Maurice A. Ferré Park",
-                        "image": "https://images.unsplash.com/photo-1642963033178-b7c0515e7d84",
-                        "user_id": 1,
-                        "bird_id": 131
-                    },
-                    {
-                        "date": "2024-01-22",
-                        "location": "Alice Wainwright Park",
-                        "image": "https://images.unsplash.com/photo-1677088441517-4ee9e91d84a2",
-                        "user_id": 1,
-                        "bird_id": 141
-                    },
-                    {
-                        "date": "2024-01-21",
-                        "location": "Vizcaya Museum and Gardens",
-                        "image": "https://images.unsplash.com/photo-1657352392735-030771a297a9",
-                        "user_id": 1,
-                        "bird_id": 9
-                    },
-                    {
-                        "date": "2024-01-17",
-                        "location": "Oleta River State Park",
-                        "image": "https://images.unsplash.com/photo-1644202962502-b45482d7d506",
-                        "user_id": 1,
-                        "bird_id": 133
-                    },
-                    {
-                        "date": "2024-01-06",
-                        "location": "Tropical Park, FL",
-                        "image": "https://images.unsplash.com/photo-1597259982251-831b77146a69",
-                        "user_id": 1,
-                        "bird_id": 136
-                    },
-                    {
-                        "date": "2024-01-02",
-                        "location": "Key Biscayne",
-                        "image": "https://images.unsplash.com/photo-1574105079505-4dc356ca0cff",
-                        "user_id": 1,
-                        "bird_id": 101
-                    }
-                ]
+[
+{
+    "date": "2024-01-24",
+    "location": "Maurice A. Ferré Park",
+    "image": "https://images.unsplash.com/photo-1642963033178-b7c0515e7d84",
+    "user_id": 1,
+    "bird_id": 131
+},
+{
+    "date": "2024-01-22",
+    "location": "Alice Wainwright Park",
+    "image": "https://images.unsplash.com/photo-1677088441517-4ee9e91d84a2",
+    "user_id": 1,
+    "bird_id": 141
+},
+{
+    "date": "2024-01-21",
+    "location": "Vizcaya Museum and Gardens",
+    "image": "https://images.unsplash.com/photo-1657352392735-030771a297a9",
+    "user_id": 1,
+    "bird_id": 9
+},
+{
+    "date": "2024-01-17",
+    "location": "Oleta River State Park",
+    "image": "https://images.unsplash.com/photo-1644202962502-b45482d7d506",
+    "user_id": 1,
+    "bird_id": 133
+},
+{
+    "date": "2024-01-06",
+    "location": "Tropical Park, FL",
+    "image": "https://images.unsplash.com/photo-1597259982251-831b77146a69",
+    "user_id": 1,
+    "bird_id": 136
+},
+{
+    "date": "2024-01-02",
+    "location": "Key Biscayne",
+    "image": "https://images.unsplash.com/photo-1574105079505-4dc356ca0cff",
+    "user_id": 1,
+    "bird_id": 101
+}
+]
                         """
                     sightings_repo = SightingsRepo()
 
