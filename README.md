@@ -524,6 +524,8 @@ Queried on a poller to build local ```Birds``` table.  Used to provide bird info
 
 The function `get_birds(pageNum=1, pageSize=100)` can be called from the module `acl.nuthatch` and takes optional arguments for page number, and page size. It returns a list of BirdIn objects.
 
+The poller.py polls bird data from the nuthatch api every 60 minutes. It will automatically retrieve an initial instance of bird data by calling the get_bird_data function. The poller will poll a maximum of 3 pages of bird data (each consisting of 100 birds) and will reset to 1 after 3 pages.
+
 | Action                         | Method | URL                                            |
 | -                              | :-:    | -                                              |
 | List Birds                     | GET    | `https://nuthatch.lastelm.software/v2/birds`   |
