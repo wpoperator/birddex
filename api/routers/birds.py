@@ -1,5 +1,4 @@
 # router.py
-from operator import truediv
 from typing import Union, List
 
 from fastapi import (
