@@ -1,7 +1,7 @@
 ***
-# :baby_chick: :bird: :rooster: :owl: :eagle: :duck: :turkey:
+# :baby_chick: :bird: :owl:
 # Bird Dex
-# :dove: :penguin: :chicken: :poultry_leg:
+# :eagle: :duck: :turkey:
 
 ## Team:
 
@@ -20,9 +20,9 @@
 [Local API Descriptions](#local-api-descriptions)
 [Third-Party API's](#third-party-apis)
 
----
+***
 
----
+***
 
 ## Getting Started :hatching_chick:
 
@@ -47,18 +47,18 @@ docker-compose build
 docker-compose up
 ```
 
--   After running these commands, make sure all of your Docker containers are running
--   View the project in the browser: http://localhost:5173/
+- After running these commands, make sure all of your Docker containers are running
+- View the project in the browser: http://localhost:5173/
 
----
+***
 
----
+***
 
 ## Design
 
 [Top](#index)
 
----
+***
 
 ### Description
 
@@ -72,25 +72,25 @@ The "All Birds" page presents a grid of all bird species within the app, visuall
 
 With a focus on simplicity, the app aims to enhance your bird watching experience by efficiently organizing sightings and providing valuable species information.
 
----
+***
 
 ### Front End Wireframe
 
 ![Front End Wireframe](docs/Wireframe.png)
 
----
+***
 
 ### Project Diagram
 
 ![Project Diagram](docs/Project-Diagram.png)
 
----
+***
 
 ### Entity Relationship Diagram
 
 ![Entity Relationship Diagram](docs/Entity-Relationship-Diagram.png)
 
----
+***
 
 ### Definition of Terms
 
@@ -110,9 +110,9 @@ A sighting is a recorded observation of a bird, with details such as date, locat
 
 Images are stored as records in the `images` table. An image can reference either a bird from the `birds` table (Nuthatch) or a recorded sighting via the `sightings` table. A sighting may have many images, and a bird may have many images.
 
----
+***
 
----
+***
 
 ## Database Schemas
 
@@ -168,9 +168,9 @@ Images are stored as records in the `images` table. An image can reference eithe
     )
 ```
 
----
+***
 
----
+***
 
 ## Local API Descriptions:
 
@@ -197,27 +197,27 @@ Method: POST
 ```
 ```json
 {
-    "email": string,
-    "password": string,
-    "first_name": string,
-    "last_name": string,
-    "location": string
+  "email": "string",
+  "password": "string",
+  "first_name": "string",
+  "last_name": "string",
+  "location": "string"
 }
 ```
 ###### Example Response:
 ```json
 {
-    "access_token": string,
-    "token_type": "Bearer",
-    "user": {
-        "id": int,
-        "email": string,
-        "first_name": string,
-        "last_name": string,
-        "location": string,
-        "lat": float,
-        "lng": float
-    }
+  "access_token": "string",
+  "token_type": "Bearer",
+  "user": {
+    "id": 0,
+    "email": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "location": "string",
+    "lat": 0,
+    "lng": 0
+  }
 }
 ```
 
@@ -231,11 +231,11 @@ Content-Type: application/x-www-form-urlencoded
 ```
 email=string&password=string
 ```
-###### Example Response
+###### Example Response:
 ```json
 {
-    "access_token": string,
-    "token_type": "Bearer"
+  "access_token": "string",
+  "token_type": "Bearer"
 }
 ```
 
@@ -248,36 +248,103 @@ email=string&password=string
 URL: /token
 Method: GET
 ```
-###### Example Response
+###### Example Response:
 Returns null if no user, or:
 ```json
 {
-    "access_token": string,
-    "token_type": "Bearer",
-    "user": {
-        "id": int,
-        "email": string,
-        "first_name": string,
-        "last_name": string,
-        "location": string,
-        "lat": float,
-        "lng": float
-    }
+  "access_token": "string",
+  "token_type": "Bearer",
+  "user": {
+    "id": 0,
+    "email": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "location": "string",
+    "lat": 0,
+    "lng": 0
+  }
 }
 ```
 
 ##### User Logout:
-###### Example Request
+
+###### Example Request:
 ```
 URL: /token
 Method: DELETE
 ```
-###### Example Response
+###### Example Response:
 ```
 true
 ```
 
----
+***
+
+### Birds Actions
+
+| Action      | Method | URL               |
+| ----------- | :----: | ----------------- |
+| Create Bird |  POST  | `/api/birds`      |
+| List Birds  |  GET   | `/api/birds`      |
+| Get Bird    |  GET   | `/api/birds/{id}` |
+| Update Bird |  PUT   | `/api/birds/{id}` |
+| Delete Bird | DELETE | `/api/birds/{id}` |
+
+##### Create Bird:
+
+###### Example Request:
+```
+URL: /api/birds/
+Method: POST
+```
+```json
+{
+  "common_name": "string",
+  "sci_name": "string",
+  "conservation_status": "string",
+  "image": "string"
+}
+```
+###### Example Response:
+```json
+{
+  "id": 0,
+  "common_name": "string",
+  "sci_name": "string",
+  "conservation_status": "string",
+  "image": "string"
+}
+```
+
+##### List Birds:
+
+To receive information about a specific bird, supply `common_name` or `sci_name`.  Otherwise, all birds are returned.
+
+###### Example Request:
+```
+URL: /api/birds/
+Method: GET
+```
+```json
+{
+  "common_name": "string",
+  "sci_name": "string"
+}
+```
+###### Example Response:
+```json
+[
+  {
+    "id": 0,
+    "common_name": "string",
+    "sci_name": "string",
+    "conservation_status": "string",
+    "image": "string"
+  }
+]
+```
+
+***
 
 ### Sightings Actions
 
@@ -291,24 +358,50 @@ true
 
 ##### Create sighting:
 
-To create a sighting for a user ...
-
 ```
 URL: /api/users/{user_id}/sightings/
 Method: POST
 ```
-
+```json
+{
+  "date": "2024-01-25",
+  "location": "string",
+  "image": "string",
+  "bird_id": 0
+}
+```
 ###### Example Response
 
 ```json
 {
-    "success": true
+  "id": 0,
+  "date": "2024-01-25",
+  "location": "string",
+  "lat": 0,
+  "lng": 0,
+  "image": "string",
+  "user": {
+    "id": 0,
+    "email": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "location": "string",
+    "lat": 0,
+    "lng": 0
+  },
+  "bird": {
+    "id": 0,
+    "common_name": "string",
+    "sci_name": "string",
+    "conservation_status": "string",
+    "image": "string"
+  }
 }
 ```
 
-##### List Sightings:
+##### List Sightings By User:
 
-To list all sightings for a user ...
+To receive only Sightings of a specific bird, supply `common_name`.  Otherwise, all Sightings for User are returned.
 
 ```
 URL: /api/users/{user_id}/sightings/
@@ -316,44 +409,40 @@ Method: GET
 ```
 ```json
 {
-    "date": date,
-    "lat": float,
-    "lng": float,
-    "image": string,
+    "common_name": "string",
 }
 ```
 ###### Example Response
 ```json
 [
-    {
-        "id": int,
-        "date": date,
-        "lat": float,
-        "lng": float,
-        "image": string,
-        "user": {
-            "id": int,
-            "email": string,
-            "first_name": string,
-            "last_name": string,
-            "location": string,
-            "lat": float,
-            "lng": float
-        },
-        "bird": {
-            "id": int,
-            "common_name": string,
-            "sci_name": string,
-            "conservation_status": string,
-            "image": string
-        }
+  {
+    "id": 0,
+    "date": "2024-01-25",
+    "location": "string",
+    "lat": 0,
+    "lng": 0,
+    "image": "string",
+    "user": {
+      "id": 0,
+      "email": "string",
+      "first_name": "string",
+      "last_name": "string",
+      "location": "string",
+      "lat": 0,
+      "lng": 0
+    },
+    "bird": {
+      "id": 0,
+      "common_name": "string",
+      "sci_name": "string",
+      "conservation_status": "string",
+      "image": "string"
     }
+  }
 ]
 ```
 
-##### Show Sightings:
-
-To show a sighting for a user ...
+##### Get Sighting Details:
 
 ```
 URL: /api/users/{user_id}/sightings/{id}/
@@ -363,31 +452,75 @@ Method: GET
 ###### Example Response
 
 ```json
-{
-    "id": int,
-    "image": string, // get image from images db
-    "date": date,
-    "lat": float,
-    "lng": float,
-    "bird_id": int, // birds Foreign Key
-    "user_id": int  // users Foreign Key
-}
+[
+  {
+    "id": 0,
+    "date": "2024-01-25",
+    "location": "string",
+    "lat": 0,
+    "lng": 0,
+    "image": "string",
+    "user": {
+      "id": 0,
+      "email": "string",
+      "first_name": "string",
+      "last_name": "string",
+      "location": "string",
+      "lat": 0,
+      "lng": 0
+    },
+    "bird": {
+      "id": 0,
+      "common_name": "string",
+      "sci_name": "string",
+      "conservation_status": "string",
+      "image": "string"
+    }
+  }
+]
 ```
 
 ##### Update sighting:
 
-To update a sighting for a user ...
-
+###### Example Request
 ```
 URL: /api/users/{user_id}/sightings/{id}/
 Method: PUT
 ```
-
-###### Example Response
-
 ```json
 {
-  ...
+  "date": "2024-01-25",
+  "location": "string",
+  "image": "string",
+  "bird_id": 0
+}
+```
+
+###### Example Response
+```json
+{
+  "id": 0,
+  "date": "2024-01-25",
+  "location": "string",
+  "lat": 0,
+  "lng": 0,
+  "image": "string",
+  "user": {
+    "id": 0,
+    "email": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "location": "string",
+    "lat": 0,
+    "lng": 0
+  },
+  "bird": {
+    "id": 0,
+    "common_name": "string",
+    "sci_name": "string",
+    "conservation_status": "string",
+    "image": "string"
+  }
 }
 ```
 
@@ -402,108 +535,18 @@ Method: DELETE
 
 ###### Example Response
 
-```json
-{
-  ...
-}
 ```
-
----
-
-### Birds Actions
-
-| Action      | Method | URL               |
-| ----------- | :----: | ----------------- |
-| Create Bird |  POST  | `/api/birds`      |
-| List Birds  |  GET   | `/api/birds`      |
-| Get Bird    |  GET   | `/api/birds/{id}` |
-| Update Bird |  PUT   | `/api/birds/{id}` |
-| Delete Bird | DELETE | `/api/birds/{id}` |
-
-##### Create Bird:
-
-To create a bird ...
-
+true
 ```
-URL: /api/birds/
-Method: POST
-```
+***
 
-```json
-{
-  ...
-}
-```
-
-##### List Birds:
-
-To list all birds ...
-
-```
-URL: /api/birds/
-Method: GET
-```
-
-```json
-{
-  ...
-}
-```
-
-##### Get Bird:
-
-To get bird ...
-
-```
-URL: /api/birds/{id}
-Method: GET
-```
-
-```json
-{
-  ...
-}
-```
-
-##### Update Bird:
-
-To update a bird ...
-
-```
-URL: /api/birds/{id}/
-Method: POST
-```
-
-```json
-{
-  ...
-}
-```
-
-##### Create Bird:
-
-To create a bird ...
-
-```
-URL: /api/birds/{id}/
-Method: POST
-```
-
-```json
-{
-  ...
-}
-```
-
----
-
----
+***
 
 ## Third-Party API's
 
 [Top](#index)
 
----
+***
 
 ### eBirds
 
@@ -520,8 +563,8 @@ Header: "X-eBirdApiToken": "{key}"
 ```json
 {
     "back": 1-30             // default: 14; The number of days back to fetch observations.
-    "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
-    "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
+  "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
+  "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
 }
 ```
 
@@ -534,12 +577,12 @@ Method: GET
 
 ```json
 {
-    "back": 1-30             // default: 14; The number of days back to fetch observations.
-    "dist": 0 - 50           // default: 25; The search radius from the given position, in kilometers.
-    "lat": -90 - 90          // Required. Latitude to 2 decimal places.
-    "lng": -180 - 180        // Required. Longitude to 2 decimal places.
-    "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
-    "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
+  "back": 1-30             // default: 14; The number of days back to fetch observations.
+  "dist": 0 - 50           // default: 25; The search radius from the given position, in kilometers.
+  "lat": -90 - 90          // Required. Latitude to 2 decimal places.
+  "lng": -180 - 180        // Required. Longitude to 2 decimal places.
+  "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
+  "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
 }
 ```
 
@@ -547,34 +590,34 @@ Method: GET
 
 ```json
 [
-    {
-        "speciesCode": "domgoo1",
-        "comName": "Domestic goose sp. (Domestic type)",
-        "sciName": "Anser sp. (Domestic type)",
-        "locId": "L99381",
-        "locName": "Stewart Park",
-        "obsDt": "2017-08-23 08:14",
-        "howMany": 2,
-        "lat": 42.4613413,
-        "lng": -76.5054578,
-        "obsValid": true,
-        "obsReviewed": false,
-        "locationPrivate": false
-    },
-    {
-        "speciesCode": "cangoo",
-        "comName": "Canada Goose",
-        "sciName": "Branta canadensis",
-        "locId": "L1150539",
-        "locName": "Hanshaw Rd. fields",
-        "obsDt": "2017-08-23 20:05",
-        "howMany": 30,
-        "lat": 42.4663513,
-        "lng": -76.4531064,
-        "obsValid": true,
-        "obsReviewed": false,
-        "locationPrivate": false
-    }
+  {
+    "speciesCode": "domgoo1",
+    "comName": "Domestic goose sp. (Domestic type)",
+    "sciName": "Anser sp. (Domestic type)",
+    "locId": "L99381",
+    "locName": "Stewart Park",
+    "obsDt": "2017-08-23 08:14",
+    "howMany": 2,
+    "lat": 42.4613413,
+    "lng": -76.5054578,
+    "obsValid": true,
+    "obsReviewed": false,
+    "locationPrivate": false
+  },
+  {
+    "speciesCode": "cangoo",
+    "comName": "Canada Goose",
+    "sciName": "Branta canadensis",
+    "locId": "L1150539",
+    "locName": "Hanshaw Rd. fields",
+    "obsDt": "2017-08-23 20:05",
+    "howMany": 30,
+    "lat": 42.4663513,
+    "lng": -76.4531064,
+    "obsValid": true,
+    "obsReviewed": false,
+    "locationPrivate": false
+  }
 ]
 ```
 
@@ -598,10 +641,10 @@ Header:
 
 ```json
 {
-    "page": 1,
-    "pageSize": 100,
-    "hasImg": true,
-    "operator": "AND"
+  "page": 1,
+  "pageSize": 100,
+  "hasImg": true,
+  "operator": "AND"
 }
 ```
 
@@ -609,43 +652,43 @@ Header:
 
 ```json
 {
-    "entities": [
-        {
-            "images": [
-                "https://images.unsplash.com/photo-1643650997626-0124dbb98261",
-                "https://images.unsplash.com/photo-1644610901347-b05ec91bb9b2",
-                "https://images.unsplash.com/photo-1641995171363-9bc67bfb1b7c"
-            ],
-            "lengthMin": "47",
-            "lengthMax": "51",
-            "name": "Black-bellied Whistling-Duck",
-            "id": 1,
-            "sciName": "Dendrocygna autumnalis",
-            "region": ["North America"],
-            "family": "Anatidae",
-            "order": "Anseriformes",
-            "status": "Low Concern"
-        },
-        {
-            "images": [
-                "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
-                "https://images.unsplash.com/photo-1663238039107-87c35fbaee67"
-            ],
-            "lengthMin": "69",
-            "lengthMax": "83",
-            "name": "Snow Goose",
-            "id": 4,
-            "sciName": "Anser caerulescens",
-            "region": ["North America"],
-            "family": "Anatidae",
-            "order": "Anseriformes",
-            "status": "Low Concern"
-        }
-    ]
+  "entities": [
+    {
+      "images": [
+        "https://images.unsplash.com/photo-1643650997626-0124dbb98261",
+        "https://images.unsplash.com/photo-1644610901347-b05ec91bb9b2",
+        "https://images.unsplash.com/photo-1641995171363-9bc67bfb1b7c"
+      ],
+      "lengthMin": "47",
+      "lengthMax": "51",
+      "name": "Black-bellied Whistling-Duck",
+      "id": 1,
+      "sciName": "Dendrocygna autumnalis",
+      "region": ["North America"],
+      "family": "Anatidae",
+      "order": "Anseriformes",
+      "status": "Low Concern"
+    },
+    {
+      "images": [
+        "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
+        "https://images.unsplash.com/photo-1663238039107-87c35fbaee67"
+      ],
+      "lengthMin": "69",
+      "lengthMax": "83",
+      "name": "Snow Goose",
+      "id": 4,
+      "sciName": "Anser caerulescens",
+      "region": ["North America"],
+      "family": "Anatidae",
+      "order": "Anseriformes",
+      "status": "Low Concern"
+    }
+  ]
 }
 ```
 
----
+***
 
 ### Google Geocoding
 
@@ -690,8 +733,8 @@ Header:
 
 ```json
 {
-    "results": 5,
-    "image": "Base64-encoded binary image data"
+  "results": 5,
+  "image": "Base64-encoded binary image data"
 }
 ```
 
@@ -699,29 +742,29 @@ Header:
 
 ```json
 [
-    {
-        "scientificName": "Sialia sialis",
-        "probability": 0.8156863
-    },
-    {
-        "scientificName": "Sialia mexicana",
-        "probability": 0.003921569
-    },
-    {
-        "scientificName": "Haemorhous cassinii",
-        "probability": 0
-    },
-    {
-        "scientificName": "Aramus guarauna",
-        "probability": 0
-    },
-    {
-        "scientificName": "Rupornis magnirostris",
-        "probability": 0
-    }
+  {
+    "scientificName": "Sialia sialis",
+    "probability": 0.8156863
+  },
+  {
+    "scientificName": "Sialia mexicana",
+    "probability": 0.003921569
+  },
+  {
+    "scientificName": "Haemorhous cassinii",
+    "probability": 0
+  },
+  {
+    "scientificName": "Aramus guarauna",
+    "probability": 0
+  },
+  {
+    "scientificName": "Rupornis magnirostris",
+    "probability": 0
+  }
 ]
 ```
 
----
+***
 
----
+***
