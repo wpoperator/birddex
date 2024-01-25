@@ -1,3 +1,33 @@
+#### Day 4 - Date: 01/25/2024
+
+##### Tasks/Issues:
+- complete the poller Dockerfile.Dev file
+- update Docker-compose.yaml to reflect the addition of the poller.
+##### Progress:
+- Completed poller Dockerfile.Dev file
+- Completed update to Docker-compose.yaml
+
+##### Next Steps:
+- Assist Team with creation of unit test
+##### Blockers:
+- None
+
+***
+#### Day 3 - Date: 01/24/2024
+
+##### Tasks/Issues:
+- Geocode API README and Poller
+##### Progress:
+- Completed Geocode API README.
+- Completed Poller
+
+##### Next Steps:
+- complete the poller Dockerfile.Dev file
+- update Docker-compose.yaml to reflect the addition of the poller.
+##### Blockers:
+- Docker was giving me npm errors on ghi. Finally got things situated just before the end of the day with a computer restart.
+
+***
 
 #### Day 2 - Date: 01/23/2024
 
