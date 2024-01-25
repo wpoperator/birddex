@@ -69,10 +69,10 @@ async def get_bird_by_nametype(
 # (delete once poller is working)
 @router.get("/api/birds/populate", response_model=bool)
 async def populate_table(
-    request: Request, repo: BirdsRepo = Depends()
+    request: Request, repo: BirdsRepo = Depends(), page_number: int = 1
 ) -> bool:
     try:
-        repo.populate_table()
+        repo.populate_table(page_number)
     except Exception as e:
         print(e)
         raise HTTPException(

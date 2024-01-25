@@ -43,3 +43,16 @@ services:
         - "15432:5432"
       volumes:
         - birddex-db:/var/lib/postgresql/data
+    poller:
+        build:
+          context: ./Poller
+          dockerfile: Dockerfile.dev
+        volumes:
+          - ./poller:/app
+        depends_on:
+          - db
+          - fastapi
+        environment:
+          WAIT_HOSTS: db:5432,fastapi:8000
+          WAIT_BEFORE: 10
+          WAIT_TIMEOUT: 60

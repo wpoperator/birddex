@@ -623,7 +623,11 @@ Method: GET
 
 ### Nuthatch
 
-Queried on a poller to build local `Birds` table. Used to provide bird information: Scientific name, common name, wingspan, and home region. Poller will only query for results where `hasImg` is `true`. `pageSize` is limited to 100.
+Queried on a poller to build local ```Birds``` table.  Used to provide bird information: an image url, scientific name, common name, and conservation status.  The poller will only query for results where ```hasImg``` is ```true```.  ```pageSize``` is limited to 100.
+
+The function `get_birds(pageNum=1, pageSize=100)` can be called from the module `acl.nuthatch` and takes optional arguments for page number, and page size. It returns a list of BirdIn objects.
+
+The poller.py polls bird data from the nuthatch api every 60 minutes. It will automatically retrieve an initial instance of bird data by calling the get_bird_data function. The poller will poll a maximum of 3 pages of bird data (each consisting of 100 birds) and will reset to 1 after 3 pages.
 
 | Action     | Method | URL                                          |
 | ---------- | :----: | -------------------------------------------- |

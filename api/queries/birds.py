@@ -71,8 +71,8 @@ class BirdsRepo:
             print(e)
             return {"message": "error"}
 
-    def populate_table(self) -> bool:
-        birds = nuthatch.get_birds()
+    def populate_table(self, page_number: int = 1) -> bool:
+        birds = nuthatch.get_birds(page_number)
 
         for bird in birds:
             self.create(bird)
