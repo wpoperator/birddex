@@ -240,7 +240,7 @@ email=string&password=string
 ```
 
 #### User Interactions Diagram:
-![Birddex Users Diagram](docs\birddex-user-diagram.png)
+![Birddex Users Diagram](docs/birddex-user-diagram.png)
 
 ##### Check User Status:
 ###### Example Request:
