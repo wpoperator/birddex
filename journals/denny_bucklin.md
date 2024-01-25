@@ -21,6 +21,31 @@ anything
 
 ***
 
+#### Day 8 - Date: 01/24/2024
+
+##### Tasks/Issues:
+
+Last night I drafted merge requests for Nuthatch API and eBirds API.
+
+Today we will spend time consolidating and propagating our work so far.
+
+##### Progress:
+
+We discussed the process of handling the several merge requests in the pipeline, and then followed through by merging each of the live branches.
+
+_Reviewing the Microservices Two Shot project, I learned that the poller was simply running in it's own Python environment without a server. We should be able to set one up to hit the GET /api/birds/
+populate endpoint and need no logic of it's own._
+
+##### Next Steps:
+
+Finish the poller with Brian and move on to front end.
+
+##### Blockers:
+
+anything
+
+***
+
 #### Day 7 - Date: 01/23/2024
 
 ##### Tasks/Issues:
