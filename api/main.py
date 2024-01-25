@@ -18,8 +18,8 @@ app.include_router(ebirds_obs_router, tags=["eBird"])
 
 
 @app.on_event("startup")
-def startup_event():
-    asyncio.run(seed_data())
+async def startup_event():
+    asyncio.gather(seed_data())
 
 
 app.add_middleware(
