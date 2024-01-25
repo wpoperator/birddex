@@ -1,4 +1,5 @@
 # router.py
+from operator import truediv
 from typing import Union, List
 
 from fastapi import (
@@ -72,11 +73,12 @@ async def populate_table(
     request: Request, repo: BirdsRepo = Depends()
 ) -> bool:
     try:
-        populated = repo.populate_table()
-    except:
+        repo.populate_table()
+    except Exception as e:
+        print(e)
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Cannot populate birds table",
         )
 
-    return populated
+    return True
