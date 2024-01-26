@@ -8,8 +8,7 @@ NUTHATCH_API_KEY = os.environ["NUTHATCH_API_KEY"]
 
 
 def get_birds(
-        page_number: int = 1,
-        page_size: int = 100
+    page_number: int = 1, page_size: int = 100
 ) -> List[BirdIn] | None:
     headers = {"API-Key": NUTHATCH_API_KEY}
     base_url = "https://nuthatch.lastelm.software/v2/birds"

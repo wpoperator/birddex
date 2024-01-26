@@ -8,6 +8,7 @@ from authenticator import authenticator
 from models import UserIn, SightingIn
 
 from queries.users import UsersRepo
+from queries.birds import BirdsRepo
 from queries.sightings import SightingsRepo
 
 
@@ -78,57 +79,76 @@ async def seed_data():
                 if data_test.fetchone()[0] != 0:
                     pass
                 else:
-                    data = """
-[
-{
-    "date": "2024-01-24",
-    "location": "Maurice A. Ferré Park",
-    "image": "https://images.unsplash.com/photo-1642963033178-b7c0515e7d84",
-    "user_id": 1,
-    "bird_id": 1
-},
-{
-    "date": "2024-01-22",
-    "location": "Alice Wainwright Park",
-    "image": "https://images.unsplash.com/photo-1677088441517-4ee9e91d84a2",
-    "user_id": 1,
-    "bird_id": 2
-},
-{
-    "date": "2024-01-21",
-    "location": "Vizcaya Museum and Gardens",
-    "image": "https://images.unsplash.com/photo-1657352392735-030771a297a9",
-    "user_id": 1,
-    "bird_id": 3
-},
-{
-    "date": "2024-01-17",
-    "location": "Oleta River State Park",
-    "image": "https://images.unsplash.com/photo-1644202962502-b45482d7d506",
-    "user_id": 1,
-    "bird_id": 4
-},
-{
-    "date": "2024-01-06",
-    "location": "Tropical Park, FL",
-    "image": "https://images.unsplash.com/photo-1597259982251-831b77146a69",
-    "user_id": 1,
-    "bird_id": 5
-},
-{
-    "date": "2024-01-02",
-    "location": "Key Biscayne",
-    "image": "https://images.unsplash.com/photo-1574105079505-4dc356ca0cff",
-    "user_id": 1,
-    "bird_id": 6
-}
-]
-                        """
-                    sightings_repo = SightingsRepo()
+                    sightings = {
+                        "White Ibis": """{
+                            "date": "2024-01-22",
+                            "location": "Alice Wainwright Park",
+                            "image":
+            "https://images.unsplash.com/photo-1677088441517-4ee9e91d84a2",
+                            "user_id": 1
+                        }""",
+                        "Brown Pelican": """{
+                            "date": "2024-01-24",
+                            "location": "Maurice A. Ferré Park",
+                            "image":
+            "https://images.unsplash.com/photo-1679092026845-56313d1ba0d5",
+                            "user_id": 1
+                        }""",
+                        "Great Egret": """{
+                            "date": "2024-01-17",
+                            "location": "Oleta River State Park",
+                            "image":
+            "https://images.unsplash.com/photo-1640399689606-7078c9dd1aad",
+                            "user_id": 1
+                        }""",
+                        "Least Tern": """{
+                            "date": "2024-01-06",
+                            "location": "Crandon Park",
+                            "image":
+            "https://images.unsplash.com/photo-1597243690562-97c8dde8deee",
+                            "user_id": 1
+                        }""",
+                        "Piping Plover": """{
+                            "date": "2024-01-02",
+                            "location": "Key Biscayne",
+                            "image":
+            "https://images.unsplash.com/photo-1598218024077-96a2fbe60c06",
+                            "user_id": 1
+                        }""",
+                        "Anhinga": """{
+                            "date": "2024-01-02",
+                            "location": "South Beach",
+                            "image":
+            "https://images.unsplash.com/photo-1625596802721-5288a9a3f8fd",
+                            "user_id": 1
+                        }""",
+                        "Roseate Spoonbill": """{
+                            "date": "2024-01-02",
+                            "location": "North Miami Beach",
+                            "image":
+            "https://images.unsplash.com/photo-1659383260076-da518c7c841b",
+                            "user_id": 1
+                        }""",
+                        "Pelagic Cormorant": """{
+                            "date": "2024-01-02",
+                            "location": "Vizcaya Museum and Gardens",
+                            "image":
+            "https://images.unsplash.com/photo-1700701277764-f22286138171",
+                            "user_id": 1
+                        }""",
+                    }
 
-                    sightings = json.loads(data)
+                    birds_repo = BirdsRepo()
+                    sightings_repo = SightingsRepo()
                     for sighting in sightings:
-                        sightings_repo.create(SightingIn(**sighting))
+                        sighting_dict = json.loads(sightings[sighting])
+                        # Get bird by common_name
+                        bird_data = birds_repo.get_bird_by_nametype(
+                            "common_name", sighting
+                        )
+                        # Add key "bird_id" with value of Birds table id
+                        sighting_dict["bird_id"] = bird_data[0].dict()["id"]
+                        sightings_repo.create(SightingIn(**sighting_dict))
 
                     print("Seeding Sightings table complete")
                     return True

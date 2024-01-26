@@ -21,14 +21,10 @@ def get_bird_data(pg_num):
 
 
 if __name__ == "__main__":
-    pg_num = 1
-    schedule.every(60).minutes.do(get_bird_data, pg_num)
-    get_bird_data(1)
+    for i in range(1, 4):
+        schedule.every().day.do(get_bird_data, i)
+        get_bird_data(i)
 
     while True:
         schedule.run_pending()
         time.sleep(1)
-        pg_num += 1
-
-        if pg_num > 3:
-            pg_num = 1
