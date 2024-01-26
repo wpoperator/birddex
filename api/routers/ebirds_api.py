@@ -16,7 +16,6 @@ router = APIRouter()
 
 @router.get("/ebirds/region", response_model=List[Observation])
 async def get_obs_US():
-    print("router")
     return get_obs()
 
 
@@ -24,7 +23,6 @@ async def get_obs_US():
 async def get_obs_nearby(
     account_data: dict = Depends(authenticator.get_current_account_data),
 ):
-    print("router")
     try:
         return get_obs((account_data["lat"], account_data["lng"]))
     except HttpError:
