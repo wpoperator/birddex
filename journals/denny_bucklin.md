@@ -1,3 +1,11 @@
+***
+# My Project Journal
+## Summary of Deliverables
+#### Backend
+- **Have a RESTful URL**: I implemented the GET endpoints to retrieve data from the eBirds observations API.
+- **Make use of pydantic data validation**: The backend function to touch Nuthatch API returns a BirdIn pydantic model. I implemented an Observation pydantic model for the return value when the backend touches the eBirds API endpoint.
+- **Handle errors appropriately**: eBirds and Nuthatch APIs will return None if they encounter an error, and the backend terminal will print the error. These are not critical user-facing components, and frontend will have to decide what to do with the result.
+- **Get/put data in data store or perform other business logic**: Nuthatch gets birds from a third-party and adds them to the db. eBirds get_obs() function checks our database for a match with the ebirds bird, and attaches the local picture if it exists.
 
 ***
 
@@ -10,6 +18,63 @@ Something
 ##### Progress:
 
 Something
+
+##### Next Steps:
+
+Something else
+
+##### Blockers:
+
+anything
+
+***
+
+#### Day 9 - Date: 01/25/2024
+
+##### Tasks/Issues:
+
+Today we need to finish the poller and design backend tests.
+
+##### Progress:
+
+Brian completed the poller today and Phil added a seeder. I was able to mock-up a Redux-implementing login/logout scheme. We then changed the poller to claim all of the Nuthatch data once per day. We went with Phil's implementation using a loop to schedule 4 events.
+
+```python
+for i in range(1,5):
+    schedule.every().day().do(get_bird_data(i))
+```
+
+I came up with the alternative solution:
+
+```python
+    pg_num = 1
+    schedule.every(5).seconds.do(lambda: get_bird_data(pg_num))
+
+    while True:
+        schedule.run_pending()
+        time.sleep(1)
+        pg_num += 1
+
+        if pg_num > 4:
+            pg_num = 1
+            time.sleep(360 * 24)
+```
+
+The last few items on the Nuthatch list are not valid, so we had to cut the list off at 300, or add logic to skip those:
+
+```python
+            if not (
+                bird.get("status")
+                and bird.get("images")
+                and bird.get("name")
+                and bird.get("sciName")
+            ):
+                continue
+```
+
+_Yesterday we noticed that the database serial number increases even on a failed `INSERT`. I searched the topic and found out [that is by design.](https://stackoverflow.com/questions/35849944/postgresql-serial-incremented-on-failed-constraint-insert)_
+
+_We decided to use `ENV PYTHONUNBUFFERED1` on the development poller container._
 
 ##### Next Steps:
 
