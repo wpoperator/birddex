@@ -78,11 +78,11 @@ _We decided to use `ENV PYTHONUNBUFFERED1` on the development poller container._
 
 ##### Next Steps:
 
-Something else
+Unit tests tomorrow
 
 ##### Blockers:
 
-anything
+None at this time.
 
 ***
 
