@@ -23,7 +23,6 @@ def get_bird_data(pg_num):
 if __name__ == "__main__":
     for i in range(1, 5):
         schedule.every().day.do(get_bird_data, i)
-        get_bird_data(i)
 
     while True:
         schedule.run_pending()
