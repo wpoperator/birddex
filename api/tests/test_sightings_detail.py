@@ -1,18 +1,13 @@
 from fastapi.testclient import TestClient
-from fastapi import Depends
 from authenticator import authenticator
 from main import app
-import json
 
 from queries.sightings import SightingsRepo
 
 from models import (
     UserOut,
     BirdOut,
-    HttpError,
-    SightingIn,
     SightingOut,
-    SightingInBase,
 )
 
 client = TestClient(app)
@@ -29,7 +24,8 @@ class FakeSightingsRepo:
                 location="Alice Wainwright Park",
                 lat=25.7483317,
                 lng=-80.2064008,
-                image="https://images.unsplash.com/photo-1677088441517-4ee9e91d84a2",
+                image="https://images.unsplash.com/"
+                "photo-1677088441517-4ee9e91d84a2",
                 user=UserOut(
                     id=1,
                     email="user1@example.com",
@@ -44,21 +40,12 @@ class FakeSightingsRepo:
                     common_name="White Ibis",
                     sci_name="Eudocimus albus",
                     conservation_status="Low Concern",
-                    image="https://images.unsplash.com/photo-1502202758319-377d4fe4b6fa",
+                    image="https://images.unsplash.com/"
+                    "photo-1502202758319-377d4fe4b6fa",
                 ),
             )
         ]
-
         return sightings
-
-
-class FakeShowQueries:
-    def save_shows(self, engine, shows):
-        pass
-
-
-def fake_get_engine():
-    return None
 
 
 def fake_get_current_account_data():
@@ -88,7 +75,8 @@ def test_sightings_detail():
             "location": "Alice Wainwright Park",
             "lat": 25.7483317,
             "lng": -80.2064008,
-            "image": "https://images.unsplash.com/photo-1677088441517-4ee9e91d84a2",
+            "image": "https://images.unsplash.com/"
+            "photo-1677088441517-4ee9e91d84a2",
             "user": {
                 "id": 1,
                 "email": "user1@example.com",
@@ -103,17 +91,16 @@ def test_sightings_detail():
                 "common_name": "White Ibis",
                 "sci_name": "Eudocimus albus",
                 "conservation_status": "Low Concern",
-                "image": "https://images.unsplash.com/photo-1502202758319-377d4fe4b6fa",
+                "image": "https://images.unsplash.com/"
+                "photo-1502202758319-377d4fe4b6fa",
             },
         }
     ]
 
     # Act
-
     response = client.get("/api/users/1/sightings/1")
 
     # Assert
-    # print(response.json())
     assert response.status_code == 200
     assert response.json() == list_of_sightings
 
