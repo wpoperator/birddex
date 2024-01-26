@@ -14,14 +14,14 @@ def get_bird_data(pg_num):
             print("Bird data retrieved successfully.")
         else:
             print(
-                "Failed to get bird data. Status code:" + response.status_code
+                "Failed to get bird data. Status code: " + response.status_code
             )
     except Exception as e:
         print(f"An error occurred: {e}")
 
 
 if __name__ == "__main__":
-    for i in range(1, 4):
+    for i in range(1, 5):
         schedule.every().day.do(get_bird_data, i)
         get_bird_data(i)
 

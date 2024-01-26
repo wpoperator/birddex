@@ -45,6 +45,7 @@ class BirdsRepo:
                         INSERT INTO birds
                             (common_name, sci_name, conservation_status, image)
                         VALUES (%s, %s, %s, %s)
+                        ON CONFLICT (common_name) DO NOTHING
                         RETURNING
                             id,
                             common_name,

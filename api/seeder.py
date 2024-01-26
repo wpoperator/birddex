@@ -142,11 +142,9 @@ async def seed_data():
                     sightings_repo = SightingsRepo()
                     for sighting in sightings:
                         sighting_dict = json.loads(sightings[sighting])
-                        # Get bird by common_name
                         bird_data = birds_repo.get_bird_by_nametype(
                             "common_name", sighting
                         )
-                        # Add key "bird_id" with value of Birds table id
                         sighting_dict["bird_id"] = bird_data[0].dict()["id"]
                         sightings_repo.create(SightingIn(**sighting_dict))
 

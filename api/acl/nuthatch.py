@@ -21,6 +21,13 @@ def get_birds(
         birds = content["entities"]
         results = []
         for bird in birds:
+            if not (
+                bird.get("status")
+                and bird.get("images")
+                and bird.get("name")
+                and bird.get("sciName")
+            ):
+                continue
             results.append(
                 BirdIn(
                     common_name=bird["name"],
