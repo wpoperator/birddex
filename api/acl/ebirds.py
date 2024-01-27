@@ -12,7 +12,8 @@ if not EBIRDS_API_KEY:
 
 
 def get_obs(
-    lat_lng: Tuple[float, float] | None = None
+    repo: BirdsRepo,
+    lat_lng: Tuple[float, float] | None = None,
 ) -> List[Observation] | None:
     headers = {"X-eBirdApiToken": EBIRDS_API_KEY}
     if lat_lng is None:
@@ -24,10 +25,11 @@ def get_obs(
     try:
         response = requests.get(url, headers=headers, params=params)
         data = json.loads(response.text)
-        repo = BirdsRepo()
+
         obs_list = []
-        i = 0
-        while len(obs_list) < 3 and i < len(data):
+        backup_list = []
+        i = len(data)
+        while len(obs_list) < 3 and i > 0:
             obs = data.pop(random.randint(0, len(data) - 1))
             our_birds = repo.get_bird_by_nametype(
                 "common_name", obs["comName"]
@@ -41,20 +43,21 @@ def get_obs(
                         image=our_birds[0].image,
                     )
                 )
-            i += 1
-        # If we can't find enough birds in our database, just return any 3
-        i = 0
-        while len(obs_list) < 3 and i < len(data):
-            obs = data.pop(random.randint(0, len(data) - 1))
-            obs_list.append(
-                Observation(
-                    common_name=obs["comName"],
-                    sci_name=obs["sciName"],
-                    location=obs["locName"],
-                    image=None,
+            else:  # set it aside if it's no good
+                backup_list.append(
+                    Observation(
+                        common_name=obs["comName"],
+                        sci_name=obs["sciName"],
+                        location=obs["locName"],
+                        image=None,
+                    )
                 )
-            )
-            i += 1
+            i -= 1
+
+        # If we can't find enough birds in our database, just return any 3
+        while len(obs_list) < 3 and len(backup_list) > 0:
+            obs_list.append(backup_list.pop())
+
         return obs_list
     except Exception as e:
         print(e)
