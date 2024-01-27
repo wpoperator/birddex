@@ -1,3 +1,15 @@
+#### Day 5 - Date: 01/26/2024
+
+##### Tasks/Issues:
+- Created unit test for create users.
+##### Progress:
+- Test is currently failing.
+##### Next Steps:
+- Find the issue with the test, fix the issue and get a successful test.
+##### Blockers:
+- Unit test continues to fail. I've fixed every bug i could find but at this point I'm not sure what I'm missing.
+
+***
 #### Day 4 - Date: 01/25/2024
 
 ##### Tasks/Issues:
