@@ -7,6 +7,8 @@ from models import Observation
 from typing import Tuple, List
 
 EBIRDS_API_KEY = os.environ.get("EBIRDS_API_KEY")
+if not EBIRDS_API_KEY:
+    raise ValueError("EBIRDS_API_KEY environment variable not defined")
 
 
 def get_obs(
@@ -22,13 +24,11 @@ def get_obs(
     try:
         response = requests.get(url, headers=headers, params=params)
         data = json.loads(response.text)
-
         repo = BirdsRepo()
         obs_list = []
         i = 0
         while len(obs_list) < 3 and i < len(data):
             obs = data.pop(random.randint(0, len(data) - 1))
-            print(obs)
             our_birds = repo.get_bird_by_nametype(
                 "common_name", obs["comName"]
             )
@@ -46,8 +46,6 @@ def get_obs(
         i = 0
         while len(obs_list) < 3 and i < len(data):
             obs = data.pop(random.randint(0, len(data) - 1))
-            print("----------------------imageless------------------")
-            print(obs)
             obs_list.append(
                 Observation(
                     common_name=obs["comName"],

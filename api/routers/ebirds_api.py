@@ -19,13 +19,19 @@ async def get_obs_US():
     return get_obs()
 
 
-@router.get("/ebirds/nearby", response_model=List[Observation])
+@router.get("/ebirds/nearby", response_model=List[Observation] | None)
 async def get_obs_nearby(
     account_data: dict = Depends(authenticator.get_current_account_data),
 ):
     try:
-        return get_obs((account_data["lat"], account_data["lng"]))
-    except HttpError:
+        data = get_obs((account_data["lat"], account_data["lng"]))
+        if data is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Cannot read eBirds data",
+            )
+        return data
+    except HTTPException:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Cannot read user data",

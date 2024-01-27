@@ -5,6 +5,8 @@ from typing import List
 from models import BirdIn
 
 NUTHATCH_API_KEY = os.environ["NUTHATCH_API_KEY"]
+if not NUTHATCH_API_KEY:
+    raise ValueError("NUTHATCH_API_KEY environment variable not defined")
 
 
 def get_birds(
@@ -22,10 +24,10 @@ def get_birds(
         results = []
         for bird in birds:
             if not (
-                bird.get("status")
-                and bird.get("images")
-                and bird.get("name")
-                and bird.get("sciName")
+                bird.get("status") and
+                bird.get("images") and
+                bird.get("name") and
+                bird.get("sciName")
             ):
                 continue
             results.append(
