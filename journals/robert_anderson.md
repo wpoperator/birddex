@@ -1,5 +1,68 @@
 ### Week 15
 
+#### Day 5 - Date: 01/26/2024
+
+##### Tasks/Issues:
+
+-   Create Unit Test
+
+##### Progress:
+
+-   Completed unit test for create bird function
+
+##### Next Steps:
+
+-   Frontend kickoff
+
+##### Blockers:
+
+-   None
+
+---
+
+#### Day 4 - Date: 01/25/2024
+
+##### Tasks/Issues:
+
+-   Finish Backed Merges
+
+##### Progress:
+
+-   Merged all API integrations
+-   Poller is working
+
+##### Next Steps:
+
+-   Tests
+
+##### Blockers:
+
+-   None
+
+---
+
+#### Day 3 - Date: 01/24/2024
+
+##### Tasks/Issues:
+
+-   Finish Sightings API
+
+##### Progress:
+
+-   Completed get call for sighting details
+-   Completed put call to update sighting
+-   Completed delete call to delete sighting
+
+##### Next Steps:
+
+-   Finish merge
+
+##### Blockers:
+
+-   Merge on Gitlab
+
+---
+
 #### Day 2 - Date: 01/23/2024
 
 ##### Tasks/Issues:
@@ -39,7 +102,7 @@
 
 ##### Blockers:
 
--
+-   None
 
 ---
 
@@ -124,4 +187,4 @@
 
 ##### Blockers:
 
--
+-   None
