@@ -29,6 +29,56 @@ anything
 
 ***
 
+#### Day 10 - Date: 01/26/2024
+
+##### Tasks/Issues:
+
+The backend was substantively completed yesterday and we only have to merge in Phil's data seeder. Today, we'll work on testing, and next week start on front-end work.
+
+##### Backend Testing Design
+
+**acl.ebirds** ->
+- [ ] Given 3 eBirds observations, and 3 `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 3, all with images_
+- [ ] Given 3 eBirds observations, and 1 `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 3, one with image_
+- [ ] Given 2 eBirds observations, and no `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 2, all without images_
+- [ ] Given eBirds fetch failed, _`get_obs()` should return None_
+
+**routers.ebirds_api ->**
+- [ ] Given 3 eBirds observations, and 3 `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 3, all with images_
+- [ ] Given 3 eBirds observations, and 1 `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 3, one with image_
+- [ ] Given 2 eBirds observations, and no `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 2, all without images_
+- [ ] Given ebirds fetch failed, _`get_obs()` should return `null`_
+
+**acl.nuthatch ->**
+- [ ] _`get_birds()` should return a **List** of **BirdIns** with length 100_
+- [ ] _`get_birds(2)` should return a **List** of **BirdIns** with length 100_
+- [ ] _first list should be different **BirdIns** from second list_
+- [ ] _`get_birds(page_size=25)` should return a **List** of **BirdIns** with length 25_
+
+**queries.users ->**
+- [ ] Given a user email that exists, _`UsersRepo.get()` should return the user data_
+- [ ] Given a user email that doesn't exist, _`UsersRepo.get()` should return None_
+
+**routers.users ->**
+- [ ] Given a valid user account, _`create_account()` should log the user in and return_ json including a bearer token along with the account info
+- [ ] Given a valid input for an email that already exists, _`create_account()` should raise HTTPException_
+
+##### Progress:
+
+The team completed 3 backend tests today. I've validated the eBirds endpoints and they do return a 200 response when called. I need to validate the acl function as well, using Mocker. It was difficult to parse the methods of `unittest.Mock`, but I was able to get it eventually.
+
+_`Mock` is capable of replacing a `requests.Response` object. I do have to make sure to assign the expected result to the .text or .json property as needed in the tested function._
+
+##### Next Steps:
+
+Monday we plan the frontend.
+
+##### Blockers:
+
+Learning unit testing, especially for APIs and databases
+
+***
+
 #### Day 9 - Date: 01/25/2024
 
 ##### Tasks/Issues:
@@ -37,16 +87,16 @@ Today we need to finish the poller and design backend tests.
 
 ##### Progress:
 
-Brian completed the poller today and Phil added a seeder. I was able to mock-up a Redux-implementing login/logout scheme. We then changed the poller to claim all of the Nuthatch data once per day. We went with Phil's implementation using a loop to schedule 4 events.
+Brian completed the poller today and Phil added a seeder that uses `asyncio` to add to the library 10 seconds after the `fastapi` container launches. I was able to mock-up a Redux-implementing login/logout scheme. We then changed the poller to claim all of the Nuthatch data once per day. We went with Phil's implementation using a loop to schedule 4 events.
 
-```python
+'''python
 for i in range(1,5):
     schedule.every().day().do(get_bird_data(i))
-```
+'''
 
-I came up with the alternative solution:
+The alternative solution I came up with is probably over-engineered, but I was happy to find a pythonic use for anonymous functions:
 
-```python
+'''python
     pg_num = 1
     schedule.every(5).seconds.do(lambda: get_bird_data(pg_num))
 
@@ -58,11 +108,11 @@ I came up with the alternative solution:
         if pg_num > 4:
             pg_num = 1
             time.sleep(360 * 24)
-```
+'''
 
 The last few items on the Nuthatch list are not valid, so we had to cut the list off at 300, or add logic to skip those:
 
-```python
+'''python
             if not (
                 bird.get("status")
                 and bird.get("images")
@@ -70,7 +120,7 @@ The last few items on the Nuthatch list are not valid, so we had to cut the list
                 and bird.get("sciName")
             ):
                 continue
-```
+'''
 
 _Yesterday we noticed that the database serial number increases even on a failed `INSERT`. I searched the topic and found out [that is by design.](https://stackoverflow.com/questions/35849944/postgresql-serial-incremented-on-failed-constraint-insert)_
 
@@ -78,11 +128,11 @@ _We decided to use `ENV PYTHONUNBUFFERED1` on the development poller container._
 
 ##### Next Steps:
 
-Unit tests tomorrow
+Tomorrow we work on unit testing and finish up backend
 
 ##### Blockers:
 
-None at this time.
+- None
 
 ***
 
