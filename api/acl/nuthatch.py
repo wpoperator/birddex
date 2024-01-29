@@ -2,9 +2,11 @@ import os
 import requests
 import json
 from typing import List
-from models import BirdIn
+from models import BirdIn, ApiError
 
 NUTHATCH_API_KEY = os.environ["NUTHATCH_API_KEY"]
+if not NUTHATCH_API_KEY:
+    raise ValueError("NUTHATCH_API_KEY environment variable not defined")
 
 
 def get_birds(
@@ -17,15 +19,17 @@ def get_birds(
     url = base_url + params
     try:
         response = requests.get(url, headers=headers)
+        if response.status_code != 200:
+            return ApiError(detail=response.text)
         content = json.loads(response.text)
         birds = content["entities"]
         results = []
         for bird in birds:
             if not (
-                bird.get("status")
-                and bird.get("images")
-                and bird.get("name")
-                and bird.get("sciName")
+                bird.get("status") and
+                bird.get("images") and
+                bird.get("name") and
+                bird.get("sciName")
             ):
                 continue
             results.append(
@@ -38,4 +42,4 @@ def get_birds(
             )
         return results
     except Exception as e:
-        print(e)
+        return ApiError(detail=e)
