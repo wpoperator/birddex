@@ -63,13 +63,17 @@ def seed_data():
                     users_repo = UsersRepo()
 
                     users = json.loads(data)
-                    for user in users:
-                        hash_password = authenticator.hash_password(
-                            user["password"]
-                        )
-                        users_repo.create(UserIn(**user), hash_password)
+                    try:
+                        for user in users:
+                            hash_password = authenticator.hash_password(
+                                user["password"]
+                            )
+                            users_repo.create(UserIn(**user), hash_password)
 
-                    return True
+                        print("Seeding Users table complete")
+                        return True
+                    except Exception as e:
+                        return {"Error populating Users table: ": e}
 
             def seed_birds():
                 data_test = cur.execute("SELECT COUNT(*) FROM birds")
@@ -6567,6 +6571,7 @@ def seed_data():
                                     image=bird["images"][0],
                                 )
                             )
+                        print("Seeding Birds table complete")
                         return True
                     except Exception as e:
                         return {"Error populating Birds table: ": e}
@@ -6637,19 +6642,23 @@ def seed_data():
 
                     birds_repo = BirdsRepo()
                     sightings_repo = SightingsRepo()
-                    for sighting in sightings:
-                        sighting_dict = json.loads(sightings[sighting])
-                        bird_data = birds_repo.get_bird_by_nametype(
-                            "common_name", sighting
-                        )
-                        sighting_dict["bird_id"] = bird_data[0].dict()["id"]
-                        sightings_repo.create(SightingIn(**sighting_dict))
 
-                    return True
+                    try:
+                        for sighting in sightings:
+                            sighting_dict = json.loads(sightings[sighting])
+                            bird_data = birds_repo.get_bird_by_nametype(
+                                "common_name", sighting
+                            )
+                            sighting_dict["bird_id"] = bird_data[0].dict()[
+                                "id"
+                            ]
+                            sightings_repo.create(SightingIn(**sighting_dict))
+
+                        print("Seeding Sightings table complete")
+                        return True
+                    except Exception as e:
+                        return {"Error populating Sightings table: ": e}
 
             seed_users()
-            print("Seeding Users table complete")
             seed_birds()
-            print("Seeding Birds table complete")
             seed_sightings()
-            print("Seeding Sightings table complete")

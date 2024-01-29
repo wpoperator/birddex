@@ -88,3 +88,7 @@ class Observation(BaseModel):
     sci_name: str
     location: str
     image: str | None
+
+
+class ApiError(BaseModel):
+    detail: str
