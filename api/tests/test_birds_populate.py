@@ -12,13 +12,17 @@ class FakeNuthatch:
                 "common_name": "Golduck",
                 "sci_name": "BigBlueDuck",
                 "conservation_status": "LC",
-                "image": "https://assets.pokemon.com/assets/cms2/img/pokedex/full/055.png",
+                "image":
+                "https://assets.pokemon.com/assets\
+                    /cms2/img/pokedex/full/055.png",
             },
             {
                 "common_name": "Psyduck",
                 "sci_name": "CrazyDuck",
                 "conservation_status": "LC",
-                "image": "https://assets.pokemon.com/assets/cms2/img/pokedex/full/054.png",
+                "image":
+                "https://assets.pokemon.com/assets\
+                    /cms2/img/pokedex/full/054.png",
             },
         ]
 
@@ -41,4 +45,4 @@ def test_populate_table():
 
     # Assert
     assert response.status_code == 200
-    assert response.json() == True
+    assert response.json()
