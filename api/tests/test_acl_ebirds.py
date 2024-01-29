@@ -86,6 +86,7 @@ class TestGetObs(unittest.TestCase):
         repo = FakeBirdsRepo()  # This is the repo we're testing
         repo.setBirds(0)
 
+        mock_response.status_code = 200
         mock_response.text = json.dumps(
             [
                 {
@@ -141,6 +142,7 @@ class TestGetObs(unittest.TestCase):
         repo = FakeBirdsRepo()  # This is the repo we're testing
         repo.setBirds(2)
 
+        mock_response.status_code = 200
         mock_response.text = json.dumps(
             [
                 {
@@ -202,6 +204,7 @@ class TestGetObs(unittest.TestCase):
         repo = FakeBirdsRepo()  # This is the repo we're testing
         repo.setBirds(3)
 
+        mock_response.status_code = 200
         mock_response.text = json.dumps(
             [
                 {
