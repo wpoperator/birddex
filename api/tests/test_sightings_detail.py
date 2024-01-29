@@ -1,5 +1,4 @@
 from fastapi.testclient import TestClient
-from authenticator import authenticator
 from main import app
 
 from queries.sightings import SightingsRepo
@@ -48,23 +47,8 @@ class FakeSightingsRepo:
         return sightings
 
 
-def fake_get_current_account_data():
-    return UserOut(
-        id=1,
-        email="beowulf@geats.com",
-        first_name="Emily",
-        last_name="Johnson",
-        location="Miami, FL",
-        lat=81.265,
-        lng=-13.151,
-    )
-
-
 def test_sightings_detail():
     # Arrange
-    app.dependency_overrides[
-        authenticator.get_current_account_data
-    ] = fake_get_current_account_data
 
     app.dependency_overrides[SightingsRepo] = FakeSightingsRepo
 
