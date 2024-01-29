@@ -1,3 +1,67 @@
+
+#### Day 5 - Date: 02/02/2024
+
+##### Tasks/Issues:
+-
+##### Progress:
+-
+##### Next Steps:
+-
+##### Blockers:
+-
+
+***
+#### Day 4 - Date: 02/01/2024
+
+##### Tasks/Issues:
+-
+##### Progress:
+-
+##### Next Steps:
+-
+##### Blockers:
+-
+
+***
+#### Day 3 - Date: 01/31/2024
+
+##### Tasks/Issues:
+-
+##### Progress:
+-
+##### Next Steps:
+-
+##### Blockers:
+-
+***
+
+#### Day 2 - Date: 01/30/2024
+
+##### Tasks/Issues:
+-
+##### Progress:
+-
+##### Next Steps:
+-
+##### Blockers:
+-
+
+***
+#### Day 1 - Date: 01/29/2024
+
+##### Tasks/Issues:
+- Deleted unit test for create users after advisement from Riley. Was instructed to take care of a test for a get method as post method testing tends to be over complicated.
+- Created unit test for populate_table(test_birds_populate.py) and test passed.
+##### Progress:
+- Complete
+##### Next Steps:
+- Front end development- Landing page.
+##### Blockers:
+- None
+***
+
+### Week 16
+
 #### Day 5 - Date: 01/26/2024
 
 ##### Tasks/Issues:
