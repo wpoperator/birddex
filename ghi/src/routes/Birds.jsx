@@ -9,8 +9,17 @@ import { useGetBirdsQuery } from '../Components/birds/birds'
 import {Provider} from 'react-redux';
 
 function Board() {
-    const birds = useGetBirdsQuery();
+    const birdsResult = useGetBirdsQuery();
+    // const sightingsResult = useGetSightingsQuery(1);
     const dispatch = useDispatch();
+
+    if (birdsResult.isLoading) {
+        return (<div>Data Loading...</div>)
+    }
+
+    let birds = birdsResult.data
+    // let sightings = sightingsResult.data
+    // console.log(sightings)
 
 
     // const listItems = [
@@ -34,58 +43,48 @@ function Board() {
     // const [listPos, setListPosition] = useState(-1)
 
 
-    // const rowBuilder = (cards, i, row, listPos) => {
-    //     const newRow = [];
-    //     do {
-    //         if (i<cards.length) {
-    //             cards[i].row = row;
-    //             newRow.push((<Card key={cards[i].id} rowNum={row} card={cards[i]} onClick={
-    //                 (e, listPos) => {
-    //                     e.preventDefault();
-    //                     console.log(listPos)
-    //                     console.log(row)
-    //                     listPos ?
-    //                         setListPosition(row) :
-    //                         setListPosition(-1)
-    //                     }}
-    //                 />)
-    //             );
-    //         } else {
-    //             newRow.push((<div key={row + '' + i} className="col"></div>));
-    //         }
-    //         i++;
-    //     } while (i % 4 !== 0)
-    //     return [i, (
-    //       <div className="container" key={"row"+row}>
-    //         <div className="row">
-    //           {newRow}
-    //         </div>
-    //         {listPos !== row ? null : (
-    //           <div>
-    //             <List listItems={listItems}/>
-    //           </div>)}
-    //       </div>
-    //     )]
-    // }
-    // let row = 0;
-    // let rows = [];
-    // let i = 0;
-    // while (i < cards.length) {
-    //     const [x, jsx] = rowBuilder(cards, i, row, listPos);
-    //     rows.push(jsx);
-    //     i = x;
+    const rowBuilder = (birds, i, row) => {
+        const newRow = [];
+        do {
+            if (i<birds.length) {
+                // birds[i].row = row;
+                newRow.push((<Card key={birds[i].id} rowNum={row} info={birds[i]}/>));
+            } else {
+                newRow.push((<div key={row + '' + i} className="col"></div>));
+            }
+            i++;
+        } while (i % 4 !== 0)
+        return [i, (
+            <div className="container" key={"row"+row}>
+                <div className="row">
+                    {newRow}
+                </div>
+                {/* <div>
+                    <SightingsList/>
+                </div> */}
+            </div>
+        )]
+    }
+    // let listPos = -1;
+    let row = 0;
+    let rows = [];
+    let i = 0;
+    while (i < birds.length) {
+        const [x, jsx] = rowBuilder(birds, i, row);
+        rows.push(jsx);
+        i = x;
 
-    //     row++;
-    // }
+        row++;
+    }
+
     return (
         <>
-            <div className="container row">
-                { console.log(birds) }
-                {/* <Counter className="col" />
-                <Name className="col"/> */}
-            </div>
-            {/* <button onClick={() => setListPosition(-1)}>Switch</button>
-              {rows} */}
+            {/* <div className="container row">
+                { console.log(birds.data[101]) }
+                <Counter className="col" />
+                <Name className="col"/>
+            </div> */}
+            {rows}
         </>
     )
 }
