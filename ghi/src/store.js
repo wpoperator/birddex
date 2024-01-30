@@ -3,7 +3,6 @@ import { setupListeners } from '@reduxjs/toolkit/query';
 import userReducer from './Components/authUser/userSlice';
 import { birdsApi } from './Components/birds/birds';
 import { sightingsApi } from './Components/sightings/sightings';
-// import sightingsReducer from '../features/sightings/sightingsSlice';
 import { picsumApi } from './Components/picsum_api/picsumApi';
 
 

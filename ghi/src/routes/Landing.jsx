@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
 
 import * as Components from '../Components/LandingComp.jsx'
-import setId from '../Components/authUser/userSlice.js'
+import { setId } from '../Components/authUser/userSlice.js'
 
 const defaultUserInfo = {
     first_name: '',
