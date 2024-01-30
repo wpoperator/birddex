@@ -1,9 +1,16 @@
 import { NavLink } from 'react-router-dom'
 import {useGetTokenQuery, useLogoutMutation} from './api/birddexApi'
+import { useNavigate } from 'react-router-dom'
 
 function Nav() {
     const {data: user } = useGetTokenQuery()
     const [logout] = useLogoutMutation()
+    const navigate = useNavigate()
+
+    const handleLogout = async () => {
+        await logout()
+        navigate('/')
+    }
 
     return (
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
@@ -38,7 +45,14 @@ function Nav() {
                             </NavLink>
                         </li>
                     </ul>
-                    {user && <button className="btn btn-outline-danger" onClick={logout}>Lougout</button>}
+                    {user &&
+                        <button
+                            className="btn btn-outline-danger"
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
+                    }
                 </div>
             </div>
         </nav>

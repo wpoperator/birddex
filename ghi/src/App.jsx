@@ -1,9 +1,6 @@
 // This makes VSCode check types as if you are using TypeScript
 //@ts-check
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { useState, useEffect } from 'react'
-import ErrorNotification from './Components/ErrorNotification'
-import Construct from './Components/Construct'
 import './App.css'
 import Nav from './Components/Nav.jsx'
 import Landing from './routes/Landing.jsx'

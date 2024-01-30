@@ -1,9 +1,8 @@
 import React from 'react'
-import { Navigate } from 'react-router-dom'
-import { useSelector, useDispatch } from 'react-redux'
-import { useLoginMutation, useGetTokenQuery } from '../Components/api/birddexApi.js'
+import { useEffect } from 'react'
+import { useLoginMutation, useSignupMutation } from '../Components/api/birddexApi.js'
 import * as Components from '../Components/LandingComp.jsx'
-import { setId } from '../Components/authUser/userSlice.js'
+import { useNavigate } from 'react-router-dom'
 
 const defaultUserInfo = {
     first_name: '',
@@ -14,127 +13,49 @@ const defaultUserInfo = {
 }
 
 function Landing() {
+    // holds the state of the overlay
     const [signIn, toggle] = React.useState(true)
+    // holds the state of the form data
     const [userInfo, setUserInfo] = React.useState(defaultUserInfo)
+    // holds any active error message
     const [err, setErr] = React.useState(null)
-    const {data: authUser} = useGetTokenQuery()
-    const [login] = useLoginMutation()
-    const dispatch = useDispatch()
+    // RTK Query state
+    const [login, loginStatus] = useLoginMutation();
+    const [signup, signupStatus] = useSignupMutation();
 
+    const navigate = useNavigate()
+
+    // on login success navigate, on error display the error
+    useEffect(() => {
+        if (loginStatus.isSuccess || signupStatus.isSuccess) {
+            navigate('/dashboard')
+        }
+        if (loginStatus.isError) {
+            setErr('Invalid login credentials')
+        } else if (signupStatus.isError) {
+            setErr("Invalid signup credentials")
+        }
+    }, [loginStatus, signupStatus, navigate])
+
+    // changes the displayed OverlayComponent
     const reset = () => {
         toggle(!signIn)
         setUserInfo(defaultUserInfo)
+        setErr(null)
     }
 
-    // GET /token, respond accordingly.
-    // const getToken = async () => {
-    //     const url = 'http://localhost:8000/token'
-
-    //     const fetchConfig = {
-    //         method: 'get',
-    //         credentials: 'include',
-    //     }
-
-    //     try {
-    //     const response = await fetch(url, fetchConfig)
-
-    //     if (response.ok) {
-    //         const data = await response.json()
-    //         if (data !== null) {
-    //             dispatch(setId(data.user.id))
-    //         }
-    //     } else {
-    //         setErr(
-    //           <div
-    //             className={"alert alert-warning alert-dismissible"}
-    //             role="alert"
-    //           >
-    //             {response.status_code +
-    //               " Invalid request at GET/token API: " +
-    //               response.test}
-    //           </div>
-    //         );
-    //     }
-    //     } catch (e) {
-    //         setErr(
-    //           <div
-    //             className={"alert alert-danger alert-dismissible"}
-    //             role="alert">{"Failed to fetch at Manufacturers API: " + e}
-    //           </div>
-    //         );
-    //     }
-    // }
-
-    // React.useEffect(() => {
-    //     getToken()
-    // }, [])
-
+    // login or signup according to the form used
     const handleSubmit = (e) => {
         e.preventDefault()
-        login(username, password)
-        e.target.reset()
+
+        if (e.target.name === 'signInForm') {
+            login({email: userInfo.email, password: userInfo.password})
+        } else {
+            signup(userInfo)
+        }
     }
 
-    // const handleSubmit = async (e) => {
-    //     e.preventDefault()
-
-    //     let url
-    //     let fetchConfig
-    //     if (e.target.name === 'signInForm') {
-    //         url = 'http://localhost:8000/token'
-
-    //         fetchConfig = {
-    //             method: 'post',
-    //             credentials: 'include',
-    //             body: new URLSearchParams({
-    //                 username: userInfo.email,
-    //                 password: userInfo.password,
-    //             }),
-    //             headers: {
-    //                 'Content-Type': 'application/x-www-form-urlencoded',
-    //             },
-    //         }
-    //     } else {
-    //         url = 'http://localhost:8000/api/users'
-
-    //         fetchConfig = {
-    //             method: 'post',
-    //             credentials: 'include',
-    //             body: JSON.stringify(userInfo),
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //             },
-    //         }
-    //     }
-
-    //     try {
-    //         const response = await fetch(url, fetchConfig)
-
-    //         if (response.ok) {
-    //             getToken()
-    //         } else {
-    //             setErr(
-    //                 <div
-    //                     className={'alert alert-warning alert-dismissible'}
-    //                     role="alert"
-    //                 >
-    //                     {response.status_code +
-    //                         ' Invalid request at GET/token API: ' +
-    //                         response.test}
-    //                 </div>
-    //             )
-    //         }
-    //     } catch (e) {
-    //         setErr(
-    //           <div
-    //                 className={'alert alert-danger alert-dismissible'}
-    //                 role="alert"
-    //             >
-    //                 {'Failed to fetch at Manufacturers API: ' + e}
-    //             </div>
-    //         )
-    //     }
-    // }
+    // update form data
     const handleChange = (e) => {
         setUserInfo({
             ...userInfo,
@@ -144,7 +65,6 @@ function Landing() {
 
     return (
         <>
-            {authUser ? <Navigate to="/dashboard" /> : null}
             <Components.CenteredContainer>
                 <Components.Container>
                     <Components.SignUpContainer $signin={signIn}>
@@ -160,8 +80,7 @@ function Landing() {
                                     }
                                     role="alert"
                                 >
-                                    {'Failed to fetch at Manufacturers API: ' +
-                                        err}
+                                    {err}
                                 </div>
                             ) : null}
                             <Components.Input
@@ -216,8 +135,7 @@ function Landing() {
                                     }
                                     role="alert"
                                 >
-                                    {'Failed to fetch at Manufacturers API: ' +
-                                        err}
+                                    {err}
                                 </div>
                             ) : null}
                             <Components.Input
