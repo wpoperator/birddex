@@ -1,3 +1,7 @@
+import Card from "../Components/Card"
+// import List from "./List"
+// import { Counter } from "../features/counter/Counter"
+// import { Name } from "../features/name/Name"
 // import { useState } from "react"
 import { useSelector, useDispatch } from 'react-redux';
 import { useGetBirdsQuery } from '../Components/birds/birds'
@@ -13,13 +17,12 @@ function Board() {
     const dispatch = useDispatch();
 
     if (birdsResult.isLoading) {
-        return (<div>Data Loading...</div>)
+        return <div>Data Loading...</div>
     }
 
     let birds = birdsResult.data
     let sightings = sightingsResult.data
     // console.log(sightings)
-
 
     // const listItems = [
     //     {
@@ -41,19 +44,18 @@ function Board() {
     // ]
     // const [listPos, setListPosition] = useState(-1)
 
-
     const rowBuilder = (birds, i, row) => {
-        const newRow = [];
+        const newRow = []
         do {
-            if (i<birds.length) {
+            if (i < birds.length) {
                 // birds[i].row = row;
                 let sightingData = sightings.filter((sighting) => sighting.bird.id === birds[i].id)
                 // if (sightingData.length) console.log(sightingData[0])
                 newRow.push((<Card key={birds[i].id} rowNum={row} info={birds[i]} sighting={sightingData[0] ? "tan" : "white"}/>));
             } else {
-                newRow.push((<div key={row + '' + i} className="col"></div>));
+                newRow.push(<div key={row + '' + i} className="col"></div>)
             }
-            i++;
+            i++
         } while (i % 4 !== 0)
         return [i, (
             <div className="container" key={"row"+row}>
@@ -68,15 +70,15 @@ function Board() {
         )]
     }
     // let listPos = -1;
-    let row = 0;
-    let rows = [];
-    let i = 0;
+    let row = 0
+    let rows = []
+    let i = 0
     while (i < birds.length) {
-        const [x, jsx] = rowBuilder(birds, i, row);
-        rows.push(jsx);
-        i = x;
+        const [x, jsx] = rowBuilder(birds, i, row)
+        rows.push(jsx)
+        i = x
 
-        row++;
+        row++
     }
 
     return (
@@ -91,4 +93,4 @@ function Board() {
     )
 }
 
-export default Board;
+export default Board
