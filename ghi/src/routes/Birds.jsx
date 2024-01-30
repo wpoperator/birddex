@@ -8,8 +8,8 @@ import { useGetBirdsQuery, useGetSightingsQuery } from '../Components/api/birdde
 
 function Board() {
     const birdsResult = useGetBirdsQuery()
-    const sightingsResult = useGetSightingsQuery(1);
-    console.log(sightingsResult)
+    
+
     if (birdsResult.isLoading) {
         return <div>Data Loading...</div>
     }

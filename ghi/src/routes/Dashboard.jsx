@@ -1,15 +1,11 @@
 import {useState, useEffect} from "react";
 import { Navigate } from "react-router-dom";
 import Carousel from "../Components/Carousel"
-import { useGetSightingsQuery } from "../Components/sightings/sightings";
 import { useSelector } from "react-redux";
 
 function Dashboard() {
     const user = useSelector((state) => state.user.value);
     const [authUser, setAuthUser] = useState(true);
-    const { data, error, isLoading } = useGetSightingsQuery(1);
-    console.log(user)
-    console.log(data)
     // GET /token, respond accordingly.
     const getToken = async () => {
         const url = 'http://localhost:8000/token'
