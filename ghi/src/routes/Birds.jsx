@@ -1,48 +1,26 @@
-import Card from "../Components/Card"
-// import List from "./List"
-// import { Counter } from "../features/counter/Counter"
-// import { Name } from "../features/name/Name"
 // import { useState } from "react"
 import { useSelector, useDispatch } from 'react-redux';
-import { useGetBirdsQuery } from '../Components/birds/birds'
-import { useGetSightingsQuery } from '../Components/sightings/sightings'
+import { useGetBirdsQuery, useGetSightingsQuery } from '../Components/api/birddexApi'
+import { setListPosition, setListItems } from "../Components/listPosition/listPositionSlice";
 import {Provider} from 'react-redux';
 // import Carousel from "../Components/Carousel"
 import Card from "../Components/Card"
 import Accordion from "../Components/Accordion"
+import useWindowDimensions from "../Components/windowDimensions/windowDimensions"
 
-function Board() {
-    const birdsResult = useGetBirdsQuery();
-    const sightingsResult = useGetSightingsQuery(1);
+
+function BirdsPage() {
+    const {data:birds,error:birdsError,isLoading:birdsLoading} = useGetBirdsQuery()
+    const {data:sightings,error:sightingsError,isLoading:sightingsLoading} = useGetSightingsQuery(1)
     const dispatch = useDispatch();
 
-    if (birdsResult.isLoading) {
+    const listSet = useSelector((state) => state.listPosition.value)
+
+    if (birdsLoading || sightingsLoading) {
         return <div>Data Loading...</div>
     }
-
-    let birds = birdsResult.data
-    let sightings = sightingsResult.data
-    // console.log(sightings)
-
-    // const listItems = [
-    //     {
-    //         id: 1,
-    //         common_name: "Blue jay",
-    //         image: "",
-    //         scientific_name: "",
-    //         region: "",
-    //         status: ""
-    //     },
-    //     {
-    //         id: 2,
-    //         common_name: "Eagle",
-    //         image: "",
-    //         scientific_name: "",
-    //         region: "",
-    //         status: ""
-    //     }
-    // ]
-    // const [listPos, setListPosition] = useState(-1)
+    const { height, width } = useWindowDimensions()
+    console.log('h: ' + height + ', w: ' + width)
 
     const rowBuilder = (birds, i, row) => {
         const newRow = []
@@ -50,26 +28,25 @@ function Board() {
             if (i < birds.length) {
                 // birds[i].row = row;
                 let sightingData = sightings.filter((sighting) => sighting.bird.id === birds[i].id)
+                // console.log(sightingData);
                 // if (sightingData.length) console.log(sightingData[0])
-                newRow.push((<Card key={birds[i].id} rowNum={row} info={birds[i]} sighting={sightingData[0] ? "tan" : "white"}/>));
+                newRow.push((<Card key={birds[i].id} rowNum={row} info={birds[i]} sighting={sightingData}/>));
             } else {
                 newRow.push(<div key={row + '' + i} className="col"></div>)
             }
             i++
-        } while (i % 4 !== 0)
+        } while (i % 3 !== 0)
         return [i, (
             <div className="container" key={"row"+row}>
                 <div className="row">
                     {newRow}
                 </div>
-                <div className="invisible" id={"sightingsRow"+row} name="sightingsRow" key={"sightingsRow"+row}>
-                    <p>test</p>
-                    {/* <Accordion info={{}} /> */}
+                <div>
+                    {listSet.row !== row ? null : (<><Accordion info={listSet.listItems}/></>)}
                 </div>
             </div>
         )]
     }
-    // let listPos = -1;
     let row = 0
     let rows = []
     let i = 0
@@ -83,14 +60,9 @@ function Board() {
 
     return (
         <>
-            {/* <div className="container row">
-                { console.log(birds.data[101]) }
-                <Counter className="col" />
-                <Name className="col"/>
-            </div> */}
             {rows}
         </>
     )
 }
 
-export default Board
+export default BirdsPage
