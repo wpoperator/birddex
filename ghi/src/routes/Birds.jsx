@@ -19,8 +19,9 @@ function BirdsPage() {
     if (birdsLoading || sightingsLoading) {
         return <div>Data Loading...</div>
     }
-    const { height, width } = useWindowDimensions()
-    console.log('h: ' + height + ', w: ' + width)
+
+    // const modu = useWindowDimensions()
+    // console.log(modu)
 
     const rowBuilder = (birds, i, row) => {
         const newRow = []
@@ -35,7 +36,7 @@ function BirdsPage() {
                 newRow.push(<div key={row + '' + i} className="col"></div>)
             }
             i++
-        } while (i % 3 !== 0)
+        } while (i % 4 !== 0)
         return [i, (
             <div className="container" key={"row"+row}>
                 <div className="row">
