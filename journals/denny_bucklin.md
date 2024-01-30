@@ -7,6 +7,11 @@
 - **Handle errors appropriately**: eBirds and Nuthatch APIs will return None if they encounter an error, and the backend terminal will print the error. These are not critical user-facing components, and frontend will have to decide what to do with the result.
 - **Get/put data in data store or perform other business logic**: Nuthatch gets birds from a third-party and adds them to the db. eBirds get_obs() function checks our database for a match with the ebirds bird, and attaches the local picture if it exists.
 
+#### Frontend
+- **Utilizes one or more hooks or RTK method**:
+- **A click-handler or use of useEffect**:
+- **Gets/updates remote data using appropriate method**:
+
 ***
 
 #### Day X - Date: 01/17/2024
@@ -29,6 +34,28 @@ anything
 
 ***
 
+#### Day 11 - Date: 01/29/2024
+
+##### Tasks/Issues:
+
+On Friday, I ended up only coding tests for `acl_ebirds` and `ebirds_api`, and I modified some of the expectations of the tests. I also needed to modify the functions that I was testing, and improve their error handling. Over the weekend, I used Redux to implement the list insertion.
+
+Today we need to get started on front end.
+
+##### Progress:
+
+We helped Brian finish up, and merged everyone's changes from unit testing. Then we decided on using Redux and began building the `store.js`.
+
+_We were stuck on the Landing page for hours because `dispatch()` was receiving an undefined action. We tried console.logging all the data, and everything said it should be working. We finally noticed that the line `import setId from '...'` should have been `import { setId } from '...'` after changing that, our page was up and ready to go. Somtimes it's the little things..._
+
+##### Next Steps:
+
+Next we need to complete updating the login logic and
+
+##### Blockers:
+
+None at this time.
+
 #### Day 10 - Date: 01/26/2024
 
 ##### Tasks/Issues:
@@ -38,26 +65,26 @@ The backend was substantively completed yesterday and we only have to merge in P
 ##### Backend Testing Design
 
 **acl.ebirds** ->
-- [ ] Given 3 eBirds observations, and 3 `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 3, all with images_
-- [ ] Given 3 eBirds observations, and 1 `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 3, one with image_
-- [ ] Given 2 eBirds observations, and no `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 2, all without images_
-- [ ] Given eBirds fetch failed, _`get_obs()` should return None_
+- Given 3 eBirds observations, and 3 `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 3, all with images_
+- Given 3 eBirds observations, and 1 `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 3, one with image_
+- Given 2 eBirds observations, and no `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 2, all without images_
+- Given eBirds fetch failed, _`get_obs()` should return None_
 
 **routers.ebirds_api ->**
-- [ ] Given 3 eBirds observations, and 3 `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 3, all with images_
-- [ ] Given 3 eBirds observations, and 1 `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 3, one with image_
-- [ ] Given 2 eBirds observations, and no `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 2, all without images_
-- [ ] Given ebirds fetch failed, _`get_obs()` should return `null`_
+- Given 3 eBirds observations, and 3 `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 3, all with images_
+- Given 3 eBirds observations, and 1 `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 3, one with image_
+- Given 2 eBirds observations, and no `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 2, all without images_
+- Given ebirds fetch failed, _`get_obs()` should return `null`_
 
 **acl.nuthatch ->**
-- [ ] _`get_birds()` should return a **List** of **BirdIns** with length 100_
-- [ ] _`get_birds(2)` should return a **List** of **BirdIns** with length 100_
-- [ ] _first list should be different **BirdIns** from second list_
-- [ ] _`get_birds(page_size=25)` should return a **List** of **BirdIns** with length 25_
+- _`get_birds()` should return a **List** of **BirdIns** with length 100_
+- _`get_birds(2)` should return a **List** of **BirdIns** with length 100_
+- _first list should be different **BirdIns** from second list_
+- _`get_birds(page_size=25)` should return a **List** of **BirdIns** with length 25_
 
 **queries.users ->**
-- [ ] Given a user email that exists, _`UsersRepo.get()` should return the user data_
-- [ ] Given a user email that doesn't exist, _`UsersRepo.get()` should return None_
+- Given a user email that exists, _`UsersRepo.get()` should return the user data_
+- Given a user email that doesn't exist, _`UsersRepo.get()` should return None_
 
 **routers.users ->**
 - [ ] Given a valid user account, _`create_account()` should log the user in and return_ json including a bearer token along with the account info
@@ -65,7 +92,7 @@ The backend was substantively completed yesterday and we only have to merge in P
 
 ##### Progress:
 
-The team completed 3 backend tests today. I've validated the eBirds endpoints and they do return a 200 response when called. I need to validate the acl function as well, using Mocker. It was difficult to parse the methods of `unittest.Mock`, but I was able to get it eventually.
+The team completed 3 backend tests today. I've validated the eBirds endpoints and they do return a 200 response when called. Instructor Dalonte pointed out that for our api call, all I need to know is that I can get a 200 response. What's in the response doesn't matter in this function. I need to validate the acl function as well, using Mocker. It was difficult to parse the methods of `unittest.Mock`, but I was able to get it eventually.
 
 _`Mock` is capable of replacing a `requests.Response` object. I do have to make sure to assign the expected result to the .text or .json property as needed in the tested function._
 
