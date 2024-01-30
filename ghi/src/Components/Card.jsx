@@ -1,4 +1,16 @@
+// import React from "react";
+
 function Card(props) {
+
+    const showSighting = () => {
+        let sightingsRows = document.getElementsByName("sightingsRow")
+        console.log(sightingsRows.length);
+        for (const sightingsRow of sightingsRows) {
+            sightingsRow.className = "invisible"
+        }
+        let currentSightingsRow = document.getElementById('sightingsRow'+props.rowNum)
+        currentSightingsRow.className = currentSightingsRow.className === "invisible" ? "visible" : "invisible"
+    };
 
     return (
         <div className="card" style={{ width: '18rem' }}>
@@ -11,17 +23,15 @@ function Card(props) {
                 <li className="list-group-item">{props.info.conservation_status}</li>
             </ul>
             <div className="card-body">
-                <a href="#" className="card-link">
+                <a href="#!" className="card-link">
                     Add Sighting
                 </a>
-                <a href="#" className="card-link">
+                <a href="#!" className="card-link" onClick={showSighting}>
                     Show Sighting
                 </a>
             </div>
         </div>
     )
-
-
 }
 
 export default Card

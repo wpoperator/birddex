@@ -59,9 +59,10 @@ function Board() {
                 <div className="row">
                     {newRow}
                 </div>
-                {/* <div>
-                    <SightingsList/>
-                </div> */}
+                <div className="invisible" id={"sightingsRow"+row} name="sightingsRow" key={"sightingsRow"+row}>
+                    <p>test</p>
+                    {/* <SightingsList/> */}
+                </div>
             </div>
         )]
     }
