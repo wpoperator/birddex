@@ -1,7 +1,7 @@
 import React from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
-
+import { useGetSightingsQuery } from '../Components/sightings/sightings.js'
 import * as Components from '../Components/LandingComp.jsx'
 import { setId } from '../Components/authUser/userSlice.js'
 
@@ -16,8 +16,9 @@ const defaultUserInfo = {
 function Landing() {
     const [signIn, toggle] = React.useState(true)
     const [userInfo, setUserInfo] = React.useState(defaultUserInfo)
-    const authUser = useSelector((state) => state.user);
-    const dispatch = useDispatch();
+    const [err, setErr] = React.useState(null)
+    const authUser = useSelector((state) => state.user)
+    const dispatch = useDispatch()
 
     const reset = () => {
         toggle(!signIn)
@@ -33,28 +34,34 @@ function Landing() {
             credentials: 'include',
         }
 
-        // try {
-            const response = await fetch(url, fetchConfig)
+        try {
+        const response = await fetch(url, fetchConfig)
 
-            if (response.ok) {
-                const data = await response.json()
-                console.log(data)
-                if (data !== null) {
-                    dispatch(setId(data.user.id))
-                }
-            } else {
-                // TODO handle unauthorized error
-                // setErr(
-                //     <div className={"alert alert-warning alert-dismissible"} role="alert">{"Invalid request at GET/token API"}</div>
-                // );
+        if (response.ok) {
+            const data = await response.json()
+            if (data !== null) {
+                dispatch(setId(data.user.id))
             }
-        // } catch (e) {
-            // TODO handle fetch error
-            // setErr(
-            //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
-            // );
-            // console.log('Failed to fetch at Get Token API: ' + e)
-        // }
+        } else {
+            setErr(
+              <div
+                className={"alert alert-warning alert-dismissible"}
+                role="alert"
+              >
+                {response.status_code +
+                  " Invalid request at GET/token API: " +
+                  response.test}
+              </div>
+            );
+        }
+        } catch (e) {
+            setErr(
+              <div
+                className={"alert alert-danger alert-dismissible"}
+                role="alert">{"Failed to fetch at Manufacturers API: " + e}
+              </div>
+            );
+        }
     }
 
     React.useEffect(() => {
@@ -98,24 +105,30 @@ function Landing() {
 
             if (response.ok) {
                 getToken()
-                // const data = await response.json()
-                // dispatch(setId(data.user.id))
-                console.log(authUser.value)
             } else {
-                // TODO handle unauthorized error
-                // setErr(
-                //     <div className={"alert alert-warning alert-dismissible"} role="alert">{"Invalid request at Manufacturers API"}</div>
-                // );
+                setErr(
+                    <div
+                        className={'alert alert-warning alert-dismissible'}
+                        role="alert"
+                    >
+                        {response.status_code +
+                            ' Invalid request at GET/token API: ' +
+                            response.test}
+                    </div>
+                )
             }
         } catch (e) {
-            // TODO handle fetch error
-            // setErr(
-            //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
-            // );
-            console.log('Failed to fetch at Users API: ' + e)
+            setErr(
+              <div
+                    className={'alert alert-danger alert-dismissible'}
+                    role="alert"
+                >
+                    {'Failed to fetch at Manufacturers API: ' + e}
+                </div>
+            )
         }
     }
-
+    console.log(err)
     const handleChange = (e) => {
         setUserInfo({
             ...userInfo,
@@ -193,6 +206,7 @@ function Landing() {
                                 value={userInfo.password}
                                 onChange={handleChange}
                             />
+                            { err }
                             <Components.Anchor href="#">
                                 Forgot your password?
                             </Components.Anchor>
