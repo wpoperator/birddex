@@ -7,7 +7,7 @@ export const birdsApi = createApi({
     }),
     endpoints: (builder) => ({
         getBirds: builder.query({
-            query: () => 'api/birds',
+            query: () => '/api/birds',
         }),
     }),
 });

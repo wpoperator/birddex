@@ -1,13 +1,13 @@
 import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react';
 
 export const sightingsApi = createApi({
-    reducerPath: 'sightings',
+    reducerPath: 'sightingsApi',
     baseQuery: fetchBaseQuery({
-        baseUrl: 'https://localhost:8000',
+        baseUrl: 'http://localhost:8000',
     }),
     endpoints: (builder) => ({
         getSightings: builder.query({
-            query: (userId) => `api/users/${userId}/sightings`,
+            query: (userId) => `/api/users/${userId}/sightings`,
         }),
     }),
 });

@@ -1,16 +1,14 @@
-import Card from "../Components/Card"
-// import List from "./List"
-// import { Counter } from "../features/counter/Counter"
-// import { Name } from "../features/name/Name"
 // import { useState } from "react"
-// import Carousel from "../Components/Carousel"
 import { useSelector, useDispatch } from 'react-redux';
 import { useGetBirdsQuery } from '../Components/birds/birds'
+import { useGetSightingsQuery } from '../Components/sightings/sightings'
 import {Provider} from 'react-redux';
+// import Carousel from "../Components/Carousel"
+import Card from "../Components/Card"
 
 function Board() {
     const birdsResult = useGetBirdsQuery();
-    // const sightingsResult = useGetSightingsQuery(1);
+    const sightingsResult = useGetSightingsQuery(1);
     const dispatch = useDispatch();
 
     if (birdsResult.isLoading) {
@@ -18,7 +16,7 @@ function Board() {
     }
 
     let birds = birdsResult.data
-    // let sightings = sightingsResult.data
+    let sightings = sightingsResult.data
     // console.log(sightings)
 
 
@@ -48,7 +46,9 @@ function Board() {
         do {
             if (i<birds.length) {
                 // birds[i].row = row;
-                newRow.push((<Card key={birds[i].id} rowNum={row} info={birds[i]}/>));
+                let sightingData = sightings.filter((sighting) => sighting.bird.id === birds[i].id)
+                // if (sightingData.length) console.log(sightingData[0])
+                newRow.push((<Card key={birds[i].id} rowNum={row} info={birds[i]} sighting={sightingData[0] ? "tan" : "white"}/>));
             } else {
                 newRow.push((<div key={row + '' + i} className="col"></div>));
             }

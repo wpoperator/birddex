@@ -1,10 +1,11 @@
 // import React from "react";
 
 function Card(props) {
+    // console.log(props.info.common_name + ': ' + props.sighting)
 
     const showSighting = () => {
         let sightingsRows = document.getElementsByName("sightingsRow")
-        console.log(sightingsRows.length);
+        // console.log(sightingsRows.length);
         for (const sightingsRow of sightingsRows) {
             sightingsRow.className = "invisible"
         }
