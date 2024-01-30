@@ -1,15 +1,15 @@
 import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react';
 
-export const birdsApi = createApi({
-    reducerPath: 'birds',
+export const sightingsApi = createApi({
+    reducerPath: 'sightings',
     baseQuery: fetchBaseQuery({
         baseUrl: 'https://localhost:8000',
     }),
     endpoints: (builder) => ({
-        getBirds: builder.query({
-            query: () => '/api/birds',
+        getSightings: builder.query({
+            query: (userId) => `api/users/${userId}/sightings`,
         }),
     }),
 });
 
-export const {useGetBirdsQuery} = birdsApi;
+export const {useGetSightingsQuery} = sightingsApi;

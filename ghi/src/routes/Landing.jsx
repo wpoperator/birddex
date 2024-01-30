@@ -1,7 +1,9 @@
 import React from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
+import { useSelector, useDispatch } from 'react-redux'
 
 import * as Components from '../Components/LandingComp.jsx'
+import setId from '../Components/authUser/userSlice.js'
 
 const defaultUserInfo = {
     first_name: '',
@@ -13,8 +15,9 @@ const defaultUserInfo = {
 
 function Landing() {
     const [signIn, toggle] = React.useState(true)
-    const [authUser, setAuthUser] = React.useState(false)
     const [userInfo, setUserInfo] = React.useState(defaultUserInfo)
+    const authUser = useSelector((state) => state.user);
+    const dispatch = useDispatch();
 
     const reset = () => {
         toggle(!signIn)
@@ -35,8 +38,9 @@ function Landing() {
 
             if (response.ok) {
                 const data = await response.json()
+                console.log(data)
                 if (data !== null) {
-                    setAuthUser(true)
+                    dispatch(setId(data.user.id))
                 }
             } else {
                 // TODO handle unauthorized error
@@ -93,7 +97,10 @@ function Landing() {
             const response = await fetch(url, fetchConfig)
 
             if (response.ok) {
-                setAuthUser(true)
+                getToken()
+                // const data = await response.json()
+                // dispatch(setId(data.user.id))
+                console.log(authUser.value)
             } else {
                 // TODO handle unauthorized error
                 // setErr(
@@ -118,7 +125,7 @@ function Landing() {
 
     return (
         <>
-            {authUser ? <Navigate to="/dashboard" /> : null}
+            {authUser.value ? <Navigate to="/dashboard" /> : null}
             <Components.CenteredContainer>
                 <Components.Container>
                     <Components.SignUpContainer $signin={signIn}>

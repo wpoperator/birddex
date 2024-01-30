@@ -101,6 +101,8 @@ function Dashboard() {
     return (
         <>
         {authUser ? null : <Navigate to="/" />}
+        <button onClick={logout}> Logout</button>
+
         <div style={{ marginTop: '30px', marginBottom: '90px' }}>
             <Carousel cards={birds}/>
         </div>
