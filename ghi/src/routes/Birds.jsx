@@ -5,6 +5,7 @@ import { useGetSightingsQuery } from '../Components/sightings/sightings'
 import {Provider} from 'react-redux';
 // import Carousel from "../Components/Carousel"
 import Card from "../Components/Card"
+import Accordion from "../Components/Accordion"
 
 function Board() {
     const birdsResult = useGetBirdsQuery();
@@ -61,7 +62,7 @@ function Board() {
                 </div>
                 <div className="invisible" id={"sightingsRow"+row} name="sightingsRow" key={"sightingsRow"+row}>
                     <p>test</p>
-                    {/* <SightingsList/> */}
+                    {/* <Accordion info={{}} /> */}
                 </div>
             </div>
         )]
