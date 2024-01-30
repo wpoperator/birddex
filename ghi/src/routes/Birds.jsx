@@ -20,7 +20,7 @@ function BirdsPage() {
         return <div>Data Loading...</div>
     }
 
-    // const modu = useWindowDimensions()
+    const modu = useWindowDimensions()
     // console.log(modu)
 
     const rowBuilder = (birds, i, row) => {
@@ -36,7 +36,7 @@ function BirdsPage() {
                 newRow.push(<div key={row + '' + i} className="col"></div>)
             }
             i++
-        } while (i % 4 !== 0)
+        } while (i % modu !== 0)
         return [i, (
             <div className="container" key={"row"+row}>
                 <div className="row">
