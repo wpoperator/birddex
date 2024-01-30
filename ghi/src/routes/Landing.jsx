@@ -33,7 +33,7 @@ function Landing() {
             credentials: 'include',
         }
 
-        try {
+        // try {
             const response = await fetch(url, fetchConfig)
 
             if (response.ok) {
@@ -48,13 +48,13 @@ function Landing() {
                 //     <div className={"alert alert-warning alert-dismissible"} role="alert">{"Invalid request at GET/token API"}</div>
                 // );
             }
-        } catch (e) {
+        // } catch (e) {
             // TODO handle fetch error
             // setErr(
             //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
             // );
-            console.log('Failed to fetch at Get Token API: ' + e)
-        }
+            // console.log('Failed to fetch at Get Token API: ' + e)
+        // }
     }
 
     React.useEffect(() => {
