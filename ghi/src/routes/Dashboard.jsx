@@ -1,6 +1,6 @@
 import Accordion from "../Components/Accordion";
 import Carousel from "../Components/Carousel"
-import { useGetTokenQuery, useGetSightingsQuery } from "../Components/api/birddexApi";
+import { useGetTokenQuery, useLazyGetSightingsQuery } from "../Components/api/birddexApi";
 import { useState, useEffect } from 'react'
 import { useNavigate } from "react-router-dom";
 
@@ -8,18 +8,24 @@ import { useNavigate } from "react-router-dom";
 function Dashboard() {
     const [err, setErr] = useState(null)
     const { data: user, isLoading: userLoading } = useGetTokenQuery()
-    const {
+    const [fetchSightings,{
         data: sightings,
         error: sightingsError,
         isLoading: sightingsLoading
-    } = useGetSightingsQuery()
+    }] = useLazyGetSightingsQuery()
     const navigate = useNavigate()
 
-    // useEffect(()=> {
-    //     if (!userLoading && !user) {
-    //         navigate('/')
-    //     }
-    // }, [user, userLoading, navigate])
+    useEffect(() => {
+        if (!userLoading && user !== null) {
+            fetchSightings(user.user.id)
+        }
+    }, [user, userLoading, fetchSightings])
+    
+    useEffect(()=> {
+        if (!userLoading && !user) {
+            navigate('/')
+        }
+    }, [user, userLoading, navigate])
 
     const birds = [
         {
@@ -77,13 +83,17 @@ function Dashboard() {
                         {err}
                     </div>
                 ) : null}
-                {sightingsLoading ? (
-                    <p>Loading...</p>
-                ) : sightingsError ? (
-                    console.log("Error loading sightings")
-                ) : sightings ? (
-                    <Accordion info={sightings} />
-                ) : null}
+                {typeof sightingsLoading !== 'undefined' ?
+                        sightingsLoading ? (
+                        <p>Loading...</p>
+                    ) : sightingsError ? (
+                        console.log("Error loading sightings")
+                    ) : sightings ? (
+                        <Accordion info={sightings} />
+                    ) : null : (
+                        null
+                    )
+                }
             </div>
         </main>
     )
