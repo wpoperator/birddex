@@ -6,7 +6,7 @@
     position: relative;
 }
 
-.card{
+.card {
     background-color: #000;
     border-radius: 0.3125rem;
 }
@@ -26,7 +26,7 @@
 }
 
 .card-body {
-    padding: 0
+    padding: 0;
 }
 
 .list-group-item {
@@ -47,7 +47,7 @@
     border-radius: 6.25rem;
     border-width: 0;
     box-sizing: border-box;
-    color: #FFFFFF;
+    color: #ffffff;
     cursor: pointer;
     display: inline-flex;
     font-family: CircularStd,sans-serif;
@@ -75,7 +75,7 @@
     border-radius: 100px;
     border-width: 0;
     box-sizing: border-box;
-    color: #FFFFFF;
+    color: #ffffff;
     cursor: pointer;
     display: inline-flex;
     font-family: CircularStd,sans-serif;

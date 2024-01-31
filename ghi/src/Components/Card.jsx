@@ -1,12 +1,33 @@
-import { useState } from 'react';
-import { Modal } from 'react-bootstrap';
-import Button from 'react-bootstrap/Button';
-import "./Card.css"
+import React from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import { setListPosition, setListItems } from './listPosition/listPositionSlice'
+import { setSelectedCard } from './selectedCard/selectedCardSlice'
+
+import { useState } from 'react'
+import { Modal } from 'react-bootstrap'
+import Button from 'react-bootstrap/Button'
+import './Card.css'
 
 function Card(props) {
-
     const [addSighting, setAddSighting] = useState(false)
+    // console.log(props.info.common_name + ': ' + props.sighting)
+    const selectedCard = useSelector((state) => state.selectedCard.value)
+    const listSet = useSelector((state) => state.listPosition.value)
+    const dispatch = useDispatch()
 
+    const showSighting = (e) => {
+        e.preventDefault()
+        // console.log(props);
+        dispatch(setSelectedCard(props.info.id))
+        // console.log(selectedCard);
+        if (listSet.row !== props.rowNum) {
+            dispatch(setListPosition(props.rowNum))
+            dispatch(setListItems(props.sighting))
+        } else {
+            dispatch(setListPosition(-1))
+        }
+    }
+    // {props.sighting.map((sighting) => sighting.id)}
     return (
         <>
             <div
@@ -54,7 +75,7 @@ function Card(props) {
                             <Button
                                 type="button"
                                 className="showButton"
-                                onClick="ShowSighting"
+                                onClick={showSighting}
                             >
                                 Show Sighting
                             </Button>
