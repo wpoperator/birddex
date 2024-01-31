@@ -1,4 +1,3 @@
-import React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { setListPosition, setListItems } from './listPosition/listPositionSlice'
 import { setSelectedCard } from './selectedCard/selectedCardSlice'
@@ -92,7 +91,7 @@ function Card(props) {
             >
                 <Modal.Header closeButton>
                     <Modal.Title id="example-modal-sizes-title-sm">
-                        Add Sighting
+                        Small Modal
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>...</Modal.Body>
