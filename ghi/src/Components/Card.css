@@ -1,56 +1,31 @@
 .card-container {
-    background-image: linear-gradient(
-        to right,
-        #3a8264,
-        #36986f,
-        #2faf79,
-        #27c682,
-        #1bdd8a,
-        #1bdd8a,
-        #1bdd8a,
-        #1bdd8a,
-        #27c682,
-        #2faf79,
-        #36986f,
-        #3a8264
-    );
-    margin: 0.25%;
-    padding: 10px;
-    border-radius: 10px;
+    background-image: linear-gradient(to right, #3a8264, #36986f, #2faf79, #27c682, #1bdd8a, #1bdd8a, #1bdd8a, #1bdd8a, #27c682, #2faf79, #36986f, #3a8264);
+    margin: .25%;
+    padding: 0.625rem;
+    border-radius: 0.625rem;
     position: relative;
 }
 
 .card {
     background-color: #000;
-    border-radius: 5px;
+    border-radius: 0.3125rem;
 }
 
 .card-background {
-    background-image: linear-gradient(
-        to right,
-        #4ba27e,
-        #4ab388,
-        #48c491,
-        #45d59a,
-        #42e7a3,
-        #42e7a3,
-        #42e7a3,
-        #42e7a3,
-        #45d59a,
-        #48c491,
-        #4ab388,
-        #4ba27e
-    );
-    height: 307px;
-    border-radius: 3px;
+    background-image: linear-gradient(to right, #4ba27e, #4ab388, #48c491, #45d59a, #42e7a3, #42e7a3, #42e7a3, #42e7a3, #45d59a, #48c491, #4ab388, #4ba27e);
+    height: 19.1875rem;
+    border-radius: 0.1875rem;
     position: relative;
 }
 
 .card-title {
     position: absolute;
-    top: -7px;
-    left: -3px;
-    margin: 5px;
+    top: -0.3rem;
+    left: -0.3rem;
+    margin: 0.29rem;
+    font-size:medium;
+    background-image: linear-gradient(to right, #4ba27e, #4ab388, #48c491, #45d59a, #42e7a3, #42e7a3, #42e7a3, #42e7a3, #45d59a, #48c491, #4ab388, #4ba27e);
+    border-end-end-radius: 1rem;
 }
 
 .card-body {
@@ -61,82 +36,39 @@
     background: transparent;
 }
 
+.buttons{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: absolute,
+
+}
+
+.showButton:hover{
+    background-image: linear-gradient(to right, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
+}
+
 .showButton {
-    position: fixed;
-    margin-top: 40px;
-    margin-left: 5px;
-    background-color: #3efd6b;
-    background-image: linear-gradient(
-        to top,
-        #3b6b57,
-        #3b7d62,
-        #3b906d,
-        #39a378,
-        #36b782,
-        #36b782,
-        #36b782,
-        #36b782,
-        #39a378,
-        #3b906d,
-        #3b7d62,
-        #3b6b57
-    );
-    background-size: calc(100% + 10px) calc(100% + 10px);
-    border-radius: 100px;
-    border-width: 0;
-    box-sizing: border-box;
-    color: #ffffff;
-    cursor: pointer;
-    display: inline-flex;
-    font-family: CircularStd, sans-serif;
-    font-size: 10px;
-    height: auto;
-    justify-content: center;
-    line-height: 2;
-    padding: 8px 14px;
     position: relative;
-    text-align: center;
-    transition: background-color 0.2s, background-position 0.2s;
-    touch-action: manipulation;
-    white-space: nowrap;
+    margin-top: 1.5rem;
+    margin-left: .25rem;
+    margin-right: .25rem;
+    background-image: linear-gradient(to top, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
+    border-radius: 6.25rem;
+    border-width: 0;
+    font-size: .75rem;
+}
+
+.addButton:hover{
+    background-image: linear-gradient(to right, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
 }
 
 .addButton {
-    position: fixed;
-    margin-top: 40px;
-    margin-left: 10px;
-    background-color: #3efd6b;
-    background-image: linear-gradient(
-        to top,
-        #3b6b57,
-        #3b7d62,
-        #3b906d,
-        #39a378,
-        #36b782,
-        #36b782,
-        #36b782,
-        #36b782,
-        #39a378,
-        #3b906d,
-        #3b7d62,
-        #3b6b57
-    );
-    background-size: calc(100% + 10px) calc(100% + 10px);
-    border-radius: 100px;
-    border-width: 0;
-    box-sizing: border-box;
-    color: #ffffff;
-    cursor: pointer;
-    display: inline-flex;
-    font-family: CircularStd, sans-serif;
-    font-size: 10px;
-    height: auto;
-    justify-content: center;
-    line-height: 2;
-    padding: 8px 18px;
     position: relative;
-    text-align: center;
-    transition: background-color 0.2s, background-position 0.2s;
-    touch-action: manipulation;
-    white-space: nowrap;
+    margin-top: 1.5rem;
+    margin-left: .25rem;
+    margin-right: .25rem;
+    background-image: linear-gradient(to top, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
+    border-radius: 6.25rem;
+    border-width: 0;
+    font-size: .75rem;
 }

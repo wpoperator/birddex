@@ -1,4 +1,3 @@
-import React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { setListPosition, setListItems } from './listPosition/listPositionSlice'
 import { setSelectedCard } from './selectedCard/selectedCardSlice'
@@ -33,7 +32,7 @@ function Card(props) {
         <>
             <div
                 className="card-container mx-auto my-2"
-                style={{ width: '280px', height: '330px' }}
+                style={{ width: '17.5rem', height: '20.625rem' }}
             >
                 <div className="card">
                     <div className="card-background">
@@ -54,7 +53,6 @@ function Card(props) {
                             <h5 className="card-title">
                                 {props.info.common_name}
                             </h5>
-                        </div>
                         <div>
                             <ul className="list-group list-group-flush">
                                 <li className="list-group-item">
@@ -80,6 +78,7 @@ function Card(props) {
                             >
                                 Show Sighting
                             </Button>
+                           </div>
                         </div>
                     </div>
                 </div>
@@ -98,19 +97,6 @@ function Card(props) {
                 </Modal.Header>
                 <Modal.Body>...</Modal.Body>
             </Modal>
-            {/* <Modal
-                size="lg"
-                show={showSighting}
-                onHide={() => setShowSighting(false)}
-                aria-labelledby="example-modal-sizes-title-lg"
-            >
-                <Modal.Header closeButton>
-                    <Modal.Title id="example-modal-sizes-title-lg">
-                        Large Modal
-                    </Modal.Title>
-                </Modal.Header>
-                <Modal.Body>...</Modal.Body>
-            </Modal> */}
         </>
     )
 }
