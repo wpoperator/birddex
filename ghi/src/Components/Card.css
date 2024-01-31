@@ -84,17 +84,3 @@
     touch-action: manipulation;
     white-space: nowrap;
 }
-
-.buttons:active,
-.buttons:focus {
-  outline: none;
-  bottom: 2px;
-}
-
-.buttons:hover {
-  background-position: -20px -20px;
-}
-
-.buttons:focus:not(:active) {
-  box-shadow: rgba(40, 255, 87, 0.25) 0 0 0 .125em;
-}
