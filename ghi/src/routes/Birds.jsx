@@ -16,11 +16,12 @@ function BirdsPage() {
 
     const listSet = useSelector((state) => state.listPosition.value)
 
+    const modu = useWindowDimensions()
+
     if (birdsLoading || sightingsLoading) {
         return <div>Data Loading...</div>
     }
 
-    const modu = useWindowDimensions()
     // console.log(modu)
 
     const rowBuilder = (birds, i, row) => {

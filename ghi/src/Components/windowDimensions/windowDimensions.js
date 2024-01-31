@@ -5,9 +5,9 @@ function getWindowDimensions() {
 //   console.log(width);
   if (width > 1200) {
     return 4
-  } else if (width > 993) {
+  } else if (width > 992) {
     return 3
-  } else if (width > 545) {
+  } else if (width > 576) {
     return 2
   } else {
     return 1
