@@ -6,13 +6,12 @@ import "./Card.css"
 function Card(props) {
 
     const [addSighting, setAddSighting] = useState(false)
-    const [showSighting, setShowSighting] = useState(false)
 
     return (
         <>
             <div
                 className="card-container mx-auto my-2"
-                style={{ width: '280px', height: '330px' }}
+                style={{ width: '17.5rem', height: '20.625rem' }}
             >
                 <div className="card">
                     <div className="card-background">
@@ -55,7 +54,7 @@ function Card(props) {
                             <Button
                                 type="button"
                                 className="showButton"
-                                onClick={() => setShowSighting(true)}
+                                onClick="ShowSighting"
                             >
                                 Show Sighting
                             </Button>
@@ -72,20 +71,7 @@ function Card(props) {
             >
                 <Modal.Header closeButton>
                     <Modal.Title id="example-modal-sizes-title-sm">
-                        Small Modal
-                    </Modal.Title>
-                </Modal.Header>
-                <Modal.Body>...</Modal.Body>
-            </Modal>
-            <Modal
-                size="lg"
-                show={showSighting}
-                onHide={() => setShowSighting(false)}
-                aria-labelledby="example-modal-sizes-title-lg"
-            >
-                <Modal.Header closeButton>
-                    <Modal.Title id="example-modal-sizes-title-lg">
-                        Large Modal
+                        Add Sighting
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>...</Modal.Body>
