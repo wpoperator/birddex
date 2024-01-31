@@ -1,18 +1,16 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { setListPosition, setListItems } from "./listPosition/listPositionSlice";
-import { setStatus } from "./cardStatus/cardStatusSlice";
+import { setCardStatus } from "./cardStatus/cardStatusSlice";
 
 function Card(props) {
     // console.log(props.info.common_name + ': ' + props.sighting)
-    const cardStatus = useSelector((state) => state.cardStatus.value)
     const listSet = useSelector((state) => state.listPosition.value)
     const dispatch = useDispatch();
 
     const showSighting = (e) => {
         e.preventDefault()
-        dispatch(setStatus('selected'))
-        console.log(cardStatus);
+        dispatch(setCardStatus('selected'))
         if (listSet.row !== props.rowNum) {
             dispatch(setListPosition(props.rowNum))
             dispatch(setListItems(props.sighting))
