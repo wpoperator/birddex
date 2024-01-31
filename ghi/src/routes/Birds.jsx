@@ -1,28 +1,39 @@
+import { useEffect } from "react";
 // import { useState } from "react"
-import { useSelector, useDispatch } from 'react-redux';
-import { useGetBirdsQuery, useGetSightingsQuery } from '../Components/api/birddexApi'
-import { setListPosition, setListItems } from "../Components/listPosition/listPositionSlice";
+// import { setListPosition, setListItems } from "../Components/listPosition/listPositionSlice";
 import {Provider} from 'react-redux';
 // import Carousel from "../Components/Carousel"
 import Card from "../Components/Card"
 import Accordion from "../Components/Accordion"
 import useWindowDimensions from "../Components/windowDimensions/windowDimensions"
-
+import { useSelector, useDispatch } from 'react-redux';
+import { useGetBirdsQuery, useGetSightingsQuery } from '../Components/api/birddexApi'  // useGetTokenQuery,
+import { setSelectedCard } from "../Components/selectedCard/selectedCardSlice";
 
 function BirdsPage() {
-    const {data:birds,error:birdsError,isLoading:birdsLoading} = useGetBirdsQuery()
-    const {data:sightings,error:sightingsError,isLoading:sightingsLoading} = useGetSightingsQuery(1)
-    const dispatch = useDispatch();
+    // const {data: userAuth } = useGetTokenQuery()
+    const {data: birds, error: birdsError, isLoading: birdsLoading} = useGetBirdsQuery()
+    const {data: sightings, error: sightingsError, isLoading: sightingsLoading} = useGetSightingsQuery(1)  // userAuth.user.id
 
     const listSet = useSelector((state) => state.listPosition.value)
+    const selectedCard = useSelector((state) => state.selectedCard.value)
 
-    const modu = useWindowDimensions()
+    const row_modulus = useWindowDimensions()
+
+    const dispatch = useDispatch();
+
+
+    useEffect(() => {
+        console.log(selectedCard);
+    }, [selectedCard]);
+
 
     if (birdsLoading || sightingsLoading) {
         return <div>Data Loading...</div>
     }
 
-    // console.log(modu)
+
+    // console.log(row_modulus)
 
     const rowBuilder = (birds, i, row) => {
         const newRow = []
@@ -37,7 +48,7 @@ function BirdsPage() {
                 newRow.push(<div key={row + '' + i} className="col"></div>)
             }
             i++
-        } while (i % modu !== 0)
+        } while (i % row_modulus !== 0)
         return [i, (
             <div className="container" key={"row"+row}>
                 <div className="row">

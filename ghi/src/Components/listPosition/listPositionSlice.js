@@ -11,7 +11,7 @@ export const listPositionSlice = createSlice({
     },
     reducers: {
         setListPosition: (state, action) => {
-            console.log(action.payload)
+            // console.log(action.payload)
             state.value.row = action.payload;
             if (action.payload >= state.value.rows) {
                 state.value.row = -1;
