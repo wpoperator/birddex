@@ -34,13 +34,18 @@
 
 .list-group-item {
     background: transparent;
+    font-size: small;
+    padding: 0;
 }
 
 .buttons{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    position: absolute,
-
+    grid-template-rows: 1fr;
+    position: absolute centered;
+    margin-top: 2.5rem;
+    margin-left: .5rem;
+    margin-right: .5rem;
 }
 
 .showButton:hover{
@@ -48,7 +53,7 @@
 }
 
 .showButton {
-    position: relative;
+    position: absolute left;
     margin-top: 1.5rem;
     margin-left: .25rem;
     margin-right: .25rem;
@@ -63,7 +68,7 @@
 }
 
 .addButton {
-    position: relative;
+    position: absolute right;
     margin-top: 1.5rem;
     margin-left: .25rem;
     margin-right: .25rem;

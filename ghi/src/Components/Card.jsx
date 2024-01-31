@@ -52,32 +52,34 @@ function Card(props) {
                             <h5 className="card-title">
                                 {props.info.common_name}
                             </h5>
-                        <div>
-                            <ul className="list-group list-group-flush">
-                                <li className="list-group-item">
-                                    {props.info.sci_name}
-                                </li>
-                                <li className="list-group-item">
-                                    {props.info.conservation_status}
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="buttons">
-                            <Button
-                                type="button"
-                                className="addButton"
-                                onClick={() => setAddSighting(true)}
-                            >
-                                Add Sighting
-                            </Button>
-                            <Button
-                                type="button"
-                                className="showButton"
-                                onClick={showSighting}
-                            >
-                                Show Sighting
-                            </Button>
-                           </div>
+                            <div>
+                                <ul className="list-group list-group-flush">
+                                    <li className="list-group-item">
+                                        <strong>Latin: </strong>
+                                        {props.info.sci_name}
+                                    </li>
+                                    <li className="list-group-item">
+                                        <strong>Status: </strong>
+                                        {props.info.conservation_status}
+                                    </li>
+                                </ul>
+                            </div>
+                            <div className="buttons">
+                                <Button
+                                    type="button"
+                                    className="addButton"
+                                    onClick={() => setAddSighting(true)}
+                                >
+                                    Add Sighting
+                                </Button>
+                                <Button
+                                    type="button"
+                                    className="showButton"
+                                    onClick={showSighting}
+                                >
+                                    Show Sighting
+                                </Button>
+                            </div>
                         </div>
                     </div>
                 </div>
