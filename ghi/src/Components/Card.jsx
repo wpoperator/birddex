@@ -16,11 +16,13 @@ function Card(props) {
 
     const showSighting = (e) => {
         e.preventDefault()
-        // console.log(props);
-        dispatch(setSelectedCard(props.info.id))
-        // console.log(selectedCard);
+        if (selectedCard.id !== props.info.id) {
+            dispatch(setSelectedCard(props.info.id))
+        } else {
+            dispatch(setSelectedCard(-1))
+        }
         if (listSet.row !== props.rowNum) {
-            console.log(props.sighting)
+            // console.log(props.sighting)
             dispatch(setListPosition(props.rowNum))
             dispatch(setListItems(props.sighting))
         } else {
@@ -49,36 +51,51 @@ function Card(props) {
                                 }}
                             />
                         </div>
-                        <div className="card-body">
+                        <div
+                            className="card-body"
+                            style={{
+                                backgroundColor:
+                                    selectedCard.id === props.info.id
+                                        ? 'white'
+                                        : '',
+                            }}
+                        >
                             <h5 className="card-title">
                                 {props.info.common_name}
                             </h5>
-                        <div>
-                            <ul className="list-group list-group-flush">
-                                <li className="list-group-item">
-                                    {props.info.sci_name}
-                                </li>
-                                <li className="list-group-item">
-                                    {props.info.conservation_status}
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="buttons">
-                            <Button
-                                type="button"
-                                className="addButton"
-                                onClick={() => setAddSighting(true)}
-                            >
-                                Add Sighting
-                            </Button>
-                            <Button
-                                type="button"
-                                className="showButton"
-                                onClick={showSighting}
-                            >
-                                Show Sighting
-                            </Button>
-                           </div>
+                            <div>
+                                <ul className="list-group list-group-flush">
+                                    <li className="list-group-item">
+                                        {props.info.sci_name}
+                                    </li>
+                                    <li className="list-group-item">
+                                        {props.info.conservation_status}
+                                    </li>
+                                </ul>
+                            </div>
+                            <div className="buttons">
+                                <Button
+                                    type="button"
+                                    className="addButton"
+                                    onClick={() => setAddSighting(true)}
+                                >
+                                    Add Sighting
+                                </Button>
+                                <Button
+                                    type="button"
+                                    className="showButton"
+                                    style={{
+                                        color:
+                                            props.sighting &&
+                                            props.sighting.length
+                                                ? 'tan'
+                                                : '',
+                                    }}
+                                    onClick={showSighting}
+                                >
+                                    Show Sighting
+                                </Button>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -44,7 +44,7 @@ function Accordion(props) {
                             <div className="accordion-body row">
                                 <div className="col --bs-body-bg">
                                     <img
-                                        src={sighting.bird.image}
+                                        src={sighting.image}
                                         className="card-img-top"
                                         loading="lazy"
                                         alt="..."

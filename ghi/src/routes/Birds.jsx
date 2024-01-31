@@ -25,22 +25,37 @@ function PaginatedRows({ rowsPerPage, rows }) {
     const currentRows = rows.slice(rowOffset, endOffset)
     const pageCount = Math.ceil(rows.length / rowsPerPage)
 
-    const handlePageClick = (event) => {
+    // const offset = currentPage * rowsPerPage
+    // const paginatedRows = rows?.slice(offset, offset + rowsPerPage) || []
+
+    // const handlePageChange = ({ selected }) => {
+    //     setCurrentPage(selected)
+    // }
+    const handlePageChange = (event) => {
         const newOffset = (event.selected * rowsPerPage) % rows.length
         setRowOffset(newOffset)
     }
+    const [currentPage, setCurrentPage] = useState(0)
 
     return (
         <>
             <Rows currentRows={currentRows} />
             <ReactPaginate
-                breakLabel="..."
-                nextLabel="next >"
-                onPageChange={handlePageClick}
+                pageCount={Math.ceil(rows.length / rowsPerPage)}
                 pageRangeDisplayed={5}
-                pageCount={pageCount}
-                previousLabel="< previous"
-                renderOnZeroPageCount={null}
+                marginPagesDisplayed={1}
+                onPageChange={handlePageChange}
+                forcePage={currentPage}
+                containerClassName={'pagination'}
+                activeClassName={'active'}
+                pageClassName={'page-item'}
+                pageLinkClassName={'page-link'}
+                previousClassName={'page-item'}
+                previousLinkClassName={'page-link'}
+                nextClassName={'page-item'}
+                nextLinkClassName={'page-link'}
+                breakClassName={'page-item'}
+                breakLinkClassName={'page-link'}
             />
         </>
     )
@@ -57,7 +72,7 @@ function BirdsPage() {
         data: sightings,
         error: sightingsError,
         isLoading: sightingsLoading,
-    } = useGetSightingsQuery(1) // userAuth.user.id
+    } = useGetSightingsQuery(1) // userAuth.user.id   #######
 
     const listSet = useSelector((state) => state.listPosition.value)
     const selectedCard = useSelector((state) => state.selectedCard.value)
@@ -66,9 +81,9 @@ function BirdsPage() {
 
     const dispatch = useDispatch()
 
-    useEffect(() => {
-        console.log(selectedCard)
-    }, [selectedCard])
+    // useEffect(() => {
+    //     console.log(selectedCard)
+    // }, [selectedCard])
 
     if (birdsLoading || sightingsLoading) {
         return <div>Data Loading...</div>
@@ -99,8 +114,6 @@ function BirdsPage() {
             }
             i++
         } while (i % row_modulus !== 0)
-        console.log(listSet.row)
-        // console.log(row)
         return [
             i,
             <div className="container" key={'row' + row}>
