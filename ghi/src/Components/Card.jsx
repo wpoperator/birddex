@@ -75,7 +75,7 @@ function Card(props) {
                             <Button
                                 type="button"
                                 className="showButton"
-                                onClick={() => setShowSighting(true)}
+                                onClick={showSighting}
                             >
                                 Show Sighting
                             </Button>
@@ -97,7 +97,7 @@ function Card(props) {
                 </Modal.Header>
                 <Modal.Body>...</Modal.Body>
             </Modal>
-            <Modal
+            {/* <Modal
                 size="lg"
                 show={showSighting}
                 onHide={() => setShowSighting(false)}
@@ -109,7 +109,7 @@ function Card(props) {
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>...</Modal.Body>
-            </Modal>
+            </Modal> */}
         </>
     )
 }
