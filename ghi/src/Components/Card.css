@@ -20,9 +20,12 @@
 
 .card-title {
     position: absolute;
-    top: -0.4375rem;
-    left: -0.1875rem;
-    margin: 0.3125rem;
+    top: -0.3rem;
+    left: -0.3rem;
+    margin: 0.29rem;
+    font-size:medium;
+    background-image: linear-gradient(to right, #4ba27e, #4ab388, #48c491, #45d59a, #42e7a3, #42e7a3, #42e7a3, #42e7a3, #45d59a, #48c491, #4ab388, #4ba27e);
+    border-end-end-radius: 1rem;
 }
 
 .card-body {
