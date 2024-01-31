@@ -21,6 +21,7 @@ function Card(props) {
         dispatch(setSelectedCard(props.info.id))
         // console.log(selectedCard);
         if (listSet.row !== props.rowNum) {
+            console.log(props.sighting)
             dispatch(setListPosition(props.rowNum))
             dispatch(setListItems(props.sighting))
         } else {

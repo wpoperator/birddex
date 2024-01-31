@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 // import { useState } from "react"
 import { Provider } from 'react-redux'
 // import Carousel from "../Components/Carousel"
@@ -11,6 +11,40 @@ import {
     useGetSightingsQuery,
 } from '../Components/api/birddexApi' // useGetTokenQuery,
 import { setSelectedCard } from '../Components/selectedCard/selectedCardSlice'
+import ReactDOM from 'react-dom'
+import ReactPaginate from 'react-paginate'
+
+function Rows({ currentRows }) {
+    return <>{currentRows && currentRows.map((row) => row)}</>
+}
+
+function PaginatedRows({ rowsPerPage, rows }) {
+    const [rowOffset, setRowOffset] = useState(0)
+
+    const endOffset = rowOffset + rowsPerPage
+    const currentRows = rows.slice(rowOffset, endOffset)
+    const pageCount = Math.ceil(rows.length / rowsPerPage)
+
+    const handlePageClick = (event) => {
+        const newOffset = (event.selected * rowsPerPage) % rows.length
+        setRowOffset(newOffset)
+    }
+
+    return (
+        <>
+            <Rows currentRows={currentRows} />
+            <ReactPaginate
+                breakLabel="..."
+                nextLabel="next >"
+                onPageChange={handlePageClick}
+                pageRangeDisplayed={5}
+                pageCount={pageCount}
+                previousLabel="< previous"
+                renderOnZeroPageCount={null}
+            />
+        </>
+    )
+}
 
 function BirdsPage() {
     // const {data: userAuth } = useGetTokenQuery()
@@ -50,8 +84,8 @@ function BirdsPage() {
                 let sightingData = sightings.filter(
                     (sighting) => sighting.bird.id === birds[i].id
                 )
-                // console.log(sightingData);
-                // if (sightingData.length) console.log(sightingData[0])
+                // console.log(sightingData)
+                // if (sightingData.length) console.log(sightingData)
                 newRow.push(
                     <Card
                         key={birds[i].id}
@@ -65,6 +99,8 @@ function BirdsPage() {
             }
             i++
         } while (i % row_modulus !== 0)
+        console.log(listSet.row)
+        // console.log(row)
         return [
             i,
             <div className="container" key={'row' + row}>
@@ -90,7 +126,7 @@ function BirdsPage() {
         row++
     }
 
-    return <>{rows}</>
+    return <PaginatedRows rowsPerPage={3} rows={rows} />
 }
 
 export default BirdsPage
