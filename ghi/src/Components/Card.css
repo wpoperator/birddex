@@ -33,32 +33,26 @@
     background: transparent;
 }
 
+.buttons{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: absolute,
+
+}
+
 .showButton:hover{
     background-image: linear-gradient(to right, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
 }
 
 .showButton {
-    position: fixed;
-    margin-top: 1.5625rem;
-    margin-left: 1.75rem;
-    background-color: #3efd6b;
+    position: relative;
+    margin-top: 1.5rem;
+    margin-left: .25rem;
+    margin-right: .25rem;
     background-image: linear-gradient(to top, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
-    background-size: calc(100% + 0.625rem) calc(100% + 0.625rem);
     border-radius: 6.25rem;
     border-width: 0;
-    box-sizing: border-box;
-    color: #ffffff;
-    cursor: pointer;
-    display: inline-flex;
-    font-family: CircularStd,sans-serif;
     font-size: .75rem;
-    height: auto;
-    justify-content: center;
-    line-height: 2;
-    padding: .25rem 0.875rem;
-    position: relative;
-    text-align: center;
-    white-space: nowrap;
 }
 
 .addButton:hover{
@@ -66,25 +60,12 @@
 }
 
 .addButton {
-    position: fixed;
-    margin-top: 1.5625rem;
-    margin-left: 0.9375rem;
-    background-color: #3efd6b;
-    background-image: linear-gradient(to top, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
-    background-size: calc(100% + 0.625rem) calc(100% + 0.625rem);
-    border-radius: 100px;
-    border-width: 0;
-    box-sizing: border-box;
-    color: #ffffff;
-    cursor: pointer;
-    display: inline-flex;
-    font-family: CircularStd,sans-serif;
-    font-size: 0.75rem;
-    height: auto;
-    justify-content: center;
-    line-height: 2;
-    padding: 0.25rem 0.875rem;
     position: relative;
-    text-align: center;
-    white-space: nowrap;
+    margin-top: 1.5rem;
+    margin-left: .25rem;
+    margin-right: .25rem;
+    background-image: linear-gradient(to top, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
+    border-radius: 6.25rem;
+    border-width: 0;
+    font-size: .75rem;
 }

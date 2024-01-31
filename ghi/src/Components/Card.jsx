@@ -52,7 +52,6 @@ function Card(props) {
                             <h5 className="card-title">
                                 {props.info.common_name}
                             </h5>
-                        </div>
                         <div>
                             <ul className="list-group list-group-flush">
                                 <li className="list-group-item">
@@ -78,6 +77,7 @@ function Card(props) {
                             >
                                 Show Sighting
                             </Button>
+                           </div>
                         </div>
                     </div>
                 </div>
