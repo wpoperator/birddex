@@ -1,9 +1,8 @@
 import React from 'react'
-import { Navigate } from 'react-router-dom'
-import { useSelector, useDispatch } from 'react-redux'
-
+import { useEffect } from 'react'
+import { useLoginMutation, useSignupMutation } from '../Components/api/birddexApi.js'
 import * as Components from '../Components/LandingComp.jsx'
-import { setId } from '../Components/authUser/userSlice.js'
+import { useNavigate } from 'react-router-dom'
 
 const defaultUserInfo = {
     first_name: '',
@@ -14,108 +13,49 @@ const defaultUserInfo = {
 }
 
 function Landing() {
+    // holds the state of the overlay
     const [signIn, toggle] = React.useState(true)
+    // holds the state of the form data
     const [userInfo, setUserInfo] = React.useState(defaultUserInfo)
-    const authUser = useSelector((state) => state.user);
-    const dispatch = useDispatch();
+    // holds any active error message
+    const [err, setErr] = React.useState(null)
+    // RTK Query state
+    const [login, loginStatus] = useLoginMutation();
+    const [signup, signupStatus] = useSignupMutation();
 
+    const navigate = useNavigate()
+
+    // on login success navigate, on error display the error
+    useEffect(() => {
+        if (loginStatus.isSuccess || signupStatus.isSuccess) {
+            navigate('/dashboard')
+        }
+        if (loginStatus.isError) {
+            setErr('Invalid login credentials')
+        } else if (signupStatus.isError) {
+            setErr("Invalid signup credentials")
+        }
+    }, [loginStatus, signupStatus, navigate])
+
+    // changes the displayed OverlayComponent
     const reset = () => {
         toggle(!signIn)
         setUserInfo(defaultUserInfo)
+        setErr(null)
     }
 
-    // GET /token, respond accordingly.
-    const getToken = async () => {
-        const url = 'http://localhost:8000/token'
-
-        const fetchConfig = {
-            method: 'get',
-            credentials: 'include',
-        }
-
-        // try {
-            const response = await fetch(url, fetchConfig)
-
-            if (response.ok) {
-                const data = await response.json()
-                console.log(data)
-                if (data !== null) {
-                    dispatch(setId(data.user.id))
-                }
-            } else {
-                // TODO handle unauthorized error
-                // setErr(
-                //     <div className={"alert alert-warning alert-dismissible"} role="alert">{"Invalid request at GET/token API"}</div>
-                // );
-            }
-        // } catch (e) {
-            // TODO handle fetch error
-            // setErr(
-            //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
-            // );
-            // console.log('Failed to fetch at Get Token API: ' + e)
-        // }
-    }
-
-    React.useEffect(() => {
-        getToken()
-    }, [])
-
-    const handleSubmit = async (e) => {
+    // login or signup according to the form used
+    const handleSubmit = (e) => {
         e.preventDefault()
 
-        let url
-        let fetchConfig
         if (e.target.name === 'signInForm') {
-            url = 'http://localhost:8000/token'
-
-            fetchConfig = {
-                method: 'post',
-                credentials: 'include',
-                body: new URLSearchParams({
-                    username: userInfo.email,
-                    password: userInfo.password,
-                }),
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-            }
+            login({email: userInfo.email, password: userInfo.password})
         } else {
-            url = 'http://localhost:8000/api/users'
-
-            fetchConfig = {
-                method: 'post',
-                credentials: 'include',
-                body: JSON.stringify(userInfo),
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            }
-        }
-
-        try {
-            const response = await fetch(url, fetchConfig)
-
-            if (response.ok) {
-                getToken()
-                // const data = await response.json()
-                // dispatch(setId(data.user.id))
-                console.log(authUser.value)
-            } else {
-                // TODO handle unauthorized error
-                // setErr(
-                //     <div className={"alert alert-warning alert-dismissible"} role="alert">{"Invalid request at Manufacturers API"}</div>
-                // );
-            }
-        } catch (e) {
-            // TODO handle fetch error
-            // setErr(
-            //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
-            // );
-            console.log('Failed to fetch at Users API: ' + e)
+            signup(userInfo)
         }
     }
 
+    // update form data
     const handleChange = (e) => {
         setUserInfo({
             ...userInfo,
@@ -125,7 +65,6 @@ function Landing() {
 
     return (
         <>
-            {authUser.value ? <Navigate to="/dashboard" /> : null}
             <Components.CenteredContainer>
                 <Components.Container>
                     <Components.SignUpContainer $signin={signIn}>
@@ -134,6 +73,16 @@ function Landing() {
                             name="signUpForm"
                         >
                             <Components.Title>Join Us</Components.Title>
+                            {err ? (
+                                <div
+                                    className={
+                                        'alert alert-danger alert-dismissible'
+                                    }
+                                    role="alert"
+                                >
+                                    {err}
+                                </div>
+                            ) : null}
                             <Components.Input
                                 type="text"
                                 placeholder="First Name"
@@ -179,6 +128,16 @@ function Landing() {
                             name="signInForm"
                         >
                             <Components.Title>Sign in</Components.Title>
+                            {err ? (
+                                <div
+                                    className={
+                                        'alert alert-danger alert-dismissible'
+                                    }
+                                    role="alert"
+                                >
+                                    {err}
+                                </div>
+                            ) : null}
                             <Components.Input
                                 type="email"
                                 placeholder="Email"
@@ -193,9 +152,6 @@ function Landing() {
                                 value={userInfo.password}
                                 onChange={handleChange}
                             />
-                            <Components.Anchor href="#">
-                                Forgot your password?
-                            </Components.Anchor>
                             <Components.Button>Sigin In</Components.Button>
                         </Components.Form>
                     </Components.SignInContainer>

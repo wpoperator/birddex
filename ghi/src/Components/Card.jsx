@@ -1,13 +1,19 @@
-import React from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { setListPosition, setListItems } from "./listPosition/listPositionSlice";
-import { setSelectedCard } from "./selectedCard/selectedCardSlice";
+import React from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import { setListPosition, setListItems } from './listPosition/listPositionSlice'
+import { setSelectedCard } from './selectedCard/selectedCardSlice'
+
+import { useState } from 'react'
+import { Modal } from 'react-bootstrap'
+import Button from 'react-bootstrap/Button'
+import './Card.css'
 
 function Card(props) {
+    const [addSighting, setAddSighting] = useState(false)
     // console.log(props.info.common_name + ': ' + props.sighting)
     const selectedCard = useSelector((state) => state.selectedCard.value)
     const listSet = useSelector((state) => state.listPosition.value)
-    const dispatch = useDispatch();
+    const dispatch = useDispatch()
 
     const showSighting = (e) => {
         e.preventDefault()
@@ -20,27 +26,91 @@ function Card(props) {
         } else {
             dispatch(setListPosition(-1))
         }
-    };
-// {props.sighting.map((sighting) => sighting.id)}
+    }
+    // {props.sighting.map((sighting) => sighting.id)}
     return (
-        <div className="card" style={{ width: '18rem' }}>
-            <img src={props.info.image} className="card-img-top" loading="lazy" alt="..." />
-            <div className="card-body" style={{'backgroundColor': props.sighting.length > 0 ? "tan" : "white"}}>
-                <h5 className="card-title">{props.info.common_name}</h5>
+        <>
+            <div
+                className="card-container mx-auto my-2"
+                style={{ width: '280px', height: '330px' }}
+            >
+                <div className="card">
+                    <div className="card-background">
+                        <div className="image-container">
+                            <img
+                                src={props.info.image}
+                                className="card-img-top"
+                                loading="lazy"
+                                alt="..."
+                                style={{
+                                    objectFit: 'cover',
+                                    objectPosition: '50% 25%',
+                                    height: '10rem',
+                                }}
+                            />
+                        </div>
+                        <div className="card-body">
+                            <h5 className="card-title">
+                                {props.info.common_name}
+                            </h5>
+                        </div>
+                        <div>
+                            <ul className="list-group list-group-flush">
+                                <li className="list-group-item">
+                                    {props.info.sci_name}
+                                </li>
+                                <li className="list-group-item">
+                                    {props.info.conservation_status}
+                                </li>
+                            </ul>
+                        </div>
+                        <div className="buttons">
+                            <Button
+                                type="button"
+                                className="addButton"
+                                onClick={() => setAddSighting(true)}
+                            >
+                                Add Sighting
+                            </Button>
+                            <Button
+                                type="button"
+                                className="showButton"
+                                onClick={() => setShowSighting(true)}
+                            >
+                                Show Sighting
+                            </Button>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <ul className="list-group list-group-flush">
-                <li className="list-group-item">{props.info.sci_name}</li>
-                <li className="list-group-item">{props.info.conservation_status}</li>
-            </ul>
-            <div className="card-body">
-                <a href="#" className="card-link">
-                    Add Sighting
-                </a>
-                <a href="#" className="card-link" onClick={showSighting}>
-                    Show Sighting
-                </a>
-            </div>
-        </div>
+            <Modal
+                size="md"
+                show={addSighting}
+                onHide={() => setAddSighting(false)}
+                backdrop="static"
+                aria-labelledby="example-modal-sizes-title-sm"
+            >
+                <Modal.Header closeButton>
+                    <Modal.Title id="example-modal-sizes-title-sm">
+                        Small Modal
+                    </Modal.Title>
+                </Modal.Header>
+                <Modal.Body>...</Modal.Body>
+            </Modal>
+            <Modal
+                size="lg"
+                show={showSighting}
+                onHide={() => setShowSighting(false)}
+                aria-labelledby="example-modal-sizes-title-lg"
+            >
+                <Modal.Header closeButton>
+                    <Modal.Title id="example-modal-sizes-title-lg">
+                        Large Modal
+                    </Modal.Title>
+                </Modal.Header>
+                <Modal.Body>...</Modal.Body>
+            </Modal>
+        </>
     )
 }
 
