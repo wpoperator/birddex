@@ -15,14 +15,11 @@ function SightingForm(birdInfo) {
         image: birdInfo.birdInfo.image,
     })
 
-    // useEffect close the modal???
-    //useEffect(() => {}, [addSighting])
-
     const formatDate = (date) => {
         const isoString = new Date(date).toISOString()
         return isoString.split('T')[0]
     }
-    // login or signup according to the form used
+
     const handleSubmit = (e) => {
         e.preventDefault()
         addSighting({
@@ -34,6 +31,7 @@ function SightingForm(birdInfo) {
                 image: formData.image,
             },
         })
+        birdInfo.toggle()
     }
 
     // update form data

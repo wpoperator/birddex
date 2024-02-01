@@ -30,6 +30,9 @@ function Card(props) {
         }
     }
     // {props.sighting.map((sighting) => sighting.id)}
+    const toggle = () => {
+        setAddSighting(!addSighting)
+    }
     return (
         <>
             <div
@@ -99,7 +102,7 @@ function Card(props) {
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    <SightingForm birdInfo={props.info}></SightingForm>
+                    <SightingForm birdInfo={props.info} toggle={toggle} />
                 </Modal.Body>
             </Modal>
             {/* <Modal
