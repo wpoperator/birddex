@@ -1,3 +1,8 @@
+.carousel {
+    height: 20.7rem;
+    width: 18rem;
+}
+
 .card-container {
     background-image: linear-gradient(to right, #3a8264, #36986f, #2faf79, #27c682, #1bdd8a, #1bdd8a, #1bdd8a, #1bdd8a, #27c682, #2faf79, #36986f, #3a8264);
     margin: .25%;
