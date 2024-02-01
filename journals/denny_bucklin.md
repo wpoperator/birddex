@@ -8,9 +8,9 @@
 - **Get/put data in data store or perform other business logic**: Nuthatch gets birds from a third-party and adds them to the db. eBirds get_obs() function checks our database for a match with the ebirds bird, and attaches the local picture if it exists.
 
 #### Frontend
-- **Utilizes one or more hooks or RTK method**:
-- **A click-handler or use of useEffect**:
-- **Gets/updates remote data using appropriate method**:
+- **Utilizes one or more hooks or RTK method**: I created the login and signup logic on `Landing.jsx`. It uses RTK Query endpoints to handle loading, posting, and deleting the token.
+- **A click-handler or use of useEffect**: I created a `useEffect` hook to handle navigating from **Landing** after a successful account creation or login.
+- **Gets/updates remote data using appropriate method**: **Landing** gets/updates the token bast on JWTdown backend logic and our server's data.
 
 ***
 
@@ -34,6 +34,30 @@ anything
 
 ***
 
+#### Day 14 - Date: 02/01/2024
+
+##### Tasks/Issues:
+
+Identify difs between current state and MVP.
+
+##### Progress:
+
+Rob solved the `addSighting` issue. He found out that the arguments to a query in RTK Query need to be a single object. _We aren't calling query directly. RTK Queries take a single argument, which is then passed to the query endpoint._
+
+Rob needed to make the sightings form modal close after submitting a card. I pointed out that he could create a function to do that and pass it as a prop. _I learned recently that passing a function as a prop is a working around to the scope of the component. The passed-in function maintains it's higher scope. I would be wary about passing it down more than once, as that indicates convoluted code._
+
+We identified 4 outstanding issues with our MVP, and assigned them going forward, so that we can be sure to complete the project ASAP. Following that, we'll evaluate deployment and stretch goals.
+
+##### Next Steps:
+
+Long weekend tomorrow! I have to get ready for Mer's doctor's appointment and my DL appointment. Maybe some job apps in the meantime.
+
+##### Blockers:
+
+None
+
+***
+
 #### Day 13 - Date: 01/31/2024
 
 ##### Tasks/Issues:
@@ -44,7 +68,8 @@ I completed the login logic yesterday, and I plan to dive into the Dashboard tod
 
 Loading the sighting list was causing an error when first logging in because it tried to fetch before the user was updated. I was able to catch the error, but it still produced a failed api call in the terminal before updating the data on the page. I finally fixed this using RTK Queries Lazy fetching. Now the user is loaded first, and when the user data is updated, it triggers the sightings call.
 
-_We spent too long trying to redirect unauthorized users away from the Dashboard._<br> I protected the link, but I wanted to make sure users couldn't type in the url to access Dashboard without being logged in. The problem was the same as with fetching sightings, the user isn't updated on the backend, until after the page has navigated to dashboard and then been kicked back for being unauthorized. Every method we tried seemed to create a loop as the user data gets updated on load, which causes a load, which updates user. In the end, I made rendering the Dashboard conditional on being logged in. Now when the user is redirected there, a welcome page is rendered for miliseconds while the user is logged in, and then updates to the full dashboard. If the logged in user is `null`, then the welcome page remains, which directs the user to return to the Landing page.
+_We spent too long trying to redirect unauthorized users away from the Dashboard._<br>
+I protected the link, but I wanted to make sure users couldn't type in the url to access Dashboard without being logged in. The problem was the same as with fetching sightings, the user isn't updated on the backend, until after the page has navigated to dashboard and then been kicked back for being unauthorized. Every method we tried seemed to create a loop as the user data gets updated on load, which causes a load, which updates user. In the end, I made rendering the Dashboard conditional on being logged in. Now when the user is redirected there, a welcome page is rendered for miliseconds while the user is logged in, and then updates to the full dashboard. If the logged in user is `null`, then the welcome page remains, which directs the user to return to the Landing page.
 
 We spent the afternoon working through submitting JSON data to our create endpoint. The `formData` state was being used to create an object, but the object refused to be created for some reason.
 
@@ -54,7 +79,7 @@ Push this and move on.
 
 ##### Blockers:
 
-- Currently Rob cant get the modal to submit form data to the create sighting endpoint.
+- Need to figure out why the `addSighting` endpoint is not getting `info` properly.
 
 ***
 
