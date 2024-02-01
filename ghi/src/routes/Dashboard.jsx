@@ -60,7 +60,7 @@ function Dashboard() {
     // if the user is logged in and validated, render the Dashboard,
     // otherwise render a landing page directing them to '/'
     return (
-        <main>
+        <>
             {!userLoading && user !== null ? (
                 <>
                     <h1>Birddex</h1>
@@ -134,7 +134,7 @@ function Dashboard() {
                     </div>
                 </>
             )}
-        </main>
+        </>
     )
 }
 
