@@ -26,7 +26,12 @@ function Card(props) {
             dispatch(setListPosition(props.rowNum))
             dispatch(setListItems(props.sighting))
         } else {
-            dispatch(setListPosition(-1))
+            if (selectedCard.id !== props.info.id) {
+                dispatch(setListPosition(props.rowNum))
+                dispatch(setListItems(props.sighting))
+            } else {
+                dispatch(setListPosition(-1))
+            }
         }
     }
     // {props.sighting.map((sighting) => sighting.id)}

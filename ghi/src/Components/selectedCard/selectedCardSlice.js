@@ -11,9 +11,13 @@ export const selectedCardSlice = createSlice({
         setSelectedCard: (state, action) => {
             state.value.id = action.payload
         },
+        setSelectedInitialState: (state, action) => {
+            state.value.id = -1
+        },
     },
 })
 
-export const { setSelectedCard } = selectedCardSlice.actions
+export const { setSelectedCard, setSelectedInitialState } =
+    selectedCardSlice.actions
 
 export default selectedCardSlice.reducer

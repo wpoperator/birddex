@@ -1,18 +1,17 @@
-import { useState, useEffect } from 'react'
-// import { useState } from "react"
-import { Provider } from 'react-redux'
+import { useState } from 'react'
+import { useSelector } from 'react-redux' // , useDispatch
+// import ReactDOM from 'react-dom'
+// import { Provider } from 'react-redux'
+import ReactPaginate from 'react-paginate'
 // import Carousel from "../Components/Carousel"
 import Card from '../Components/Card'
 import Accordion from '../Components/Accordion'
-import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
-import { useSelector, useDispatch } from 'react-redux'
 import {
     useGetBirdsQuery,
     useGetSightingsQuery,
 } from '../Components/api/birddexApi' // useGetTokenQuery,
-import { setSelectedCard } from '../Components/selectedCard/selectedCardSlice'
-import ReactDOM from 'react-dom'
-import ReactPaginate from 'react-paginate'
+import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
+// import { setSelectedCard } from '../Components/selectedCard/selectedCardSlice'
 
 function Rows({ currentRows }) {
     return <>{currentRows && currentRows.map((row) => row)}</>
@@ -23,7 +22,7 @@ function PaginatedRows({ rowsPerPage, rows }) {
 
     const endOffset = rowOffset + rowsPerPage
     const currentRows = rows.slice(rowOffset, endOffset)
-    const pageCount = Math.ceil(rows.length / rowsPerPage)
+    // const pageCount = Math.ceil(rows.length / rowsPerPage)
 
     // const offset = currentPage * rowsPerPage
     // const paginatedRows = rows?.slice(offset, offset + rowsPerPage) || []
@@ -35,7 +34,7 @@ function PaginatedRows({ rowsPerPage, rows }) {
         const newOffset = (event.selected * rowsPerPage) % rows.length
         setRowOffset(newOffset)
     }
-    const [currentPage, setCurrentPage] = useState(0)
+    // const [currentPage, setCurrentPage] = useState(0)
 
     return (
         <>
@@ -45,7 +44,7 @@ function PaginatedRows({ rowsPerPage, rows }) {
                 pageRangeDisplayed={5}
                 marginPagesDisplayed={1}
                 onPageChange={handlePageChange}
-                forcePage={currentPage}
+                // forcePage={currentPage}
                 containerClassName={'pagination'}
                 activeClassName={'active'}
                 pageClassName={'page-item'}
@@ -75,21 +74,17 @@ function BirdsPage() {
     } = useGetSightingsQuery(1) // userAuth.user.id   #######
 
     const listSet = useSelector((state) => state.listPosition.value)
-    const selectedCard = useSelector((state) => state.selectedCard.value)
+    // const selectedCard = useSelector((state) => state.selectedCard.value)
+    const rowModulus = useWindowDimensions()
 
-    const row_modulus = useWindowDimensions()
-
-    const dispatch = useDispatch()
-
-    // useEffect(() => {
-    //     console.log(selectedCard)
-    // }, [selectedCard])
+    // const dispatch = useDispatch()
 
     if (birdsLoading || sightingsLoading) {
         return <div>Data Loading...</div>
     }
-
-    // console.log(row_modulus)
+    // if (birdsError || sightingsError) {
+    //     return <div>Data Error...</div>
+    // }
 
     const rowBuilder = (birds, i, row) => {
         const newRow = []
@@ -99,7 +94,6 @@ function BirdsPage() {
                 let sightingData = sightings.filter(
                     (sighting) => sighting.bird.id === birds[i].id
                 )
-                // console.log(sightingData)
                 // if (sightingData.length) console.log(sightingData)
                 newRow.push(
                     <Card
@@ -113,7 +107,7 @@ function BirdsPage() {
                 newRow.push(<div key={row + '' + i} className="col"></div>)
             }
             i++
-        } while (i % row_modulus !== 0)
+        } while (i % rowModulus !== 0)
         return [
             i,
             <div className="container" key={'row' + row}>
