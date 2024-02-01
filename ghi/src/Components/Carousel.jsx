@@ -43,7 +43,7 @@ function Carousel(props) {
                                         : 'carousel-item'
                                 }
                             >
-                                <Card info={card} />
+                                <Card info={card} rowNum={-1} sighting={[]} />
                             </div>
                         )
                     })}

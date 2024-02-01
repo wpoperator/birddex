@@ -13,6 +13,7 @@ const defaultUserInfo = {
 }
 
 function Landing() {
+    const navigate = useNavigate()
     // holds the state of the overlay
     const [signIn, toggle] = React.useState(true)
     // holds the state of the form data
@@ -23,7 +24,6 @@ function Landing() {
     const [login, loginStatus] = useLoginMutation();
     const [signup, signupStatus] = useSignupMutation();
 
-    const navigate = useNavigate()
 
     // on login success navigate, on error display the error
     useEffect(() => {
