@@ -1,4 +1,4 @@
-import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
 export const birdsApi = createApi({
     reducerPath: 'birddexApi',
@@ -9,14 +9,13 @@ export const birdsApi = createApi({
     endpoints: (builder) => ({
         getBirds: builder.query({
             query: () => '/api/birds',
-            providesTags: ['Birds']
+            providesTags: ['Birds'],
         }),
         getSightings: builder.query({
-            query: () => ({
-                url: `/api/sightings`,
-                credentials: 'include'
+            query: (user_id) => ({
+                url: `/api/users/${user_id}/sightings`,
             }),
-            providesTags: ['Sightings']
+            providesTags: ['Sightings'],
         }),
         getToken: builder.query({
             query: () => ({
@@ -27,7 +26,7 @@ export const birdsApi = createApi({
         }),
         login: builder.mutation({
             query: (info) => {
-                let formData = new FormData();
+                let formData = new FormData()
                 formData.append('username', info.email)
                 formData.append('password', info.password)
 
@@ -38,7 +37,7 @@ export const birdsApi = createApi({
                     credentials: 'include',
                 }
             },
-            invalidatesTags: ['User']
+            invalidatesTags: ['User'],
         }),
         logout: builder.mutation({
             query: () => ({
@@ -64,6 +63,22 @@ export const birdsApi = createApi({
                 return (result && ['User']) || []
             },
         }),
+        addSighting: builder.mutation({
+            query: ({ userId, info }) => {
+                return {
+                    url: `/api/users/${userId}/sightings/`,
+                    method: 'post',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(info),
+                    credentials: 'include',
+                }
+            },
+            invalidatesTags: (result) => {
+                return (result && ['Sightings']) || []
+            },
+        }),
     }),
 })
 
@@ -73,5 +88,7 @@ export const {
     useLogoutMutation,
     useLoginMutation,
     useGetTokenQuery,
-    useSignupMutation
-} = birdsApi;
+    useSignupMutation,
+    useAddSightingMutation,
+    useLazyGetSightingsQuery,
+} = birdsApi
