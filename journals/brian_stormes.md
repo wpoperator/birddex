@@ -14,9 +14,9 @@
 #### Day 4 - Date: 02/01/2024
 
 ##### Tasks/Issues:
--
+- Edit carousel css, & complete dashboard css.
 ##### Progress:
--
+- in progress.
 ##### Next Steps:
 -
 ##### Blockers:
@@ -26,25 +26,25 @@
 #### Day 3 - Date: 01/31/2024
 
 ##### Tasks/Issues:
--
+- Completed card.css and edited card.jsx with modal that pops up when add sighting button is clicked.
 ##### Progress:
--
+- Complete
 ##### Next Steps:
--
+- Help with dashboard css
 ##### Blockers:
--
+- Had some major issues with the buttons moving on other team members computer. Figured out after last edit and push that the issue was a personal setting that caused all font to resize to 14 and thus push the buttons out of place.
 ***
 
 #### Day 2 - Date: 01/30/2024
 
 ##### Tasks/Issues:
--
+- Created card.css
 ##### Progress:
--
+- 75%
 ##### Next Steps:
--
+- complete card.css
 ##### Blockers:
--
+- Bootstrap elements have css built within them and I have been stepping through issues. Very close to having all the bugs worked out.
 
 ***
 #### Day 1 - Date: 01/29/2024
