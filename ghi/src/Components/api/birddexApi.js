@@ -12,7 +12,10 @@ export const birdsApi = createApi({
             providesTags: ['Birds']
         }),
         getSightings: builder.query({
-            query: (userId) => `/api/users/${userId}/sightings`,
+            query: () => ({
+                url: `/api/sightings`,
+                credentials: 'include'
+            }),
             providesTags: ['Sightings']
         }),
         getToken: builder.query({
@@ -35,9 +38,7 @@ export const birdsApi = createApi({
                     credentials: 'include',
                 }
             },
-            invalidatesTags: (result) => {
-                return (result && ['User']) || []
-            },
+            invalidatesTags: ['User']
         }),
         logout: builder.mutation({
             query: () => ({

@@ -9,6 +9,7 @@ from fastapi import (
 )
 from queries.sightings import SightingsRepo
 from models import HttpError, SightingIn, SightingOut, SightingInBase
+from authenticator import authenticator
 
 router = APIRouter()
 
@@ -36,16 +37,17 @@ async def create_sighting(
 
 # Get Sightings for user
 @router.get(
-    "/api/users/{user_id}/sightings",
+    "/api/sightings",
     response_model=Union[List[SightingOut], SightingOut, None],
 )
 async def get_sighting_by_user(
     request: Request,
     response: Response,
-    user_id: int,
+    account_data: dict = Depends(authenticator.get_current_account_data),
     common_name: str | None = None,
     repo: SightingsRepo = Depends(),
 ) -> Union[List[SightingOut], SightingOut, None]:
+    user_id = account_data.get("id")
     try:
         if common_name:
             sightings = repo.get(

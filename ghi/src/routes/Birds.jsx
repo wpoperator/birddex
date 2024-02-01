@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 // import { useState } from "react"
-import { Provider } from 'react-redux'
 // import Carousel from "../Components/Carousel"
 import Card from '../Components/Card'
 import Accordion from '../Components/Accordion'
@@ -10,7 +9,6 @@ import {
     useGetBirdsQuery,
     useGetSightingsQuery,
 } from '../Components/api/birddexApi' // useGetTokenQuery,
-import { setSelectedCard } from '../Components/selectedCard/selectedCardSlice'
 
 function BirdsPage() {
     // const {data: userAuth } = useGetTokenQuery()
