@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import {
     useAddSightingMutation,
     useGetTokenQuery,
@@ -15,21 +15,25 @@ function SightingForm(birdInfo) {
         image: birdInfo.birdInfo.image,
     })
 
-    // useEffect
+    // useEffect close the modal???
     //useEffect(() => {}, [addSighting])
 
+    const formatDate = (date) => {
+        const isoString = new Date(date).toISOString()
+        return isoString.split('T')[0]
+    }
     // login or signup according to the form used
     const handleSubmit = (e) => {
-        console.log(user.user.id)
         e.preventDefault()
-        let bird = {
-            bird_id: birdInfo.birdInfo.id,
-            date: new Date(formData.date),
-            location: formData.location,
-            image: formData.image,
-        }
-        addSighting(user.user.id, bird)
-        console.log(bird)
+        addSighting({
+            userId: user.user.id,
+            info: {
+                bird_id: birdInfo.birdInfo.id,
+                date: formatDate(formData.date),
+                location: formData.location,
+                image: formData.image,
+            },
+        })
     }
 
     // update form data
