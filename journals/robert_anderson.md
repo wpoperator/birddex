@@ -1,4 +1,89 @@
-### Week 15
+### Week 16
+
+#### Day 4 - Date: 02/1/2024
+
+##### Tasks/Issues:
+
+-   Finish create sighting form
+
+##### Progress:
+
+-   Form posts successfully to the sightings api
+-   Modal closes after submission
+-   Sightings updates realtime
+
+##### Next Steps:
+
+-   Merges
+
+##### Blockers:
+
+-   None
+
+---
+
+#### Day 3 - Date: 01/31/2024
+
+##### Tasks/Issues:
+
+-   Create sightings form react component
+
+##### Progress:
+
+-   Form loads in the modal but post fails
+
+##### Next Steps:
+
+-   Fix submission post error
+
+##### Blockers:
+
+-   Form errors
+
+---
+
+#### Day 2 - Date: 01/30/2024
+
+##### Tasks/Issues:
+
+-   Created Accordion shell
+
+##### Progress:
+
+-   Accordion renders with props data
+
+##### Next Steps:
+
+-   Integrate accordion with dashboard and birds page
+
+##### Blockers:
+
+-   Accordion integration
+
+---
+
+#### Day 1 - Date: 01/29/2024
+
+##### Tasks/Issues:
+
+-   Completed the post call to create a sighting
+-   Get all tests merged
+
+##### Progress:
+
+-   Completed tests
+
+##### Next Steps:
+
+-   React Components
+
+##### Blockers:
+
+-   None
+
+---
+
+Week 15
 
 #### Day 5 - Date: 01/26/2024
 
