@@ -1,4 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
+import { setSelectedCard } from './selectedCard/selectedCardSlice'
 import { setListPosition, setListItems } from './listPosition/listPositionSlice'
 
 import { useState } from 'react'
@@ -11,6 +12,7 @@ function Card(props) {
     //console.log(props)
     const [addSighting, setAddSighting] = useState(false)
     // console.log(props.info.common_name + ': ' + props.sighting)
+    const selectedCard = useSelector((state) => state.selectedCard.value)
     const listSet = useSelector((state) => state.listPosition.value)
     const dispatch = useDispatch()
 
