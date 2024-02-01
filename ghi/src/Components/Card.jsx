@@ -1,16 +1,16 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { setListPosition, setListItems } from './listPosition/listPositionSlice'
-import { setSelectedCard } from './selectedCard/selectedCardSlice'
 
 import { useState } from 'react'
 import { Modal } from 'react-bootstrap'
 import Button from 'react-bootstrap/Button'
 import './Card.css'
+import SightingForm from './SightingForm'
 
 function Card(props) {
+    //console.log(props)
     const [addSighting, setAddSighting] = useState(false)
     // console.log(props.info.common_name + ': ' + props.sighting)
-    const selectedCard = useSelector((state) => state.selectedCard.value)
     const listSet = useSelector((state) => state.listPosition.value)
     const dispatch = useDispatch()
 
@@ -35,6 +35,9 @@ function Card(props) {
         }
     }
     // {props.sighting.map((sighting) => sighting.id)}
+    const toggle = () => {
+        setAddSighting(!addSighting)
+    }
     return (
         <>
             <div
@@ -112,14 +115,17 @@ function Card(props) {
                 show={addSighting}
                 onHide={() => setAddSighting(false)}
                 backdrop="static"
-                aria-labelledby="example-modal-sizes-title-sm"
+                aria-labelledby="contained-modal-title-vcenter"
+                centered
             >
                 <Modal.Header closeButton>
                     <Modal.Title id="example-modal-sizes-title-sm">
-                        Small Modal
+                        New {props.info.common_name} sighting
                     </Modal.Title>
                 </Modal.Header>
-                <Modal.Body>...</Modal.Body>
+                <Modal.Body>
+                    <SightingForm birdInfo={props.info} toggle={toggle} />
+                </Modal.Body>
             </Modal>
         </>
     )

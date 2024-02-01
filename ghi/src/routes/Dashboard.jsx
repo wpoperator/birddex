@@ -1,8 +1,38 @@
+import Accordion from "../Components/Accordion";
 import Carousel from "../Components/Carousel"
+import { useGetTokenQuery, useLazyGetSightingsQuery } from "../Components/api/birddexApi";
+import { useState, useEffect } from 'react'
+import { useNavigate } from "react-router-dom";
 
 
 function Dashboard() {
+    const navigate = useNavigate()
+    // holds any active error message
+    const [err, setErr] = useState(null)
+    // loads the active user's credentials
+    const {
+        data: user,
+        error: userError,
+        isLoading: userLoading,
+    } = useGetTokenQuery()
+    // fetch function for user's sightings
+    const [
+        fetchSightings,
+        { data: sightings, error: sightingsError, isLoading: sightingsLoading },
+    ] = useLazyGetSightingsQuery()
 
+    // if the user is logged in and validated, fetch their sightings,
+    // if error, set the error message
+    useEffect(() => {
+        if (!userLoading && user !== null) {
+            fetchSightings(user.user.id)
+        }
+        if (userError) {
+            setErr(userError)
+        }
+    }, [user, userError, userLoading, fetchSightings])
+
+    // dummy data REPLACE THIS
     const birds = [
         {
             id: 1,
@@ -26,13 +56,85 @@ function Dashboard() {
             image: 'https://images.unsplash.com/photo-1643650997626-0124dbb98261',
         },
     ]
-    return (
-        <>
 
-        <div style={{ marginTop: '30px', marginBottom: '90px' }}>
-            <Carousel cards={birds}/>
-        </div>
-        </>
+    // if the user is logged in and validated, render the Dashboard,
+    // otherwise render a landing page directing them to '/'
+    return (
+        <main>
+            {!userLoading && user !== null ? (
+                <>
+                    <h1>Birddex</h1>
+                    <div className="row">
+                        <img
+                            className="col"
+                            src="..\..\public\flock-of-flying-birds-vector.jpg"
+                            alt="Flock of flying birds"
+                            style={{ width: 'auto', height: '50vh' }}
+                        />
+                    </div>
+                    <div
+                        className="row"
+                        style={{ marginTop: '30px', marginBottom: '90px' }}
+                    >
+                        <div className="col">
+                            <Carousel cards={birds} />
+                        </div>
+                        <div className="col">
+                            <Carousel cards={birds} />
+                        </div>
+                    </div>
+                    <div>
+                        {err ? (
+                            <div
+                                className={
+                                    'alert alert-danger alert-dismissible'
+                                }
+                                role="alert"
+                            >
+                                {err}
+                            </div>
+                        ) : null}
+                        {typeof sightingsLoading !== 'undefined' ? (
+                            sightingsLoading ? (
+                                <p>Loading...</p>
+                            ) : sightingsError ? (
+                                setErr(sightingsError)
+                            ) : sightings ? (
+                                <Accordion info={sightings} />
+                            ) : null
+                        ) : null}
+                    </div>
+                </>
+            ) : (
+                <>
+                    <h1>Birddex</h1>
+                    <div className="row">
+                        <img
+                            className="col"
+                            src="..\..\public\flock-of-flying-birds-vector.jpg"
+                            alt="Flock of flying birds"
+                            style={{ width: 'auto', height: '50vh' }}
+                        />
+                    </div>
+                    {err ? (
+                        <div
+                            className={'alert alert-danger alert-dismissible'}
+                            role="alert"
+                        >
+                            {err}
+                        </div>
+                    ) : null}
+                    <div>
+                        <button
+                            className="btn btn-primary"
+                            onClick={() => navigate('/')}
+                        >
+                            Sign In
+                        </button>
+                    </div>
+                </>
+            )}
+        </main>
     )
 }
 
