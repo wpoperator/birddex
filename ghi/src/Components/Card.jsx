@@ -66,9 +66,11 @@ function Card(props) {
                             <div>
                                 <ul className="list-group list-group-flush">
                                     <li className="list-group-item">
+                                        <strong>Latin: </strong>
                                         {props.info.sci_name}
                                     </li>
                                     <li className="list-group-item">
+                                        <strong>Status: </strong>
                                         {props.info.conservation_status}
                                     </li>
                                 </ul>
