@@ -18,11 +18,11 @@
 
 ##### Tasks/Issues:
 
-Something
+something
 
 ##### Progress:
 
-Something
+something
 
 ##### Next Steps:
 
@@ -31,6 +31,55 @@ Something else
 ##### Blockers:
 
 anything
+
+***
+
+#### Day 13 - Date: 01/31/2024
+
+##### Tasks/Issues:
+
+I completed the login logic yesterday, and I plan to dive into the Dashboard today.
+
+##### Progress:
+
+Loading the sighting list was causing an error when first logging in because it tried to fetch before the user was updated. I was able to catch the error, but it still produced a failed api call in the terminal before updating the data on the page. I finally fixed this using RTK Queries Lazy fetching. Now the user is loaded first, and when the user data is updated, it triggers the sightings call.
+
+_We spent too long trying to redirect unauthorized users away from the Dashboard._<br> I protected the link, but I wanted to make sure users couldn't type in the url to access Dashboard without being logged in. The problem was the same as with fetching sightings, the user isn't updated on the backend, until after the page has navigated to dashboard and then been kicked back for being unauthorized. Every method we tried seemed to create a loop as the user data gets updated on load, which causes a load, which updates user. In the end, I made rendering the Dashboard conditional on being logged in. Now when the user is redirected there, a welcome page is rendered for miliseconds while the user is logged in, and then updates to the full dashboard. If the logged in user is `null`, then the welcome page remains, which directs the user to return to the Landing page.
+
+We spent the afternoon working through submitting JSON data to our create endpoint. The `formData` state was being used to create an object, but the object refused to be created for some reason.
+
+##### Next Steps:
+
+Push this and move on.
+
+##### Blockers:
+
+- Currently Rob cant get the modal to submit form data to the create sighting endpoint.
+
+***
+
+#### Day 12 - Date: 01/30/2024
+
+##### Tasks/Issues:
+
+We were able to get login working with the userSlice last night so now we need to complete the login logic, and assign responsibilities. I'm going to pitch adding an error slice to the top level.
+
+##### Progress:
+
+We made great progress on Birds page, Landing Page, and AccordionList.
+
+_I tried to add Redux without refactoring my existing login logic, but Riley popped into the room and explained that an employer would wonder, "why are you mixing technologies here?" So, I refactored completely to use Redux login._
+
+_We pulled a [function from StackOverflow](https://stackoverflow.com/questions/36862334/get-viewport-window-height-in-reactjs) that creates an event listener and resizes our columns based on the size of the viewport._
+
+
+##### Next Steps:
+
+I plan to start work on the Dashboard in the morning.
+
+##### Blockers:
+
+None
 
 ***
 
