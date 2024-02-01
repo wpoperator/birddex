@@ -7,8 +7,10 @@ import { useState } from 'react'
 import { Modal } from 'react-bootstrap'
 import Button from 'react-bootstrap/Button'
 import './Card.css'
+import SightingForm from './SightingForm'
 
 function Card(props) {
+    //console.log(props)
     const [addSighting, setAddSighting] = useState(false)
     // console.log(props.info.common_name + ': ' + props.sighting)
     const selectedCard = useSelector((state) => state.selectedCard.value)
@@ -88,14 +90,17 @@ function Card(props) {
                 show={addSighting}
                 onHide={() => setAddSighting(false)}
                 backdrop="static"
-                aria-labelledby="example-modal-sizes-title-sm"
+                aria-labelledby="contained-modal-title-vcenter"
+                centered
             >
                 <Modal.Header closeButton>
                     <Modal.Title id="example-modal-sizes-title-sm">
-                        Small Modal
+                        New {props.info.common_name} sighting
                     </Modal.Title>
                 </Modal.Header>
-                <Modal.Body>...</Modal.Body>
+                <Modal.Body>
+                    <SightingForm birdInfo={props.info}></SightingForm>
+                </Modal.Body>
             </Modal>
             {/* <Modal
                 size="lg"
