@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSelector } from 'react-redux' // , useDispatch
+import { useSelector, useDispatch } from 'react-redux'
 // import ReactDOM from 'react-dom'
 // import { Provider } from 'react-redux'
 import ReactPaginate from 'react-paginate'
@@ -12,6 +12,8 @@ import {
 } from '../Components/api/birddexApi' // useGetTokenQuery,
 import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
 // import { setSelectedCard } from '../Components/selectedCard/selectedCardSlice'
+import { setListInitialState } from '../Components/listPosition/listPositionSlice'
+import { setSelectedInitialState } from '../Components/selectedCard/selectedCardSlice'
 
 function Rows({ currentRows }) {
     return <>{currentRows && currentRows.map((row) => row)}</>
@@ -30,9 +32,13 @@ function PaginatedRows({ rowsPerPage, rows }) {
     // const handlePageChange = ({ selected }) => {
     //     setCurrentPage(selected)
     // }
+    const dispatch = useDispatch()
+
     const handlePageChange = (event) => {
         const newOffset = (event.selected * rowsPerPage) % rows.length
         setRowOffset(newOffset)
+        dispatch(setListInitialState())
+        dispatch(setSelectedInitialState())
     }
     // const [currentPage, setCurrentPage] = useState(0)
 
@@ -77,8 +83,6 @@ function BirdsPage() {
     // const selectedCard = useSelector((state) => state.selectedCard.value)
     const rowModulus = useWindowDimensions()
 
-    // const dispatch = useDispatch()
-
     if (birdsLoading || sightingsLoading) {
         return <div>Data Loading...</div>
     }
@@ -104,7 +108,13 @@ function BirdsPage() {
                     />
                 )
             } else {
-                newRow.push(<div key={row + '' + i} className="col"></div>)
+                newRow.push(
+                    <div
+                        key={row + '' + i}
+                        className="mx-auto my-2"
+                        style={{ width: '17.5rem', height: '20.625rem' }}
+                    ></div>
+                )
             }
             i++
         } while (i % rowModulus !== 0)
@@ -122,11 +132,21 @@ function BirdsPage() {
             </div>,
         ]
     }
+    const filteredBirds = birds // []
+    // for (let c = 0; c < birds.length; c++) {
+    //     // birds[i].row = row;
+    //     let sightingData = sightings.filter(
+    //         (sighting) => sighting.bird.id === birds[c].id
+    //     )
+    //     if (sightingData.length) {
+    //         filteredBirds.push(birds[c])
+    //     }
+    // }
     let row = 0
     let rows = []
     let i = 0
-    while (i < birds.length) {
-        const [x, jsx] = rowBuilder(birds, i, row)
+    while (i < filteredBirds.length) {
+        const [x, jsx] = rowBuilder(filteredBirds, i, row)
         rows.push(jsx)
         i = x
 
