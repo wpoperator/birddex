@@ -44,6 +44,9 @@ function PaginatedRows({ rowsPerPage, rows }) {
 
     return (
         <>
+            <button onClick={() => setSightingsFilter(!sightingsFilter)}>
+                With Sightings
+            </button>
             <Rows currentRows={currentRows} />
             <ReactPaginate
                 pageCount={Math.ceil(rows.length / rowsPerPage)}
@@ -78,6 +81,7 @@ function BirdsPage() {
         error: sightingsError,
         isLoading: sightingsLoading,
     } = useGetSightingsQuery(1) // userAuth.user.id   #######
+    const [sightingsFilter, setSightingsFilter] = useState(false)
 
     const listSet = useSelector((state) => state.listPosition.value)
     // const selectedCard = useSelector((state) => state.selectedCard.value)
@@ -132,16 +136,20 @@ function BirdsPage() {
             </div>,
         ]
     }
-    const filteredBirds = birds // []
-    // for (let c = 0; c < birds.length; c++) {
-    //     // birds[i].row = row;
-    //     let sightingData = sightings.filter(
-    //         (sighting) => sighting.bird.id === birds[c].id
-    //     )
-    //     if (sightingData.length) {
-    //         filteredBirds.push(birds[c])
-    //     }
-    // }
+    let filteredBirds = []
+    if (sightingsFilter) {
+        for (let c = 0; c < birds.length; c++) {
+            // birds[i].row = row;
+            let sightingData = sightings.filter(
+                (sighting) => sighting.bird.id === birds[c].id
+            )
+            if (sightingData.length) {
+                filteredBirds.push(birds[c])
+            }
+        }
+    } else {
+        filteredBirds = birds
+    }
     let row = 0
     let rows = []
     let i = 0
