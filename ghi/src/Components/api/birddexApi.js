@@ -65,7 +65,6 @@ export const birdsApi = createApi({
         }),
         addSighting: builder.mutation({
             query: ({ userId, info }) => {
-                console.log(userId, info)
                 return {
                     url: `/api/users/${userId}/sightings/`,
                     method: 'post',

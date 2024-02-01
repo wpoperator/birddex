@@ -8,7 +8,7 @@ function SightingForm(birdInfo) {
     const { data: user } = useGetTokenQuery()
 
     const [addSighting] = useAddSightingMutation()
-    //set state for form fields
+
     const [formData, setFormData] = useState({
         date: '',
         location: '',
