@@ -30,7 +30,7 @@ function Card(props) {
     return (
         <>
             <div
-                className="card-container mx-auto my-2"
+                className="card-container"
                 style={{ width: '17.5rem', height: '20.625rem' }}
             >
                 <div className="card">
