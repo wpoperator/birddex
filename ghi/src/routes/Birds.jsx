@@ -44,27 +44,26 @@ function PaginatedRows({ rowsPerPage, rows }) {
 
     return (
         <>
-            <button onClick={() => setSightingsFilter(!sightingsFilter)}>
-                With Sightings
-            </button>
             <Rows currentRows={currentRows} />
-            <ReactPaginate
-                pageCount={Math.ceil(rows.length / rowsPerPage)}
-                pageRangeDisplayed={5}
-                marginPagesDisplayed={1}
-                onPageChange={handlePageChange}
-                // forcePage={currentPage}
-                containerClassName={'pagination'}
-                activeClassName={'active'}
-                pageClassName={'page-item'}
-                pageLinkClassName={'page-link'}
-                previousClassName={'page-item'}
-                previousLinkClassName={'page-link'}
-                nextClassName={'page-item'}
-                nextLinkClassName={'page-link'}
-                breakClassName={'page-item'}
-                breakLinkClassName={'page-link'}
-            />
+            <div className={'d-flex justify-content-center py-5'}>
+                <ReactPaginate
+                    pageCount={Math.ceil(rows.length / rowsPerPage)}
+                    pageRangeDisplayed={5}
+                    marginPagesDisplayed={1}
+                    onPageChange={handlePageChange}
+                    // forcePage={currentPage}
+                    containerClassName={'pagination'}
+                    activeClassName={'active'}
+                    pageClassName={'page-item'}
+                    pageLinkClassName={'page-link'}
+                    previousClassName={'page-item'}
+                    previousLinkClassName={'page-link'}
+                    nextClassName={'page-item'}
+                    nextLinkClassName={'page-link'}
+                    breakClassName={'page-item'}
+                    breakLinkClassName={'page-link'}
+                />
+            </div>
         </>
     )
 }
@@ -81,11 +80,13 @@ function BirdsPage() {
         error: sightingsError,
         isLoading: sightingsLoading,
     } = useGetSightingsQuery(1) // userAuth.user.id   #######
-    const [sightingsFilter, setSightingsFilter] = useState(false)
 
     const listSet = useSelector((state) => state.listPosition.value)
     // const selectedCard = useSelector((state) => state.selectedCard.value)
     const rowModulus = useWindowDimensions()
+
+    const [filterSightings, setFilterSightings] = useState(false)
+    const [filterSearch, setFilterSearch] = useState('')
 
     if (birdsLoading || sightingsLoading) {
         return <div>Data Loading...</div>
@@ -93,6 +94,13 @@ function BirdsPage() {
     // if (birdsError || sightingsError) {
     //     return <div>Data Error...</div>
     // }
+
+    const filterSightingsToggle = () => {
+        setFilterSightings(!filterSightings)
+    }
+    function filterSearchChange(event) {
+        setFilterSearch(event.target.value)
+    }
 
     const rowBuilder = (birds, i, row) => {
         const newRow = []
@@ -136,20 +144,41 @@ function BirdsPage() {
             </div>,
         ]
     }
-    let filteredBirds = []
-    if (sightingsFilter) {
-        for (let c = 0; c < birds.length; c++) {
-            // birds[i].row = row;
-            let sightingData = sightings.filter(
-                (sighting) => sighting.bird.id === birds[c].id
+    let filteredBirds = [...birds]
+    let c = 0
+    while (c < filteredBirds.length) {
+        let removedItem = false
+        let sightingData = {}
+        if (filterSightings) {
+            sightingData = sightings.filter(
+                (sighting) => sighting.bird.id === filteredBirds[c].id
             )
-            if (sightingData.length) {
-                filteredBirds.push(birds[c])
+            if (sightingData.length === 0) {
+                filteredBirds.splice(c, 1)
+                removedItem = true
             }
         }
-    } else {
-        filteredBirds = birds
+        if (
+            !removedItem &&
+            !(
+                filteredBirds[c].common_name
+                    .toLowerCase()
+                    .startsWith(filterSearch.toLowerCase()) ||
+                filteredBirds[c].sci_name
+                    .toLowerCase()
+                    .startsWith(filterSearch.toLowerCase())
+            )
+        ) {
+            // console.log(filteredBirds[c].sci_name.toLowerCase())
+            filteredBirds.splice(c, 1)
+            removedItem = true
+        }
+
+        if (!removedItem) {
+            c++
+        }
     }
+
     let row = 0
     let rows = []
     let i = 0
@@ -161,7 +190,16 @@ function BirdsPage() {
         row++
     }
 
-    return <PaginatedRows rowsPerPage={3} rows={rows} />
+    return (
+        <>
+            <button onClick={() => filterSightingsToggle()}>
+                With Sightings
+            </button>
+            <input type="text" onChange={filterSearchChange} />
+
+            <PaginatedRows rowsPerPage={3} rows={rows} />
+        </>
+    )
 }
 
 export default BirdsPage
