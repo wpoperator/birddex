@@ -1,22 +1,23 @@
-import { createSlice } from '@reduxjs/toolkit';
-
+import { createSlice } from '@reduxjs/toolkit'
 
 export const selectedCardSlice = createSlice({
     name: 'selectedCard',
     initialState: {
         value: {
-            current: -1,
-            previous: -1,
+            id: -1,
         },
     },
     reducers: {
         setSelectedCard: (state, action) => {
-            state.value.previous = state.value.current;
-            state.value.current = action.payload;
+            state.value.id = action.payload
+        },
+        setSelectedInitialState: (state, action) => {
+            state.value.id = -1
         },
     },
-});
+})
 
-export const { setSelectedCard } = selectedCardSlice.actions;
+export const { setSelectedCard, setSelectedInitialState } =
+    selectedCardSlice.actions
 
-export default selectedCardSlice.reducer;
+export default selectedCardSlice.reducer

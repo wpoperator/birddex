@@ -1,30 +1,39 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react'
+import { useDispatch } from 'react-redux'
+import { setListInitialState } from '../listPosition/listPositionSlice'
+import { setSelectedInitialState } from '../selectedCard/selectedCardSlice'
 
 function getWindowDimensions() {
-  const { innerWidth: width, innerHeight: height } = window
-//   console.log(width);
-  if (width > 1200) {
-    return 4
-  } else if (width > 992) {
-    return 3
-  } else if (width > 576) {
-    return 2
-  } else {
-    return 1
-  }
+    const { innerWidth: width, innerHeight: height } = window
+    //   console.log(width);
+    if (width > 1200) {
+        return 4
+    } else if (width > 992) {
+        return 3
+    } else if (width > 576) {
+        return 2
+    } else {
+        return 1
+    }
 }
 
 export default function useWindowDimensions() {
-  const [windowDimensions, setWindowDimensions] = useState(getWindowDimensions());
+    const dispatch = useDispatch()
 
-  useEffect(() => {
-    function handleResize() {
-      setWindowDimensions(getWindowDimensions());
-    }
+    const [windowDimensions, setWindowDimensions] = useState(
+        getWindowDimensions()
+    )
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    useEffect(() => {
+        function handleResize() {
+            dispatch(setListInitialState())
+            dispatch(setSelectedInitialState())
+            setWindowDimensions(getWindowDimensions())
+        }
 
-  return windowDimensions;
+        window.addEventListener('resize', handleResize)
+        return () => window.removeEventListener('resize', handleResize)
+    }, [getWindowDimensions()])
+
+    return windowDimensions
 }

@@ -56,8 +56,22 @@
     top: -0.29rem;
     left: -0.29rem;
     margin: 0.29rem;
-    font-size:medium;
-    background-image: linear-gradient(to right, #4ba27e, #4ab388, #48c491, #45d59a, #42e7a3, #42e7a3, #42e7a3, #42e7a3, #45d59a, #48c491, #4ab388, #4ba27e);
+    font-size: medium;
+    background-image: linear-gradient(
+        to right,
+        #4ba27e,
+        #4ab388,
+        #48c491,
+        #45d59a,
+        #42e7a3,
+        #42e7a3,
+        #42e7a3,
+        #42e7a3,
+        #45d59a,
+        #48c491,
+        #4ab388,
+        #4ba27e
+    );
     border-end-end-radius: 1rem;
     border-top-left-radius: .25rem;
 }

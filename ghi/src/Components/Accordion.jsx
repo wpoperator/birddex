@@ -1,4 +1,23 @@
 function Accordion(props) {
+    // let sightings
+    // if (typeof props.info === 'undefined') {
+    //     sightings = [
+    //         {
+    //             id: 0,
+    //             bird: {
+    //                 common_name: 'No Sightings',
+    //                 image: 'https://images.unsplash.com/photo-1643650997626-0124dbb98261',
+    //             },
+    //             date: '',
+    //             location: '',
+    //             lat: '',
+    //             lng: '',
+    //         },
+    //     ]
+    // } else {
+    //     sightings = props.info
+
+    // }
     return (
         <div className="accordion" id="accordion">
             {props.info.map((sighting) => {
@@ -25,7 +44,12 @@ function Accordion(props) {
                             <div className="accordion-body row">
                                 <div className="col --bs-body-bg">
                                     <img
-                                        src={sighting.bird.image}
+                                        src={
+                                            sighting.image &&
+                                            sighting.image.length
+                                                ? sighting.image
+                                                : sighting.bird.image
+                                        }
                                         className="card-img-top"
                                         loading="lazy"
                                         alt="..."
