@@ -169,7 +169,6 @@ function BirdsPage() {
                     .startsWith(filterSearch.toLowerCase())
             )
         ) {
-            // console.log(filteredBirds[c].sci_name.toLowerCase())
             filteredBirds.splice(c, 1)
             removedItem = true
         }
