@@ -1,18 +1,22 @@
 import { useState } from 'react'
 import {
-    useAddSightingMutation,
     useGetTokenQuery,
+    useAddSightingMutation,
+    useUpdateSightingMutation,
+    useDeleteSightingMutation,
 } from '../Components/api/birddexApi.js'
 
-function SightingForm(birdInfo) {
+function SightingForm({ action = '', sightingInfo = '', birdInfo = '' }) {
     const { data: user } = useGetTokenQuery()
 
     const [addSighting] = useAddSightingMutation()
+    // const [updateSighting] = useUpdateSightingMutation()
+    // const [deleteSighting] = useDeleteSightingMutation()
 
     const [formData, setFormData] = useState({
-        date: '',
-        location: '',
-        image: birdInfo.birdInfo.image,
+        date: sightingInfo.date || '',
+        location: sightingInfo.location || '',
+        image: sightingInfo.image || birdInfo.image,
     })
 
     const formatDate = (date) => {
@@ -25,7 +29,7 @@ function SightingForm(birdInfo) {
         addSighting({
             userId: user.user.id,
             info: {
-                bird_id: birdInfo.birdInfo.id,
+                // bird_id: birdInfo.birdInfo.id,
                 date: formatDate(formData.date),
                 location: formData.location,
                 image: formData.image,
@@ -43,7 +47,10 @@ function SightingForm(birdInfo) {
             [inputName]: value,
         })
     }
-
+    // console.log('action :>> ', action)
+    // console.log('sightingInfo :>> ', sightingInfo)
+    // console.log('birdInfo :>> ', birdInfo)
+    // console.log('formData :>> ', formData)
     return (
         <div className="row">
             <div className="offset-1 col-10">

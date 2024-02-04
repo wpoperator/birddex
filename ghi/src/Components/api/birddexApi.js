@@ -79,6 +79,32 @@ export const birdsApi = createApi({
                 return (result && ['Sightings']) || []
             },
         }),
+        updateSighting: builder.mutation({
+            query: ({ userId, sightingId, info }) => {
+                return {
+                    url: `/api/users/${userId}/sightings/${sightingId}`,
+                    method: 'UPDATE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(info),
+                    credentials: 'include',
+                }
+            },
+            invalidatesTags: (result) => {
+                return (result && ['Sightings']) || []
+            },
+        }),
+        deleteSighting: builder.mutation({
+            query: ({ userId, sightingId, info }) => {
+                return {
+                    url: `/api/users/${userId}/sightings/${sightingId}`,
+                    method: 'DELETE',
+                    credentials: 'include',
+                }
+            },
+            invalidatesTags: ['Sightings'],
+        }),
     }),
 })
 
@@ -90,5 +116,7 @@ export const {
     useGetTokenQuery,
     useSignupMutation,
     useAddSightingMutation,
+    useUpdateSightingMutation,
+    useDeleteSightingMutation,
     useLazyGetSightingsQuery,
 } = birdsApi
