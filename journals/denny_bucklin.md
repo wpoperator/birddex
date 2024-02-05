@@ -1,18 +1,23 @@
-***
+---
+
 # My Project Journal
+
 ## Summary of Deliverables
+
 #### Backend
-- **Have a RESTful URL**: I implemented the GET endpoints to retrieve data from the eBirds observations API.
-- **Make use of pydantic data validation**: The backend function to touch Nuthatch API returns a BirdIn pydantic model. I implemented an Observation pydantic model for the return value when the backend touches the eBirds API endpoint.
-- **Handle errors appropriately**: eBirds and Nuthatch APIs will return None if they encounter an error, and the backend terminal will print the error. These are not critical user-facing components, and frontend will have to decide what to do with the result.
-- **Get/put data in data store or perform other business logic**: Nuthatch gets birds from a third-party and adds them to the db. eBirds get_obs() function checks our database for a match with the ebirds bird, and attaches the local picture if it exists.
+
+-   **Have a RESTful URL**: I implemented the GET endpoints to retrieve data from the eBirds observations API.
+-   **Make use of pydantic data validation**: The backend function to touch Nuthatch API returns a BirdIn pydantic model. I implemented an Observation pydantic model for the return value when the backend touches the eBirds API endpoint.
+-   **Handle errors appropriately**: eBirds and Nuthatch APIs will return None if they encounter an error, and the backend terminal will print the error. These are not critical user-facing components, and frontend will have to decide what to do with the result.
+-   **Get/put data in data store or perform other business logic**: Nuthatch gets birds from a third-party and adds them to the db. eBirds get_obs() function checks our database for a match with the ebirds bird, and attaches the local picture if it exists.
 
 #### Frontend
-- **Utilizes one or more hooks or RTK method**: I created the login and signup logic on `Landing.jsx`. It uses RTK Query endpoints to handle loading, posting, and deleting the token.
-- **A click-handler or use of useEffect**: I created a `useEffect` hook to handle navigating from **Landing** after a successful account creation or login.
-- **Gets/updates remote data using appropriate method**: **Landing** gets/updates the token bast on JWTdown backend logic and our server's data.
 
-***
+-   **Utilizes one or more hooks or RTK method**: I created the login and signup logic on `Landing.jsx`. It uses RTK Query endpoints to handle loading, posting, and deleting the token.
+-   **A click-handler or use of useEffect**: I created a `useEffect` hook to handle navigating from **Landing** after a successful account creation or login.
+-   **Gets/updates remote data using appropriate method**: **Landing** gets/updates the token bast on JWTdown backend logic and our server's data.
+
+---
 
 #### Day X - Date: 01/17/2024
 
@@ -32,7 +37,39 @@ Something else
 
 anything
 
-***
+---
+
+#### Day 15 - Date: 2/5/2024
+
+##### Tasks/Issues:
+
+Today we begin work on the final touches of the project. We are nearly at MVP, and my task is to make the main pages a little friendlier.
+
+##### Progress:
+
+Brian and I went through some modifications on the Dashboard including adding header font and centering the hero image.
+
+`Card.jsx` line 46-49: `class="mx-auto my-2"` is what set Bird list's spacing and breaks dashboard's spacing.
+
+```jsx
+            <div
+                className="card-container mx-auto my-2"
+                style={{ width: '17.5rem', height: '20.625rem' }}
+            >
+                <div className="card">
+```
+
+The Birds page is a mess of spaghetti code and needs refactoring. We spent over an hour trying to make it function with Phil's `PaginatedRows` component.
+
+##### Next Steps:
+
+Work with the others to get MVP complete and shine the css.
+
+##### Blockers:
+
+None.
+
+---
 
 #### Day 14 - Date: 02/01/2024
 
@@ -56,7 +93,7 @@ Long weekend tomorrow! I have to get ready for Mer's doctor's appointment and my
 
 None
 
-***
+---
 
 #### Day 13 - Date: 01/31/2024
 
@@ -79,9 +116,9 @@ Push this and move on.
 
 ##### Blockers:
 
-- Need to figure out why the `addSighting` endpoint is not getting `info` properly.
+-   Need to figure out why the `addSighting` endpoint is not getting `info` properly.
 
-***
+---
 
 #### Day 12 - Date: 01/30/2024
 
@@ -97,7 +134,6 @@ _I tried to add Redux without refactoring my existing login logic, but Riley pop
 
 _We pulled a [function from StackOverflow](https://stackoverflow.com/questions/36862334/get-viewport-window-height-in-reactjs) that creates an event listener and resizes our columns based on the size of the viewport._
 
-
 ##### Next Steps:
 
 I plan to start work on the Dashboard in the morning.
@@ -106,7 +142,7 @@ I plan to start work on the Dashboard in the morning.
 
 None
 
-***
+---
 
 #### Day 11 - Date: 01/29/2024
 
@@ -139,30 +175,35 @@ The backend was substantively completed yesterday and we only have to merge in P
 ##### Backend Testing Design
 
 **acl.ebirds** ->
-- Given 3 eBirds observations, and 3 `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 3, all with images_
-- Given 3 eBirds observations, and 1 `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 3, one with image_
-- Given 2 eBirds observations, and no `birds` in the database with matching "common_name", _`get_obs()` should return a **List** of **Observations** with length 2, all without images_
-- Given eBirds fetch failed, _`get_obs()` should return None_
+
+-   Given 3 eBirds observations, and 3 `birds` in the database with matching "common*name", *`get_obs()` should return a **List** of **Observations** with length 3, all with images\_
+-   Given 3 eBirds observations, and 1 `birds` in the database with matching "common*name", *`get_obs()` should return a **List** of **Observations** with length 3, one with image\_
+-   Given 2 eBirds observations, and no `birds` in the database with matching "common*name", *`get_obs()` should return a **List** of **Observations** with length 2, all without images\_
+-   Given eBirds fetch failed, _`get_obs()` should return None_
 
 **routers.ebirds_api ->**
-- Given 3 eBirds observations, and 3 `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 3, all with images_
-- Given 3 eBirds observations, and 1 `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 3, one with image_
-- Given 2 eBirds observations, and no `birds` with matching "common_name", _`get_obs_US()` should return a **List** of **Observations** with length 2, all without images_
-- Given ebirds fetch failed, _`get_obs()` should return `null`_
+
+-   Given 3 eBirds observations, and 3 `birds` with matching "common*name", *`get_obs_US()` should return a **List** of **Observations** with length 3, all with images\_
+-   Given 3 eBirds observations, and 1 `birds` with matching "common*name", *`get_obs_US()` should return a **List** of **Observations** with length 3, one with image\_
+-   Given 2 eBirds observations, and no `birds` with matching "common*name", *`get_obs_US()` should return a **List** of **Observations** with length 2, all without images\_
+-   Given ebirds fetch failed, _`get_obs()` should return `null`_
 
 **acl.nuthatch ->**
-- _`get_birds()` should return a **List** of **BirdIns** with length 100_
-- _`get_birds(2)` should return a **List** of **BirdIns** with length 100_
-- _first list should be different **BirdIns** from second list_
-- _`get_birds(page_size=25)` should return a **List** of **BirdIns** with length 25_
+
+-   _`get_birds()` should return a **List** of **BirdIns** with length 100_
+-   _`get_birds(2)` should return a **List** of **BirdIns** with length 100_
+-   _first list should be different **BirdIns** from second list_
+-   _`get_birds(page_size=25)` should return a **List** of **BirdIns** with length 25_
 
 **queries.users ->**
-- Given a user email that exists, _`UsersRepo.get()` should return the user data_
-- Given a user email that doesn't exist, _`UsersRepo.get()` should return None_
+
+-   Given a user email that exists, _`UsersRepo.get()` should return the user data_
+-   Given a user email that doesn't exist, _`UsersRepo.get()` should return None_
 
 **routers.users ->**
-- [ ] Given a valid user account, _`create_account()` should log the user in and return_ json including a bearer token along with the account info
-- [ ] Given a valid input for an email that already exists, _`create_account()` should raise HTTPException_
+
+-   [ ] Given a valid user account, _`create_account()` should log the user in and return_ json including a bearer token along with the account info
+-   [ ] Given a valid input for an email that already exists, _`create_account()` should raise HTTPException_
 
 ##### Progress:
 
@@ -178,7 +219,7 @@ Monday we plan the frontend.
 
 Learning unit testing, especially for APIs and databases
 
-***
+---
 
 #### Day 9 - Date: 01/25/2024
 
@@ -192,14 +233,14 @@ Brian completed the poller today and Phil added a seeder that uses `asyncio` to 
 
 '''python
 for i in range(1,5):
-    schedule.every().day().do(get_bird_data(i))
+schedule.every().day().do(get_bird_data(i))
 '''
 
 The alternative solution I came up with is probably over-engineered, but I was happy to find a pythonic use for anonymous functions:
 
 '''python
-    pg_num = 1
-    schedule.every(5).seconds.do(lambda: get_bird_data(pg_num))
+pg_num = 1
+schedule.every(5).seconds.do(lambda: get_bird_data(pg_num))
 
     while True:
         schedule.run_pending()
@@ -209,18 +250,19 @@ The alternative solution I came up with is probably over-engineered, but I was h
         if pg_num > 4:
             pg_num = 1
             time.sleep(360 * 24)
+
 '''
 
 The last few items on the Nuthatch list are not valid, so we had to cut the list off at 300, or add logic to skip those:
 
 '''python
-            if not (
-                bird.get("status")
-                and bird.get("images")
-                and bird.get("name")
-                and bird.get("sciName")
-            ):
-                continue
+if not (
+bird.get("status")
+and bird.get("images")
+and bird.get("name")
+and bird.get("sciName")
+):
+continue
 '''
 
 _Yesterday we noticed that the database serial number increases even on a failed `INSERT`. I searched the topic and found out [that is by design.](https://stackoverflow.com/questions/35849944/postgresql-serial-incremented-on-failed-constraint-insert)_
@@ -233,9 +275,9 @@ Tomorrow we work on unit testing and finish up backend
 
 ##### Blockers:
 
-- None
+-   None
 
-***
+---
 
 #### Day 8 - Date: 01/24/2024
 
@@ -260,7 +302,7 @@ Finish the poller with Brian and move on to front end.
 
 anything
 
-***
+---
 
 #### Day 7 - Date: 01/23/2024
 
@@ -280,10 +322,10 @@ We will need to test and merge everyone's branches.
 
 ##### Blockers:
 
-- Need to work on our workflow
-- Need CI/CD training and testing training
+-   Need to work on our workflow
+-   Need CI/CD training and testing training
 
-***
+---
 
 #### Day 6 - Date: 01/22/2024
 
@@ -305,11 +347,11 @@ Tomorrow I will begin work on the Nuthatch API.
 
 ##### Blockers:
 
-- Need to work on our workflow
-- Need to create issues and divide the work
-- Need CI/CD training and testing training
+-   Need to work on our workflow
+-   Need to create issues and divide the work
+-   Need CI/CD training and testing training
 
-***
+---
 
 #### Day 5 - Date: 01/19/2024
 
@@ -337,7 +379,7 @@ Complete redirects and move on.
 
 Need to create issues and divide the work. Need CI/CD training and testing training.
 
-***
+---
 
 #### Day 4 - Date: 01/18/2024
 
@@ -364,7 +406,8 @@ Finish Login page and separate into pairs.
 ##### Blockers:
 
 Need CI/CD training and testing training.
-***
+
+---
 
 #### Day 3 - Date: 01/17/2024
 
@@ -377,11 +420,14 @@ Today we start the JWTdown backend work. Mob programming to complete the process
 I added the birddex-db to our project. There was a stumbling block trying to get the DATABASE_URL working. Once we identified the proper format, it initialized perfectly.
 
 ##### Next Steps:
+
 Finish Auth
 
 ##### Blockers:
+
 None at the moment
-***
+
+---
 
 #### Day 2 - Date: 01/16/2024
 
@@ -402,4 +448,5 @@ Start the JWTdown backend.
 ##### Blockers:
 
 None at the moment.
-***
+
+---
