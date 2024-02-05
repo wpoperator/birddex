@@ -38,25 +38,25 @@ function Dashboard() {
     // dummy data REPLACE THIS
     const birds = [
         {
-            id: 1,
-            common_name: 'Black-bellied Whistling-Duck',
-            sci_name: 'Dendrocygna autumnalis',
+            id: 4,
+            common_name: 'Cackling Goose',
+            sci_name: 'Branta hutchinsii',
             conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1643650997626-0124dbb98261',
+            image: 'https://images.unsplash.com/photo-1654981853680-2e7830d61cae',
         },
         {
-            id: 2,
-            common_name: 'Snow Goose',
-            sci_name: 'Anser caerulescens',
+            id: 5,
+            common_name: 'Canada Goose',
+            sci_name: 'Branta canadensis',
             conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1542252223-c7f5b1142f93',
+            image: 'https://images.unsplash.com/photo-1513209395699-7a1e7f745942',
         },
         {
-            id: 3,
-            common_name: "Ross's Goose",
-            sci_name: 'Anser rossii',
+            id: 6,
+            common_name: 'Mute Swan',
+            sci_name: 'Cygnus olor',
             conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1634506264722-0d6e457efc16',
+            image: 'https://images.unsplash.com/photo-1582730463790-3c3864de6cbf',
         },
     ]
 
@@ -80,9 +80,11 @@ function Dashboard() {
                         style={{ marginTop: '50px', marginBottom: '50px' }}
                     >
                         <div className="col">
+                            <h3 className="py-2">Birds Seen</h3>
                             <Carousel cards={birds} />
                         </div>
                         <div className="col">
+                            <h3 className="py-2">Nearby Observations</h3>
                             <RBCarousel info={birds} />
                         </div>
                     </div>
