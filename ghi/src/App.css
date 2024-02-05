@@ -16,8 +16,24 @@
 /* Dashboard styles */
 
 .hero-image {
-    border: 5px solid black;
-    border-radius: 5px;
+    background-image: linear-gradient(
+        to right,
+        #3a8264,
+        #36986f,
+        #2faf79,
+        #27c682,
+        #1bdd8a,
+        #1bdd8a,
+        #1bdd8a,
+        #1bdd8a,
+        #27c682,
+        #2faf79,
+        #36986f,
+        #3a8264
+    );
+    margin: 0.25%;
+    padding: 0.625rem;
+    border-radius: 0.625rem;
     width: none;
     height: 50vh;
 }

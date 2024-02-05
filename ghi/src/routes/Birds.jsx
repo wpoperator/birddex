@@ -1,9 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-// import ReactDOM from 'react-dom'
-// import { Provider } from 'react-redux'
 import ReactPaginate from 'react-paginate'
-// import Carousel from "../Components/Carousel"
 import Card from '../Components/Card'
 import Accordion from '../Components/Accordion'
 import {
@@ -91,7 +88,7 @@ function BirdsPage() {
             setErr(sightingsError)
         }
     }, [setErr, birdsError, birdsLoading, sightingsError, sightingsLoading])
-    
+
     const rowModulus = useWindowDimensions()
 
     if (birdsLoading || sightingsLoading) {
