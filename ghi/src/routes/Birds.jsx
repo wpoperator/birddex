@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 // import ReactDOM from 'react-dom'
 // import { Provider } from 'react-redux'
@@ -19,7 +19,8 @@ function Rows({ currentRows }) {
     return <>{currentRows && currentRows.map((row) => row)}</>
 }
 
-function PaginatedRows({ rowsPerPage, rows }) {
+function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
+    // const [currentPage, setCurrentPage] = useState(0)
     const [rowOffset, setRowOffset] = useState(0)
 
     const endOffset = rowOffset + rowsPerPage
@@ -37,13 +38,15 @@ function PaginatedRows({ rowsPerPage, rows }) {
     const handlePageChange = (event) => {
         const newOffset = (event.selected * rowsPerPage) % rows.length
         setRowOffset(newOffset)
-        dispatch(setListInitialState())
-        dispatch(setSelectedInitialState())
+        // dispatch(setListInitialState())
+        // dispatch(setSelectedInitialState())
+        setCurrentPage(event.selected)
+        console.log('currentPage :>> ', currentPage)
     }
-    // const [currentPage, setCurrentPage] = useState(0)
 
     return (
         <>
+            <button onClick={() => setCurrentPage(0)}>test</button>
             <Rows currentRows={currentRows} />
             <div className={'d-flex justify-content-center py-5'}>
                 <ReactPaginate
@@ -51,7 +54,8 @@ function PaginatedRows({ rowsPerPage, rows }) {
                     pageRangeDisplayed={5}
                     marginPagesDisplayed={1}
                     onPageChange={handlePageChange}
-                    // forcePage={currentPage}
+                    forcePage={currentPage}
+                    // forceSelected={currentPage}
                     containerClassName={'pagination'}
                     activeClassName={'active'}
                     pageClassName={'page-item'}
@@ -70,6 +74,10 @@ function PaginatedRows({ rowsPerPage, rows }) {
 
 function BirdsPage() {
     // const {data: userAuth } = useGetTokenQuery()
+    const [paginate, setPaginate] = useState([])
+    const [currentPage, setCurrentPage] = useState(0)
+    // const [paginateRows, setPaginateRows] = useState(0)
+
     const {
         data: birds,
         error: birdsError,
@@ -96,9 +104,13 @@ function BirdsPage() {
     // }
 
     const filterSightingsToggle = () => {
+        setCurrentPage(0)
+        resetPage()
         setFilterSightings(!filterSightings)
     }
     function filterSearchChange(event) {
+        setCurrentPage(0)
+        resetPage()
         setFilterSearch(event.target.value)
     }
 
@@ -178,17 +190,19 @@ function BirdsPage() {
         }
     }
 
-    let row = 0
-    let rows = []
-    let i = 0
-    while (i < filteredBirds.length) {
-        const [x, jsx] = rowBuilder(filteredBirds, i, row)
-        rows.push(jsx)
-        i = x
+    function resetPage() {
+        let row = 0
+        let rows = []
+        let i = 0
+        while (i < filteredBirds.length) {
+            const [x, jsx] = rowBuilder(filteredBirds, i, row)
+            rows.push(jsx)
+            i = x
 
-        row++
+            row++
+        }
+        setPaginate(rows)
     }
-
     return (
         <>
             <button onClick={() => filterSightingsToggle()}>
@@ -196,7 +210,13 @@ function BirdsPage() {
             </button>
             <input type="text" onChange={filterSearchChange} />
 
-            <PaginatedRows rowsPerPage={3} rows={rows} />
+            <PaginatedRows
+                // key={currentPage}
+                rowsPerPage={3}
+                rows={paginate}
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+            />
         </>
     )
 }
