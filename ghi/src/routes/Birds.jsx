@@ -38,8 +38,8 @@ function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
     const handlePageChange = (event) => {
         const newOffset = (event.selected * rowsPerPage) % rows.length
         setRowOffset(newOffset)
-        // dispatch(setListInitialState())
-        // dispatch(setSelectedInitialState())
+        dispatch(setListInitialState())
+        dispatch(setSelectedInitialState())
         setCurrentPage(event.selected)
         console.log('currentPage :>> ', currentPage)
     }
@@ -55,7 +55,6 @@ function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
                     marginPagesDisplayed={1}
                     onPageChange={handlePageChange}
                     forcePage={currentPage}
-                    // forceSelected={currentPage}
                     containerClassName={'pagination'}
                     activeClassName={'active'}
                     pageClassName={'page-item'}
@@ -104,21 +103,21 @@ function BirdsPage() {
     // }
 
     const filterSightingsToggle = () => {
-        setCurrentPage(0)
-        resetPage()
         setFilterSightings(!filterSightings)
+        setCurrentPage(0)
+        // resetPage()
     }
     function filterSearchChange(event) {
-        setCurrentPage(0)
-        resetPage()
         setFilterSearch(event.target.value)
+        setCurrentPage(0)
+        // resetPage()
     }
 
     const rowBuilder = (birds, i, row) => {
         const newRow = []
         do {
             if (i < birds.length) {
-                // birds[i].row = row;
+                // birds[i].row = row
                 let sightingData = sightings.filter(
                     (sighting) => sighting.bird.id === birds[i].id
                 )
@@ -190,18 +189,15 @@ function BirdsPage() {
         }
     }
 
-    function resetPage() {
-        let row = 0
-        let rows = []
-        let i = 0
-        while (i < filteredBirds.length) {
-            const [x, jsx] = rowBuilder(filteredBirds, i, row)
-            rows.push(jsx)
-            i = x
+    let row = 0
+    let rows = []
+    let i = 0
+    while (i < filteredBirds.length) {
+        const [x, jsx] = rowBuilder(filteredBirds, i, row)
+        rows.push(jsx)
+        i = x
 
-            row++
-        }
-        setPaginate(rows)
+        row++
     }
     return (
         <>
@@ -211,9 +207,9 @@ function BirdsPage() {
             <input type="text" onChange={filterSearchChange} />
 
             <PaginatedRows
-                // key={currentPage}
+                key={rows.length}
                 rowsPerPage={3}
-                rows={paginate}
+                rows={rows}
                 currentPage={currentPage}
                 setCurrentPage={setCurrentPage}
             />
