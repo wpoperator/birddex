@@ -5,7 +5,7 @@ import { setListPosition, setListItems } from './listPosition/listPositionSlice'
 import { useState } from 'react'
 import { Modal } from 'react-bootstrap'
 import Button from 'react-bootstrap/Button'
-import '../styles/Card.css'
+import '../styles/DashCard.css'
 import SightingForm from './SightingForm'
 
 function Card(props) {
@@ -43,7 +43,7 @@ function Card(props) {
     return (
         <>
             <div
-                className="card-container mx-auto my-2"
+                className="card-container"
                 style={{ width: '17.5rem', height: '20.625rem' }}
             >
                 <div className="card">
