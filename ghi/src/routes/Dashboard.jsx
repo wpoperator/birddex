@@ -66,10 +66,9 @@ function Dashboard() {
                     <h1>Birddex</h1>
                     <div className="row">
                         <img
-                            className="col"
-                            src="..\..\public\flock-of-flying-birds-vector.jpg"
+                            className="col hero-image"
+                            src="\flock-of-flying-birds-vector.png"
                             alt="Flock of flying birds"
-                            style={{ width: 'auto', height: '50vh' }}
                         />
                     </div>
                     <div
