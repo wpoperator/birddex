@@ -69,7 +69,7 @@ function Dashboard() {
                         <h1>Birddex</h1>
                     </div>
                     <div className="row justify-content-center">
-                        <div className="col text-center" id="hero-container">
+                        <div className="col text-center">
                             <img
                                 className="hero-image"
                                 id="hero"
@@ -82,10 +82,10 @@ function Dashboard() {
                         className="row dashrow"
                         style={{ marginTop: '30px', marginBottom: '90px' }}
                     >
-                        <div className="col" id="sightings">
+                        <div className="col">
                             <Carousel cards={birds} />
                         </div>
-                        <div className="col" id="obs">
+                        <div className="col">
                             <Carousel cards={birds} />
                         </div>
                     </div>
@@ -114,13 +114,15 @@ function Dashboard() {
             ) : (
                 <>
                     <h1>Birddex</h1>
-                    <div className="row">
-                        <img
-                            className="col"
-                            src="..\..\public\flock-of-flying-birds-vector.png"
-                            alt="Flock of flying birds"
-                            style={{ width: 'auto', height: '50vh' }}
-                        />
+                    <div className="row justify-content-center">
+                        <div className="col text-center">
+                            <img
+                                className="hero-image"
+                                id="hero"
+                                src="\flock-of-flying-birds-vector.png"
+                                alt="Flock of flying birds"
+                            />
+                        </div>
                     </div>
                     {err ? (
                         <div
@@ -144,4 +146,4 @@ function Dashboard() {
     )
 }
 
-export default Dashboard
+export default Dashboard;

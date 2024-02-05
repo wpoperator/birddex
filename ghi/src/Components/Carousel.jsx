@@ -21,7 +21,7 @@ function Carousel(props) {
     }
 
     return (
-        <div className="container" id='card_carousel'>
+        <div className="container">
             <div
                 className="carousel"
                 onMouseEnter={() => {
