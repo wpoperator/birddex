@@ -6,7 +6,12 @@ import {
     useDeleteSightingMutation,
 } from '../Components/api/birddexApi.js'
 
-function SightingForm({ action = '', sightingInfo = '', birdInfo = '' }) {
+function SightingForm({
+    action = '',
+    sightingInfo = '',
+    birdInfo = '',
+    toggle,
+}) {
     const { data: user } = useGetTokenQuery()
 
     const [addSighting] = useAddSightingMutation()
@@ -35,7 +40,7 @@ function SightingForm({ action = '', sightingInfo = '', birdInfo = '' }) {
                 image: formData.image,
             },
         })
-        birdInfo.toggle()
+        toggle()
     }
 
     // update form data
@@ -49,8 +54,8 @@ function SightingForm({ action = '', sightingInfo = '', birdInfo = '' }) {
     }
     // console.log('action :>> ', action)
     // console.log('sightingInfo :>> ', sightingInfo)
-    // console.log('birdInfo :>> ', birdInfo)
-    // console.log('formData :>> ', formData)
+    console.log('birdInfo :>> ', birdInfo)
+    console.log('formData :>> ', formData)
     return (
         <div className="row">
             <div className="offset-1 col-10">
