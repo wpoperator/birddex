@@ -1,9 +1,11 @@
-import Accordion from "../Components/Accordion";
-import Carousel from "../Components/Carousel"
-import { useGetTokenQuery, useLazyGetSightingsQuery } from "../Components/api/birddexApi";
+import Accordion from '../Components/Accordion'
+import Carousel from '../Components/Carousel'
+import {
+    useGetTokenQuery,
+    useLazyGetSightingsQuery,
+} from '../Components/api/birddexApi'
 import { useState, useEffect } from 'react'
-import { useNavigate } from "react-router-dom";
-
+import { useNavigate } from 'react-router-dom'
 
 function Dashboard() {
     const navigate = useNavigate()
@@ -63,23 +65,27 @@ function Dashboard() {
         <>
             {!userLoading && user !== null ? (
                 <>
-                    <h1 id='title'>Birddex</h1>
-                    <div className="row">
-                        <img
-                            className="col hero-image"
-                            id='hero'
-                            src="\flock-of-flying-birds-vector.png"
-                            alt="Flock of flying birds"
-                        />
+                    <div id="title">
+                        <h1>Birddex</h1>
+                    </div>
+                    <div className="row justify-content-center">
+                        <div className="col text-center" id="hero-container">
+                            <img
+                                className="hero-image"
+                                id="hero"
+                                src="\flock-of-flying-birds-vector.png"
+                                alt="Flock of flying birds"
+                            />
+                        </div>
                     </div>
                     <div
-                        className="row"
+                        className="row dashrow"
                         style={{ marginTop: '30px', marginBottom: '90px' }}
                     >
-                        <div className="col" id='sightings'>
+                        <div className="col" id="sightings">
                             <Carousel cards={birds} />
                         </div>
-                        <div className="col" id='obs'>
+                        <div className="col" id="obs">
                             <Carousel cards={birds} />
                         </div>
                     </div>
@@ -111,7 +117,7 @@ function Dashboard() {
                     <div className="row">
                         <img
                             className="col"
-                            src="..\..\public\flock-of-flying-birds-vector.jpg"
+                            src="..\..\public\flock-of-flying-birds-vector.png"
                             alt="Flock of flying birds"
                             style={{ width: 'auto', height: '50vh' }}
                         />
@@ -138,4 +144,4 @@ function Dashboard() {
     )
 }
 
-export default Dashboard;
+export default Dashboard

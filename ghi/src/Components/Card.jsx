@@ -5,7 +5,7 @@ import { setListPosition, setListItems } from './listPosition/listPositionSlice'
 import { useState } from 'react'
 import { Modal } from 'react-bootstrap'
 import Button from 'react-bootstrap/Button'
-import '../styles/DashCard.css'
+import '../styles/Dashboard.css'
 import SightingForm from './SightingForm'
 
 function Card(props) {

@@ -163,6 +163,9 @@ function BirdsPage() {
 
     return (
         <>
+            <div id="title">
+                <h1>Birddex</h1>
+            </div>
             {err ? (
                 <div
                     className={'alert alert-danger alert-dismissible'}
