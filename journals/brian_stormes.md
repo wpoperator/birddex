@@ -1,26 +1,27 @@
 
-#### Day 5 - Date: 02/02/2024
+#### Day 1 - Date: 02/05/2024
 
 ##### Tasks/Issues:
--
+- Complete carousel and dashboard css.
 ##### Progress:
--
+- Completed carsousel and Card css. Worked with Denny to resolve media sizing issues for dashboard.
 ##### Next Steps:
--
+- We are creating a dashboard specific card; I will edit the dashboard css accordingly to work seamlessly with the new cards.
+- I will also be creating a css file for the birds list page to properly space and center the cards.
 ##### Blockers:
--
+- None. 
 
 ***
 #### Day 4 - Date: 02/01/2024
 
 ##### Tasks/Issues:
-- Edit carousel css, & complete dashboard css.
+- Edit carousel and card css, & complete dashboard css.
 ##### Progress:
-- in progress.
+- 80% complete.
 ##### Next Steps:
--
+- Complete carousel and dashboard css.
 ##### Blockers:
--
+- None
 
 ***
 #### Day 3 - Date: 01/31/2024
