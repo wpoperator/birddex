@@ -1,9 +1,12 @@
-import Accordion from "../Components/Accordion";
-import Carousel from "../Components/Carousel"
-import { useGetTokenQuery, useLazyGetSightingsQuery } from "../Components/api/birddexApi";
+import Accordion from '../Components/Accordion'
+import Carousel from '../Components/Carousel'
+import RBCarousel from '../Components/RBCarousel'
+import {
+    useGetTokenQuery,
+    useLazyGetSightingsQuery,
+} from '../Components/api/birddexApi'
 import { useState, useEffect } from 'react'
-import { useNavigate } from "react-router-dom";
-
+import { useNavigate } from 'react-router-dom'
 
 function Dashboard() {
     const navigate = useNavigate()
@@ -43,17 +46,17 @@ function Dashboard() {
         },
         {
             id: 2,
-            common_name: 'Black-Duck',
-            sci_name: 'Dendrocygna autumnalis',
+            common_name: 'Snow Goose',
+            sci_name: 'Anser caerulescens',
             conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1643650997626-0124dbb98261',
+            image: 'https://images.unsplash.com/photo-1542252223-c7f5b1142f93',
         },
         {
             id: 3,
-            common_name: 'Black-bellied-Duck',
-            sci_name: 'Dendrocygna autumnalis',
+            common_name: "Ross's Goose",
+            sci_name: 'Anser rossii',
             conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1643650997626-0124dbb98261',
+            image: 'https://images.unsplash.com/photo-1634506264722-0d6e457efc16',
         },
     ]
 
@@ -63,7 +66,7 @@ function Dashboard() {
         <main>
             {!userLoading && user !== null ? (
                 <>
-                    <h1>Birddex</h1>
+                    <h1 className="py-3">Birddex</h1>
                     <div className="row">
                         <img
                             className="col"
@@ -74,16 +77,16 @@ function Dashboard() {
                     </div>
                     <div
                         className="row"
-                        style={{ marginTop: '30px', marginBottom: '90px' }}
+                        style={{ marginTop: '50px', marginBottom: '50px' }}
                     >
                         <div className="col">
                             <Carousel cards={birds} />
                         </div>
                         <div className="col">
-                            <Carousel cards={birds} />
+                            <RBCarousel info={birds} />
                         </div>
                     </div>
-                    <div>
+                    <div className="pb-3">
                         {err ? (
                             <div
                                 className={
@@ -138,4 +141,4 @@ function Dashboard() {
     )
 }
 
-export default Dashboard;
+export default Dashboard
