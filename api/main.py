@@ -41,7 +41,3 @@ def launch_details():
             "min": "00",
         }
     }
-
-
-# @app.get("/api/users/1/sightings/1")
-# async def read_sightings_detail(db: Database = Depends(get_db_connection)):

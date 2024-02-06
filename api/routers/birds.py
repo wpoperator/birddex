@@ -83,8 +83,7 @@ async def get_bird_by_nametype(
     return birds
 
 
-# Populates Birds table with test data from Nuthatch
-# (delete once poller is working)
+# Populates Birds table with data pulled from Nuthatch
 @router.get("/api/birds/populate", response_model=bool)
 async def populate_table(
     request: Request, repo: BirdsRepo = Depends(), page_number: int = 1
