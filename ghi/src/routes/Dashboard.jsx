@@ -25,8 +25,6 @@ function Dashboard() {
         { data: sightings, error: sightingsError, isLoading: sightingsLoading },
     ] = useLazyGetSightingsQuery()
 
-    const { data: observations } = useGetObservationsQuery()
-
     // if the user is logged in and validated, fetch their sightings,
     // if error, set the error message
     useEffect(() => {
@@ -37,6 +35,9 @@ function Dashboard() {
             setErr(userError)
         }
     }, [user, userError, userLoading, fetchSightings])
+
+    // Query nearby observations API
+    const { data: observations } = useGetObservationsQuery()
 
     // dummy data REPLACE THIS
     const birds = [
