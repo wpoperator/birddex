@@ -8,7 +8,10 @@ export const birdsApi = createApi({
     }),
     endpoints: (builder) => ({
         getBirds: builder.query({
-            query: () => '/api/birds',
+            query: () => ({
+                url: '/api/birds',
+                credentials: 'include',
+            }),
             providesTags: ['Birds'],
         }),
         getSightings: builder.query({
