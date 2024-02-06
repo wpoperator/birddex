@@ -96,6 +96,7 @@ function SightingForm({
                                 name="date"
                                 id="date"
                                 className="form-control"
+                                readOnly={action === 'delete'}
                             />
                             <label htmlFor="date">Date</label>
                         </div>
@@ -109,6 +110,7 @@ function SightingForm({
                                 name="location"
                                 id="location"
                                 className="form-control"
+                                readOnly={action === 'delete'}
                             />
                             <label htmlFor="location">Location</label>
                         </div>
@@ -122,6 +124,7 @@ function SightingForm({
                                 name="image"
                                 id="image"
                                 className="form-control"
+                                readOnly={action === 'delete'}
                             />
                             <label htmlFor="image">Image</label>
                         </div>

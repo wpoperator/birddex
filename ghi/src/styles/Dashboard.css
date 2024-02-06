@@ -69,10 +69,6 @@
     position: absolute centered;
 }
 
-.card-container-selected {
-    border-radius: 0rem;
-}
-
 .card {
     background-color: #000;
     border-radius: 0.3125rem;
