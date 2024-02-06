@@ -22,7 +22,7 @@ function Nav() {
                     width={50}
                 />
                 <NavLink className="navbar-brand" to="/">
-                    <h2>BirdDex</h2>
+                    <h2 className="mx-1">BirdDex</h2>
                 </NavLink>
                 <button
                     className="navbar-toggler"
