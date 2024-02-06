@@ -166,7 +166,7 @@ function BirdsPage() {
             <div id="title">
                 <h1>Birddex</h1>
             </div>
-            <div style={{"justify-content": "center"}}>
+            <div>
             {err ? (
                 <div
                     className={'alert alert-danger alert-dismissible'}
