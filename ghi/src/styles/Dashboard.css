@@ -222,6 +222,24 @@
     color: black;
 }
 
+.showDeadButton:hover {
+    border-radius: 6.25rem;
+    border-width: 0;
+    font-size: 0.75rem;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+    color: black;
+}
+
+.showDeadButton:focus {
+    border-radius: 6.25rem;
+    border-width: 0;
+    font-size: 0.75rem;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+    color: black;
+}
+
 .showButton:hover {
     background-image: linear-gradient(
         to left bottom,
@@ -258,6 +276,7 @@
     );
     color: white
 }
+
 .showButtonHasSighting:focus {
     background-image: linear-gradient(
         to right bottom,
@@ -275,6 +294,7 @@
         #3b6b57
     );
 }
+
 .showButtonHasSighting:hover {
     color: tan;
     background-image: linear-gradient(
