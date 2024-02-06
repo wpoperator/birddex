@@ -121,6 +121,7 @@ class SightingsRepo:
                         """
                         UPDATE sightings
                         SET
+                            date = '{}',
                             location = '{}',
                             lat = {},
                             lng = {},
@@ -128,6 +129,7 @@ class SightingsRepo:
                             bird_id = {}
                         WHERE sightings.id = {}
                         """.format(
+                            info.date,
                             info.location,
                             lat,
                             lng,

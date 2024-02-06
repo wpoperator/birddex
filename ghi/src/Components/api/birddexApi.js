@@ -32,7 +32,7 @@ export const birdsApi = createApi({
 
                 return {
                     url: '/token',
-                    method: 'post',
+                    method: 'POST',
                     body: formData,
                     credentials: 'include',
                 }
@@ -51,7 +51,7 @@ export const birdsApi = createApi({
             query: (info) => {
                 return {
                     url: '/api/users',
-                    method: 'post',
+                    method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                     },
@@ -67,7 +67,7 @@ export const birdsApi = createApi({
             query: ({ userId, info }) => {
                 return {
                     url: `/api/users/${userId}/sightings/`,
-                    method: 'post',
+                    method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                     },
@@ -83,7 +83,7 @@ export const birdsApi = createApi({
             query: ({ userId, sightingId, info }) => {
                 return {
                     url: `/api/users/${userId}/sightings/${sightingId}`,
-                    method: 'UPDATE',
+                    method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
                     },
@@ -96,7 +96,7 @@ export const birdsApi = createApi({
             },
         }),
         deleteSighting: builder.mutation({
-            query: ({ userId, sightingId, info }) => {
+            query: ({ userId, sightingId }) => {
                 return {
                     url: `/api/users/${userId}/sightings/${sightingId}`,
                     method: 'DELETE',

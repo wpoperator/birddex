@@ -119,7 +119,11 @@ function Card(props) {
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    <SightingForm birdInfo={props.info} toggle={toggle} />
+                    <SightingForm
+                        action="create"
+                        birdInfo={props.info}
+                        toggle={toggle}
+                    />
                 </Modal.Body>
             </Modal>
         </>

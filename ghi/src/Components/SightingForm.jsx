@@ -1,23 +1,33 @@
 import { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import {
     useGetTokenQuery,
     useAddSightingMutation,
     useUpdateSightingMutation,
     useDeleteSightingMutation,
 } from '../Components/api/birddexApi.js'
+import { setListInitialState } from '../Components/listPosition/listPositionSlice'
+import { setSelectedInitialState } from '../Components/selectedCard/selectedCardSlice'
 
-function SightingForm({ sightingInfo = '', birdInfo = '', toggle }) {
+function SightingForm({
+    action = '',
+    sightingInfo = '',
+    birdInfo = '',
+    toggle,
+}) {
     const { data: user } = useGetTokenQuery()
 
     const [addSighting] = useAddSightingMutation()
-    // const [updateSighting] = useUpdateSightingMutation()
-    // const [deleteSighting] = useDeleteSightingMutation()
+    const [updateSighting] = useUpdateSightingMutation()
+    const [deleteSighting] = useDeleteSightingMutation()
 
     const [formData, setFormData] = useState({
         date: sightingInfo.date || '',
         location: sightingInfo.location || '',
         image: sightingInfo.image || birdInfo.image,
     })
+
+    const dispatch = useDispatch()
 
     const formatDate = (date) => {
         const isoString = new Date(date).toISOString()
@@ -26,19 +36,43 @@ function SightingForm({ sightingInfo = '', birdInfo = '', toggle }) {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        addSighting({
-            userId: user.user.id,
-            info: {
-                bird_id: birdInfo.id,
-                date: formatDate(formData.date),
-                location: formData.location,
-                image: formData.image,
-            },
-        })
+        switch (action) {
+            case 'create':
+                addSighting({
+                    userId: user.user.id,
+                    info: {
+                        bird_id: birdInfo.id,
+                        date: formatDate(formData.date),
+                        location: formData.location,
+                        image: formData.image,
+                    },
+                })
+                break
+            case 'update':
+                updateSighting({
+                    userId: user.user.id,
+                    sightingId: sightingInfo.id,
+                    info: {
+                        bird_id: birdInfo.id,
+                        date: formatDate(formData.date),
+                        location: formData.location,
+                        image: formData.image,
+                    },
+                })
+                break
+            case 'delete':
+                deleteSighting({
+                    userId: user.user.id,
+                    sightingId: sightingInfo.id,
+                })
+                break
+        }
         toggle()
+
+        // dispatch(setListInitialState())
+        // dispatch(setSelectedInitialState())
     }
 
-    // update form data
     const handleChange = (e) => {
         const value = e.target.value
         const inputName = e.target.name
@@ -47,10 +81,6 @@ function SightingForm({ sightingInfo = '', birdInfo = '', toggle }) {
             [inputName]: value,
         })
     }
-    // console.log('action :>> ', action)
-    // console.log('sightingInfo :>> ', sightingInfo)
-    console.log('birdInfo :>> ', birdInfo)
-    console.log('formData :>> ', formData)
     return (
         <div className="row">
             <div className="offset-1 col-10">
@@ -97,7 +127,11 @@ function SightingForm({ sightingInfo = '', birdInfo = '', toggle }) {
                         </div>
                         <div className="d-grid gap-2 col-12 mx-auto">
                             <button className="btn btn-success">
-                                <b>+ Sighting</b>
+                                <b>
+                                    {action.charAt(0).toUpperCase() +
+                                        action.slice(1)}{' '}
+                                    Sighting
+                                </b>
                             </button>
                         </div>
                     </form>

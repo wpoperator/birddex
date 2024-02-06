@@ -135,6 +135,23 @@
     font-size: small;
     padding: 0;
 }
+
+.btn {
+    padding: 0rem;
+}
+.btn:focus {
+    outline: none;
+    background-color: none;
+    border-color: none;
+    box-shadow: none;
+}
+.btn-primary:focus {
+    outline: none;
+    background-color: none;
+    border-color: none;
+    box-shadow: none;
+}
+
 .buttons {
     height: 1rem;
     display: grid;
@@ -185,18 +202,6 @@
     );
 }
 
-.btn:focus {
-    outline: none;
-    background-color: none;
-    border-color: none;
-    box-shadow: none;
-}
-.btn-primary:focus {
-    outline: none;
-    background-color: none;
-    border-color: none;
-    box-shadow: none;
-}
 .showButtonHasSighting {
     color: tan;
 }

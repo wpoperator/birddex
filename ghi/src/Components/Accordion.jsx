@@ -133,8 +133,10 @@ function Accordion(props) {
                 </Modal.Header>
                 <Modal.Body>
                     <SightingForm
+                        action="update"
                         sightingInfo={sightingInfoUpdate}
                         birdInfo={sightingInfoUpdate.bird}
+                        toggle={toggleSighting}
                     />
                 </Modal.Body>
             </Modal>
@@ -156,6 +158,7 @@ function Accordion(props) {
                 </Modal.Header>
                 <Modal.Body>
                     <SightingForm
+                        action="delete"
                         sightingInfo={sightingInfoDelete}
                         birdInfo={sightingInfoDelete.bird}
                         toggle={toggleSighting}
