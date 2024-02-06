@@ -41,6 +41,7 @@ class SightingsRepo:
     def get(
         self, user_id: int, name_type: str, common_name: str
     ) -> SightingOut:
+        print(user_id)
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:

@@ -44,6 +44,15 @@ class DuplicateUserError(ValueError):
 
 
 # Bird Classes
+class BirdSighting(BaseModel):
+    id: int
+    date: date
+    location: str
+    lat: float
+    lng: float
+    image: str
+
+
 class BirdIn(BaseModel):
     common_name: str
     sci_name: str
@@ -57,6 +66,7 @@ class BirdOut(BaseModel):
     sci_name: str
     conservation_status: str
     image: str
+    sightings: list[BirdSighting] | None
 
 
 # Sighting Classes

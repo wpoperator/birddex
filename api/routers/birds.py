@@ -1,5 +1,6 @@
 # router.py
 from typing import Union, List
+from queries.sightings import SightingsRepo
 
 from fastapi import (
     Depends,
@@ -11,8 +12,11 @@ from fastapi import (
 )
 
 from queries.birds import BirdsRepo
+from authenticator import authenticator
 
 from models import (
+    BirdSighting,
+    UserOut,
     HttpError,
     BirdIn,
     BirdOut,
@@ -45,7 +49,9 @@ async def create_bird(
 async def get_bird_by_nametype(
     request: Request,
     response: Response,
+    user: UserOut = Depends(authenticator.try_get_current_account_data),
     repo: BirdsRepo = Depends(),
+    sightingsRepo: SightingsRepo = Depends(),
     sci_name: str | None = None,
     common_name: str | None = None,
 ) -> Union[List[BirdOut], BirdOut, None]:
@@ -56,6 +62,18 @@ async def get_bird_by_nametype(
             birds = repo.get_bird_by_nametype("sci_name", sci_name)
         else:
             birds = repo.get_bird_by_nametype("'1'", "1")
+        if user:
+            print(user)
+            sightings = sightingsRepo.get(user['id'], "'1'", "1")
+            print(sightings)
+        else:
+            sightings = []
+        for bird in birds:
+            bird.sightings = [
+                BirdSighting(**sighting.dict())
+                for sighting in sightings
+                if sighting.bird.id == bird.id
+            ]
     except (Exception, BaseException) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
