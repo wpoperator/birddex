@@ -43,11 +43,11 @@
     position: absolute centered;
 }
 
-.dashrow {
+.row {
     padding: 0
 }
 
-.dashcard-container {
+.card-container {
     background-image: radial-gradient(
         circle,
         rgba(218, 218, 218, 1),
@@ -68,20 +68,20 @@
     position: absolute centered;
 }
 
-.dashcard {
+.card {
     background-color: #000;
     border-radius: 0.3125rem;
     border-width: .13rem;
 }
 
-.dashcard-background {
+.card-background {
     background-image: linear-gradient(to right bottom, #3d9f6c, #30b16b, #22c368, #10d561, #00e757, #00e152, #00da4e, #00d449, #00b549, #009645, #00793f, #045c36);
     height: 19.1875rem;
     border-radius: 0.1875rem;
     position: relative;
 }
 
-.dashcard-title {
+.card-title {
     position: absolute;
     top: -0.29rem;
     left: -0.29rem;
@@ -106,17 +106,17 @@
     border-top-left-radius: .25rem;
 }
 
-.dashcard-body {
+.card-body {
     height:2.5rem;
     padding: .125rem;
 }
 
-.dashlist-group-item {
+.list-group-item {
     background: transparent;
     font-size: small;
     padding: 0;
 }
-.dashbuttons {
+.buttons {
     height: 1rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -124,11 +124,11 @@
     margin-top: 3.75rem;
 }
 
-.dashshowButton:hover{
+.showButton:hover{
     background-image: linear-gradient(to left bottom, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
 }
 
-.dashshowButton {
+.showButton {
     background-image:
     linear-gradient(to right bottom, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
     border-radius: 6.25rem;
@@ -138,11 +138,11 @@
     margin-right: .5rem;
 }
 
-.dashaddButton:hover{
+.addButton:hover{
     background-image: linear-gradient(to left bottom, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
 }
 
-.dashaddButton {
+.addButton {
     background-image:
     linear-gradient(to right bottom, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
     border-radius: 6.25rem;

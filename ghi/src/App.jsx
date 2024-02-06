@@ -6,7 +6,7 @@ import Nav from './Components/Nav.jsx'
 import Landing from './routes/Landing.jsx'
 import Dashboard from './routes/Dashboard.jsx'
 import Birds from './routes/Birds.jsx'
-import "./styles/Card.css"
+//  import "./styles/Card.css"
 
 // All your environment variables in vite are in this object
 console.table(import.meta.env)
