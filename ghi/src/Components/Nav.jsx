@@ -18,11 +18,11 @@ function Nav() {
                 <img
                     src="\birddex-logo.png"
                     alt="Birddex Logo"
-                    height={75}
-                    width={75}
+                    height={50}
+                    width={50}
                 />
                 <NavLink className="navbar-brand" to="/">
-                    <h2>Birddex</h2>
+                    <h2>BirdDex</h2>
                 </NavLink>
                 <button
                     className="navbar-toggler"
