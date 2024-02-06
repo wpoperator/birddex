@@ -195,7 +195,7 @@ function BirdsPage() {
                 onChange={filterSearchChange}
                 className="search-bar"
             />
-
+            <p>Results: {filteredBirds.length} birds</p>
             <PaginatedRows
                 key={rows.length}
                 rowsPerPage={3}
