@@ -52,24 +52,13 @@ function Dashboard() {
         <>
             {!userLoading && user !== null ? (
                 <>
-                    <div id="title">
-                        <h1 className="py-3">Welcome {user.user.first_name}</h1>
+                    <div id="title" className="d-flex">
+                        <h1 className="py-3">
+                            Welcome {user.user.first_name}!
+                        </h1>
                     </div>
-                    <div className="row justify-content-center">
-                        <div className="col text-center">
-                            <img
-                                className="hero-image"
-                                id="hero"
-                                src="\flock-of-flying-birds-vector.png"
-                                alt="Flock of flying birds"
-                            />
-                        </div>
-                    </div>
-                    <div
-                        className="row dashrow"
-                        style={{ marginTop: '50px', marginBottom: '50px' }}
-                    >
-                        <div className="col">
+                    <div className="row dashrow mb-5">
+                        <div className="col-md">
                             <h3 className="py-2">Birds Seen</h3>
                             {err ? (
                                 <div
@@ -91,7 +80,7 @@ function Dashboard() {
                                 ) : null
                             ) : null}
                         </div>
-                        <div className="col">
+                        <div className="col-md">
                             <h3 className="py-2">Nearby Observations</h3>
                             {err ? (
                                 <div
@@ -114,7 +103,20 @@ function Dashboard() {
                             ) : null}
                         </div>
                     </div>
-                    <div className="pb-3">
+                    <div className="mb-5">
+                        <div className="d-flex">
+                            <div className="col-md">
+                                <h3 className="py-2">All Sightings:</h3>
+                            </div>
+                            <div className="col-md d-flex justify-content-end pb-2">
+                                <button
+                                    className="btn btn-success btn-lg px-3"
+                                    onClick={() => navigate('/birds')}
+                                >
+                                    + Add Sighting
+                                </button>
+                            </div>
+                        </div>
                         {err ? (
                             <div
                                 className={

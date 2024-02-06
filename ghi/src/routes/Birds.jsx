@@ -77,11 +77,11 @@ function BirdsPage() {
     const listSet = useSelector((state) => state.listPosition.value)
     // const selectedCard = useSelector((state) => state.selectedCard.value)
 
-    useEffect(()=> {
-        if(!birdsLoading && birdsError) {
+    useEffect(() => {
+        if (!birdsLoading && birdsError) {
             setErr(birdsError)
         }
-        if(!sightingsLoading && sightingsError) {
+        if (!sightingsLoading && sightingsError) {
             setErr(sightingsError)
         }
     }, [setErr, birdsError, birdsLoading, sightingsError, sightingsLoading])
@@ -199,10 +199,12 @@ function BirdsPage() {
             <button
                 onClick={() => filterSightingsToggle()}
                 className={
-                    filterSightings ? 'btn btn-primary' : 'btn btn-secondary'
+                    filterSightings
+                        ? 'btn btn-primary px-2 py-2 me-2'
+                        : 'btn btn-success px-2 py-2 me-2'
                 }
             >
-                With Sightings
+                Filter Sightings
             </button>
             <input
                 type="text"
