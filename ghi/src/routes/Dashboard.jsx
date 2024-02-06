@@ -1,8 +1,9 @@
 import Accordion from '../Components/Accordion'
-import Carousel from '../Components/Carousel'
+import RBCarousel from '../Components/RBCarousel'
 import {
     useGetTokenQuery,
     useLazyGetSightingsQuery,
+    useLazyGetObservationsQuery,
 } from '../Components/api/birddexApi'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -23,41 +24,27 @@ function Dashboard() {
         { data: sightings, error: sightingsError, isLoading: sightingsLoading },
     ] = useLazyGetSightingsQuery()
 
+    // Query nearby observations API
+    const [
+        fetchObservations,
+        {
+            data: observations,
+            error: observationsError,
+            isLoading: observationsLoading,
+        },
+    ] = useLazyGetObservationsQuery()
+
     // if the user is logged in and validated, fetch their sightings,
     // if error, set the error message
     useEffect(() => {
         if (!userLoading && user !== null) {
             fetchSightings(user.user.id)
+            fetchObservations()
         }
         if (userError) {
             setErr(userError)
         }
-    }, [user, userError, userLoading, fetchSightings])
-
-    // dummy data REPLACE THIS
-    const birds = [
-        {
-            id: 1,
-            common_name: 'Black-bellied Whistling-Duck',
-            sci_name: 'Dendrocygna autumnalis',
-            conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1643650997626-0124dbb98261',
-        },
-        {
-            id: 2,
-            common_name: 'Black-Duck',
-            sci_name: 'Dendrocygna autumnalis',
-            conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1643650997626-0124dbb98261',
-        },
-        {
-            id: 3,
-            common_name: 'Black-bellied-Duck',
-            sci_name: 'Dendrocygna autumnalis',
-            conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1643650997626-0124dbb98261',
-        },
-    ]
+    }, [user, userError, userLoading, fetchSightings, fetchObservations])
 
     // if the user is logged in and validated, render the Dashboard,
     // otherwise render a landing page directing them to '/'
@@ -66,7 +53,7 @@ function Dashboard() {
             {!userLoading && user !== null ? (
                 <>
                     <div id="title">
-                        <h1>Birddex</h1>
+                        <h1 className="py-3">Welcome {user.user.first_name}</h1>
                     </div>
                     <div className="row justify-content-center">
                         <div className="col text-center">
@@ -80,16 +67,54 @@ function Dashboard() {
                     </div>
                     <div
                         className="row dashrow"
-                        style={{ marginTop: '30px', marginBottom: '90px' }}
+                        style={{ marginTop: '50px', marginBottom: '50px' }}
                     >
                         <div className="col">
-                            <Carousel cards={birds} />
+                            <h3 className="py-2">Birds Seen</h3>
+                            {err ? (
+                                <div
+                                    className={
+                                        'alert alert-danger alert-dismissible'
+                                    }
+                                    role="alert"
+                                >
+                                    {err}
+                                </div>
+                            ) : null}
+                            {typeof sightingsLoading !== 'undefined' ? (
+                                sightingsLoading ? (
+                                    <p>Loading...</p>
+                                ) : sightingsError ? (
+                                    setErr(sightingsError)
+                                ) : sightings ? (
+                                    <RBCarousel info={sightings} />
+                                ) : null
+                            ) : null}
                         </div>
                         <div className="col">
-                            <Carousel cards={birds} />
+                            <h3 className="py-2">Nearby Observations</h3>
+                            {err ? (
+                                <div
+                                    className={
+                                        'alert alert-danger alert-dismissible'
+                                    }
+                                    role="alert"
+                                >
+                                    {err}
+                                </div>
+                            ) : null}
+                            {typeof observationsLoading !== 'undefined' ? (
+                                observationsLoading ? (
+                                    <p>Loading...</p>
+                                ) : observationsError ? (
+                                    setErr(observationsError)
+                                ) : observations ? (
+                                    <RBCarousel info={observations} />
+                                ) : null
+                            ) : null}
                         </div>
                     </div>
-                    <div>
+                    <div className="pb-3">
                         {err ? (
                             <div
                                 className={
@@ -146,4 +171,4 @@ function Dashboard() {
     )
 }
 
-export default Dashboard;
+export default Dashboard
