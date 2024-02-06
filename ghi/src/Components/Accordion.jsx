@@ -28,8 +28,8 @@ function Accordion(props) {
     const [sightingInfoDelete, setSightingInfoDelete] = useState(false)
 
     const toggleSighting = () => {
-        setSightingInfoUpdate(!sightingInfoUpdate)
-        setSightingInfoDelete(!sightingInfoDelete)
+        sightingInfoUpdate ? setSightingInfoUpdate(false) : 0
+        sightingInfoDelete ? setSightingInfoDelete(false) : 0
     }
 
     return (
@@ -118,7 +118,7 @@ function Accordion(props) {
             <Modal
                 size="md"
                 show={sightingInfoUpdate}
-                onHide={() => setSightingInfoUpdate(false)}
+                onHide={() => toggleSighting()}
                 backdrop="static"
                 aria-labelledby="contained-modal-title-vcenter"
                 centered
@@ -133,7 +133,7 @@ function Accordion(props) {
                 </Modal.Header>
                 <Modal.Body>
                     <SightingForm
-                        sightingInfoUpdate={sightingInfoUpdate}
+                        sightingInfo={sightingInfoUpdate}
                         birdInfo={sightingInfoUpdate.bird}
                     />
                 </Modal.Body>
@@ -141,7 +141,7 @@ function Accordion(props) {
             <Modal
                 size="md"
                 show={sightingInfoDelete}
-                onHide={() => setSightingInfoDelete(false)}
+                onHide={() => toggleSighting()}
                 backdrop="static"
                 aria-labelledby="contained-modal-title-vcenter"
                 centered
@@ -156,8 +156,9 @@ function Accordion(props) {
                 </Modal.Header>
                 <Modal.Body>
                     <SightingForm
-                        sightingInfoDelete={sightingInfoDelete}
+                        sightingInfo={sightingInfoDelete}
                         birdInfo={sightingInfoDelete.bird}
+                        toggle={toggleSighting}
                     />
                 </Modal.Body>
             </Modal>

@@ -6,12 +6,7 @@ import {
     useDeleteSightingMutation,
 } from '../Components/api/birddexApi.js'
 
-function SightingForm({
-    action = '',
-    sightingInfo = '',
-    birdInfo = '',
-    toggle,
-}) {
+function SightingForm({ sightingInfo = '', birdInfo = '', toggle }) {
     const { data: user } = useGetTokenQuery()
 
     const [addSighting] = useAddSightingMutation()
