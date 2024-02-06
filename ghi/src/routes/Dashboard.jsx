@@ -1,5 +1,4 @@
 import Accordion from '../Components/Accordion'
-import Carousel from '../Components/Carousel'
 import RBCarousel from '../Components/RBCarousel'
 import {
     useGetTokenQuery,
@@ -47,31 +46,6 @@ function Dashboard() {
         }
     }, [user, userError, userLoading, fetchSightings, fetchObservations])
 
-    // dummy data REPLACE THIS
-    const birds = [
-        {
-            id: 4,
-            common_name: 'Cackling Goose',
-            sci_name: 'Branta hutchinsii',
-            conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1654981853680-2e7830d61cae',
-        },
-        {
-            id: 5,
-            common_name: 'Canada Goose',
-            sci_name: 'Branta canadensis',
-            conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1513209395699-7a1e7f745942',
-        },
-        {
-            id: 6,
-            common_name: 'Mute Swan',
-            sci_name: 'Cygnus olor',
-            conservation_status: 'Low Concern',
-            image: 'https://images.unsplash.com/photo-1582730463790-3c3864de6cbf',
-        },
-    ]
-
     // if the user is logged in and validated, render the Dashboard,
     // otherwise render a landing page directing them to '/'
     return (
@@ -97,7 +71,25 @@ function Dashboard() {
                     >
                         <div className="col">
                             <h3 className="py-2">Birds Seen</h3>
-                            <Carousel cards={birds} />
+                            {err ? (
+                                <div
+                                    className={
+                                        'alert alert-danger alert-dismissible'
+                                    }
+                                    role="alert"
+                                >
+                                    {err}
+                                </div>
+                            ) : null}
+                            {typeof sightingsLoading !== 'undefined' ? (
+                                sightingsLoading ? (
+                                    <p>Loading...</p>
+                                ) : sightingsError ? (
+                                    setErr(sightingsError)
+                                ) : sightings ? (
+                                    <RBCarousel info={sightings} />
+                                ) : null
+                            ) : null}
                         </div>
                         <div className="col">
                             <h3 className="py-2">Nearby Observations</h3>
