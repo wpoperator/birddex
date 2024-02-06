@@ -1,9 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-// import ReactDOM from 'react-dom'
-// import { Provider } from 'react-redux'
 import ReactPaginate from 'react-paginate'
-// import Carousel from "../Components/Carousel"
 import Card from '../Components/Card'
 import Accordion from '../Components/Accordion'
 import {
@@ -11,7 +8,6 @@ import {
     useGetSightingsQuery,
 } from '../Components/api/birddexApi' // useGetTokenQuery,
 import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
-// import { setSelectedCard } from '../Components/selectedCard/selectedCardSlice'
 import { setListInitialState } from '../Components/listPosition/listPositionSlice'
 import { setSelectedInitialState } from '../Components/selectedCard/selectedCardSlice'
 
@@ -25,14 +21,7 @@ function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
 
     const endOffset = rowOffset + rowsPerPage
     const currentRows = rows.slice(rowOffset, endOffset)
-    // const pageCount = Math.ceil(rows.length / rowsPerPage)
 
-    // const offset = currentPage * rowsPerPage
-    // const paginatedRows = rows?.slice(offset, offset + rowsPerPage) || []
-
-    // const handlePageChange = ({ selected }) => {
-    //     setCurrentPage(selected)
-    // }
     const dispatch = useDispatch()
 
     const handlePageChange = (event) => {
@@ -41,12 +30,10 @@ function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
         dispatch(setListInitialState())
         dispatch(setSelectedInitialState())
         setCurrentPage(event.selected)
-        console.log('currentPage :>> ', currentPage)
     }
 
     return (
         <>
-            <button onClick={() => setCurrentPage(0)}>test</button>
             <Rows currentRows={currentRows} />
             <div className={'d-flex justify-content-center py-5'}>
                 <ReactPaginate
@@ -73,9 +60,7 @@ function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
 
 function BirdsPage() {
     // const {data: userAuth } = useGetTokenQuery()
-    const [paginate, setPaginate] = useState([])
     const [currentPage, setCurrentPage] = useState(0)
-    // const [paginateRows, setPaginateRows] = useState(0)
 
     const {
         data: birds,
@@ -105,23 +90,19 @@ function BirdsPage() {
     const filterSightingsToggle = () => {
         setFilterSightings(!filterSightings)
         setCurrentPage(0)
-        // resetPage()
     }
     function filterSearchChange(event) {
         setFilterSearch(event.target.value)
         setCurrentPage(0)
-        // resetPage()
     }
 
     const rowBuilder = (birds, i, row) => {
         const newRow = []
         do {
             if (i < birds.length) {
-                // birds[i].row = row
                 let sightingData = sightings.filter(
                     (sighting) => sighting.bird.id === birds[i].id
                 )
-                // if (sightingData.length) console.log(sightingData)
                 newRow.push(
                     <Card
                         key={birds[i].id}
@@ -201,10 +182,19 @@ function BirdsPage() {
     }
     return (
         <>
-            <button onClick={() => filterSightingsToggle()}>
+            <button
+                onClick={() => filterSightingsToggle()}
+                className={
+                    filterSightings ? 'btn btn-primary' : 'btn btn-secondary'
+                }
+            >
                 With Sightings
             </button>
-            <input type="text" onChange={filterSearchChange} />
+            <input
+                type="text"
+                onChange={filterSearchChange}
+                className="search-bar"
+            />
 
             <PaginatedRows
                 key={rows.length}
