@@ -1,7 +1,7 @@
 import React from 'react'
 import { useEffect } from 'react'
 import { useLoginMutation, useSignupMutation } from '../Components/api/birddexApi.js'
-import * as Components from '../Components/LandingComp.jsx'
+import * as Components from '../styles/LandingComp.jsx'
 import { useNavigate } from 'react-router-dom'
 
 const defaultUserInfo = {
@@ -87,6 +87,7 @@ function Landing() {
                                 type="text"
                                 placeholder="First Name"
                                 name="first_name"
+                                autoComplete="given-name"
                                 value={userInfo.firstName}
                                 onChange={handleChange}
                             />
@@ -94,6 +95,7 @@ function Landing() {
                                 type="text"
                                 placeholder="Last Name"
                                 name="last_name"
+                                autoComplete="family-name"
                                 value={userInfo.lastName}
                                 onChange={handleChange}
                             />
@@ -101,6 +103,7 @@ function Landing() {
                                 type="location"
                                 placeholder="Location"
                                 name="location"
+                                autoComplete="location"
                                 value={userInfo.location}
                                 onChange={handleChange}
                             />
@@ -108,6 +111,7 @@ function Landing() {
                                 type="email"
                                 placeholder="Email"
                                 name="email"
+                                autoComplete="email"
                                 value={userInfo.email}
                                 onChange={handleChange}
                             />
@@ -115,6 +119,7 @@ function Landing() {
                                 type="password"
                                 placeholder="Password"
                                 name="password"
+                                autoComplete="new-password"
                                 value={userInfo.password}
                                 onChange={handleChange}
                             />
@@ -142,6 +147,7 @@ function Landing() {
                                 type="email"
                                 placeholder="Email"
                                 name="email"
+                                autoComplete="email"
                                 value={userInfo.email}
                                 onChange={handleChange}
                             />
@@ -149,6 +155,7 @@ function Landing() {
                                 type="password"
                                 placeholder="Password"
                                 name="password"
+                                autoComplete="current-password"
                                 value={userInfo.password}
                                 onChange={handleChange}
                             />

@@ -67,20 +67,24 @@ function Dashboard() {
     // if the user is logged in and validated, render the Dashboard,
     // otherwise render a landing page directing them to '/'
     return (
-        <main>
+        <>
             {!userLoading && user !== null ? (
                 <>
-                    <h1 className="py-3">Birddex</h1>
-                    <div className="row">
-                        <img
-                            className="col"
-                            src="..\..\public\flock-of-flying-birds-vector.jpg"
-                            alt="Flock of flying birds"
-                            style={{ width: 'auto', height: '50vh' }}
-                        />
+                    <div id="title">
+                        <h1 className="py-3">Birddex</h1>
+                    </div>
+                    <div className="row justify-content-center">
+                        <div className="col text-center">
+                            <img
+                                className="hero-image"
+                                id="hero"
+                                src="\flock-of-flying-birds-vector.png"
+                                alt="Flock of flying birds"
+                            />
+                        </div>
                     </div>
                     <div
-                        className="row"
+                        className="row dashrow"
                         style={{ marginTop: '50px', marginBottom: '50px' }}
                     >
                         <div className="col">
@@ -117,13 +121,15 @@ function Dashboard() {
             ) : (
                 <>
                     <h1>Birddex</h1>
-                    <div className="row">
-                        <img
-                            className="col"
-                            src="..\..\public\flock-of-flying-birds-vector.jpg"
-                            alt="Flock of flying birds"
-                            style={{ width: 'auto', height: '50vh' }}
-                        />
+                    <div className="row justify-content-center">
+                        <div className="col text-center">
+                            <img
+                                className="hero-image"
+                                id="hero"
+                                src="\flock-of-flying-birds-vector.png"
+                                alt="Flock of flying birds"
+                            />
+                        </div>
                     </div>
                     {err ? (
                         <div
@@ -143,7 +149,7 @@ function Dashboard() {
                     </div>
                 </>
             )}
-        </main>
+        </>
     )
 }
 

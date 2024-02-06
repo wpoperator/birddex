@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useState } from 'react'
-import './CarouselCard.css'
+import '../styles/CarouselCard.css'
 import Card from './Card'
 
 function Carousel(props) {
