@@ -98,5 +98,5 @@ export const {
     useSignupMutation,
     useAddSightingMutation,
     useLazyGetSightingsQuery,
-    useGetObservationsQuery,
+    useLazyGetObservationsQuery,
 } = birdsApi

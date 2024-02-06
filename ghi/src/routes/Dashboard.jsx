@@ -4,7 +4,7 @@ import RBCarousel from '../Components/RBCarousel'
 import {
     useGetTokenQuery,
     useLazyGetSightingsQuery,
-    useGetObservationsQuery,
+    useLazyGetObservationsQuery,
 } from '../Components/api/birddexApi'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -25,19 +25,27 @@ function Dashboard() {
         { data: sightings, error: sightingsError, isLoading: sightingsLoading },
     ] = useLazyGetSightingsQuery()
 
+    // Query nearby observations API
+    const [
+        fetchObservations,
+        {
+            data: observations,
+            error: observationsError,
+            isLoading: observationsLoading,
+        },
+    ] = useLazyGetObservationsQuery()
+
     // if the user is logged in and validated, fetch their sightings,
     // if error, set the error message
     useEffect(() => {
         if (!userLoading && user !== null) {
             fetchSightings(user.user.id)
+            fetchObservations()
         }
         if (userError) {
             setErr(userError)
         }
-    }, [user, userError, userLoading, fetchSightings])
-
-    // Query nearby observations API
-    const { data: observations } = useGetObservationsQuery()
+    }, [user, userError, userLoading, fetchSightings, fetchObservations])
 
     // dummy data REPLACE THIS
     const birds = [
@@ -93,7 +101,25 @@ function Dashboard() {
                         </div>
                         <div className="col">
                             <h3 className="py-2">Nearby Observations</h3>
-                            <RBCarousel info={observations} />
+                            {err ? (
+                                <div
+                                    className={
+                                        'alert alert-danger alert-dismissible'
+                                    }
+                                    role="alert"
+                                >
+                                    {err}
+                                </div>
+                            ) : null}
+                            {typeof observationsLoading !== 'undefined' ? (
+                                observationsLoading ? (
+                                    <p>Loading...</p>
+                                ) : observationsError ? (
+                                    setErr(observationsError)
+                                ) : observations ? (
+                                    <RBCarousel info={observations} />
+                                ) : null
+                            ) : null}
                         </div>
                     </div>
                     <div className="pb-3">
