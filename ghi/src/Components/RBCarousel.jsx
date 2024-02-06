@@ -27,8 +27,7 @@ function RBCarousel(props) {
                                 <u>Scientific Name:</u> {bird.sci_name}
                             </p>
                             <p>
-                                <u>Conservation Status:</u>{' '}
-                                {bird.conservation_status}
+                                <u>Location:</u> {bird.location}
                             </p>
                         </Carousel.Caption>
                     </div>
