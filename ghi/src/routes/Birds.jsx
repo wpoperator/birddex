@@ -6,7 +6,7 @@ import Accordion from '../Components/Accordion'
 import {
     useGetBirdsQuery,
     useGetSightingsQuery,
-} from '../Components/api/birddexApi' // useGetTokenQuery,
+} from '../Components/api/birddexApi'
 import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
 import { setListInitialState } from '../Components/listPosition/listPositionSlice'
 import { setSelectedInitialState } from '../Components/selectedCard/selectedCardSlice'

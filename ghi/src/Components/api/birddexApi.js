@@ -44,7 +44,7 @@ export const birdsApi = createApi({
                     credentials: 'include',
                 }
             },
-            invalidatesTags: ['User'],
+            invalidatesTags: ['User', 'Birds'],
         }),
         logout: builder.mutation({
             query: () => ({
@@ -52,7 +52,7 @@ export const birdsApi = createApi({
                 method: 'DELETE',
                 credentials: 'include',
             }),
-            invalidatesTags: ['User'],
+            invalidatesTags: ['User', 'Birds'],
         }),
         signup: builder.mutation({
             query: (info) => {
@@ -67,7 +67,7 @@ export const birdsApi = createApi({
                 }
             },
             invalidatesTags: (result) => {
-                return (result && ['User']) || []
+                return (result && ['User', 'Birds']) || []
             },
         }),
         addSighting: builder.mutation({
