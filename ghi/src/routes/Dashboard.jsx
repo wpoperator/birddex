@@ -104,11 +104,11 @@ function Dashboard() {
                         </div>
                     </div>
                     <div className="mb-5">
-                        <div className="d-flex">
-                            <div className="col-md">
+                        <div className="d-flex justify-content-evenly">
+                            <div className="col">
                                 <h3 className="py-2">All Sightings:</h3>
                             </div>
-                            <div className="col-md d-flex justify-content-end pb-2">
+                            <div className="col d-flex justify-content-end pb-2">
                                 <button
                                     className="btn btn-success btn-lg px-3"
                                     onClick={() => navigate('/birds')}
