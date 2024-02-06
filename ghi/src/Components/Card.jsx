@@ -93,7 +93,7 @@ function Card(props) {
                                     type="button"
                                     className={
                                         props.sighting && props.sighting.length
-                                            ? 'showButtonSelected showButton'
+                                            ? 'showButtonHasSighting showButton'
                                             : 'showButton'
                                     }
                                     onClick={showSightings}

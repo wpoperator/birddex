@@ -24,10 +24,12 @@ function Accordion(props) {
     //     sightings = props.info
 
     // }
-    const [sightingInfo, setSightingInfo] = useState(false)
+    const [sightingInfoUpdate, setSightingInfoUpdate] = useState(false)
+    const [sightingInfoDelete, setSightingInfoDelete] = useState(false)
 
     const toggleSighting = () => {
-        setSightingInfo(!sightingInfo)
+        setSightingInfoUpdate(!sightingInfoUpdate)
+        setSightingInfoDelete(!sightingInfoDelete)
     }
 
     return (
@@ -93,7 +95,7 @@ function Accordion(props) {
                                         <button
                                             type="button"
                                             onClick={() =>
-                                                setSightingInfo(sighting)
+                                                setSightingInfoUpdate(sighting)
                                             }
                                         >
                                             Update Sighting
@@ -101,7 +103,7 @@ function Accordion(props) {
                                         <button
                                             type="button"
                                             onClick={() =>
-                                                setSightingInfo(sighting)
+                                                setSightingInfoDelete(sighting)
                                             }
                                         >
                                             Delete Sighting
@@ -115,8 +117,8 @@ function Accordion(props) {
             </div>
             <Modal
                 size="md"
-                show={sightingInfo}
-                onHide={() => setSightingInfo(false)}
+                show={sightingInfoUpdate}
+                onHide={() => setSightingInfoUpdate(false)}
                 backdrop="static"
                 aria-labelledby="contained-modal-title-vcenter"
                 centered
@@ -124,22 +126,22 @@ function Accordion(props) {
                 <Modal.Header closeButton>
                     <Modal.Title id="example-modal-sizes-title-sm">
                         Update{' '}
-                        {sightingInfo.bird &&
-                            (sightingInfo.bird.common_name || '')}{' '}
+                        {sightingInfoUpdate.bird &&
+                            (sightingInfoUpdate.bird.common_name || '')}{' '}
                         sighting
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                     <SightingForm
-                        sightingInfo={sightingInfo}
-                        birdInfo={sightingInfo.bird}
+                        sightingInfoUpdate={sightingInfoUpdate}
+                        birdInfo={sightingInfoUpdate.bird}
                     />
                 </Modal.Body>
             </Modal>
             <Modal
                 size="md"
-                show={sightingInfo}
-                onHide={() => setSightingInfo(false)}
+                show={sightingInfoDelete}
+                onHide={() => setSightingInfoDelete(false)}
                 backdrop="static"
                 aria-labelledby="contained-modal-title-vcenter"
                 centered
@@ -147,15 +149,15 @@ function Accordion(props) {
                 <Modal.Header closeButton>
                     <Modal.Title id="example-modal-sizes-title-sm">
                         Delete{' '}
-                        {sightingInfo.bird &&
-                            (sightingInfo.bird.common_name || '')}{' '}
+                        {sightingInfoDelete.bird &&
+                            (sightingInfoDelete.bird.common_name || '')}{' '}
                         sighting
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                     <SightingForm
-                        sightingInfo={sightingInfo}
-                        birdInfo={sightingInfo.bird}
+                        sightingInfoDelete={sightingInfoDelete}
+                        birdInfo={sightingInfoDelete.bird}
                     />
                 </Modal.Body>
             </Modal>

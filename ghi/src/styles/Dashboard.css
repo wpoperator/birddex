@@ -1,6 +1,6 @@
 #title {
     margin-top: 1rem;
-    text-align:center;
+    text-align: center;
 }
 
 #hero {
@@ -10,18 +10,19 @@
         rgb(225, 225, 225),
         rgb(232, 232, 232),
         rgba(239, 239, 239, 1),
-        rgba(246, 246, 246,1),
+        rgba(246, 246, 246, 1),
         rgba(235, 235, 235, 1),
-        rgba(223, 223, 223,1),
-        rgba(212, 212, 212,1),
+        rgba(223, 223, 223, 1),
+        rgba(212, 212, 212, 1),
         rgba(180, 180, 180, 1),
         rgba(150, 150, 150, 1),
         rgba(120, 120, 120, 1),
-        rgba(92, 92, 92, 1));
+        rgba(92, 92, 92, 1)
+    );
     padding: 0.625rem;
     border-radius: 0.625rem;
-    position:absolute centered;
-    height:50vh;
+    position: absolute centered;
+    height: 50vh;
     margin-bottom: 3rem;
 }
 
@@ -44,7 +45,7 @@
 }
 
 .row {
-    padding: 0
+    padding: 0;
 }
 
 .card-container {
@@ -68,14 +69,32 @@
     position: absolute centered;
 }
 
+.card-container-selected {
+    border-radius: 0rem;
+}
+
 .card {
     background-color: #000;
     border-radius: 0.3125rem;
-    border-width: .13rem;
+    border-width: 0.13rem;
 }
 
 .card-background {
-    background-image: linear-gradient(to right bottom, #3d9f6c, #30b16b, #22c368, #10d561, #00e757, #00e152, #00da4e, #00d449, #00b549, #009645, #00793f, #045c36);
+    background-image: linear-gradient(
+        to right bottom,
+        #3d9f6c,
+        #30b16b,
+        #22c368,
+        #10d561,
+        #00e757,
+        #00e152,
+        #00da4e,
+        #00d449,
+        #00b549,
+        #009645,
+        #00793f,
+        #045c36
+    );
     height: 19.1875rem;
     border-radius: 0.1875rem;
     position: relative;
@@ -103,12 +122,12 @@
         #4ba27e
     );
     border-end-end-radius: 1rem;
-    border-top-left-radius: .25rem;
+    border-top-left-radius: 0.25rem;
 }
 
 .card-body {
-    height:2.5rem;
-    padding: .125rem;
+    height: 2.5rem;
+    padding: 0.125rem;
 }
 
 .list-group-item {
@@ -124,36 +143,129 @@
     margin-top: 3.75rem;
 }
 
-.showButton:hover{
-    background-image: linear-gradient(to left bottom, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
-}
-
 .showButton {
-    background-image:
-    linear-gradient(to right bottom, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
-    border-radius: 6.25rem;
-    border-width: 0;
-    font-size: .75rem;
-    margin-left: .5rem;
-    margin-right: .5rem;
-}
-
-.addButton:hover{
-    background-image: linear-gradient(to left bottom, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
-}
-
-.addButton {
-    background-image:
-    linear-gradient(to right bottom, #3b6b57, #3b7d62, #3b906d, #39a378, #36b782, #36b782, #36b782, #36b782, #39a378, #3b906d, #3b7d62, #3b6b57);
+    background-image: linear-gradient(
+        to right bottom,
+        #3b6b57,
+        #3b7d62,
+        #3b906d,
+        #39a378,
+        #36b782,
+        #36b782,
+        #36b782,
+        #36b782,
+        #39a378,
+        #3b906d,
+        #3b7d62,
+        #3b6b57
+    );
     border-radius: 6.25rem;
     border-width: 0;
     font-size: 0.75rem;
-    margin-left: .5rem;
-    margin-right: .5rem;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+    color: white;
+}
+
+.showButton:hover {
+    background-image: linear-gradient(
+        to left bottom,
+        #3b6b57,
+        #3b7d62,
+        #3b906d,
+        #39a378,
+        #36b782,
+        #36b782,
+        #36b782,
+        #36b782,
+        #39a378,
+        #3b906d,
+        #3b7d62,
+        #3b6b57
+    );
+}
+
+.btn:focus {
+    outline: none;
+    background-color: none;
+    border-color: none;
+    box-shadow: none;
+}
+.btn-primary:focus {
+    outline: none;
+    background-color: none;
+    border-color: none;
+    box-shadow: none;
+}
+.showButtonHasSighting {
+    color: tan;
+}
+.showButtonHasSighting:focus {
+    color: tan;
+}
+.showButtonHasSighting:hover {
+    color: tan;
+    background-image: linear-gradient(
+        to left bottom,
+        #3b6b57,
+        #3b7d62,
+        #3b906d,
+        #39a378,
+        #36b782,
+        #36b782,
+        #36b782,
+        #36b782,
+        #39a378,
+        #3b906d,
+        #3b7d62,
+        #3b6b57
+    );
+}
+
+.addButton:hover {
+    background-image: linear-gradient(
+        to left bottom,
+        #3b6b57,
+        #3b7d62,
+        #3b906d,
+        #39a378,
+        #36b782,
+        #36b782,
+        #36b782,
+        #36b782,
+        #39a378,
+        #3b906d,
+        #3b7d62,
+        #3b6b57
+    );
+}
+
+.addButton {
+    background-image: linear-gradient(
+        to right bottom,
+        #3b6b57,
+        #3b7d62,
+        #3b906d,
+        #39a378,
+        #36b782,
+        #36b782,
+        #36b782,
+        #36b782,
+        #39a378,
+        #3b906d,
+        #3b7d62,
+        #3b6b57
+    );
+    border-radius: 6.25rem;
+    border-width: 0;
+    font-size: 0.75rem;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
 }
 
 @media only screen and (max-width: 600px) {
-  #hero {
-    object-fit:cover;
-    width: 100%;  }
+    #hero {
+        object-fit: cover;
+        width: 100%;
+    }
 }
