@@ -15,7 +15,6 @@ function Rows({ currentRows }) {
 }
 
 function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
-    // const [currentPage, setCurrentPage] = useState(0)
     const [rowOffset, setRowOffset] = useState(0)
 
     const endOffset = rowOffset + rowsPerPage
@@ -60,6 +59,7 @@ function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
 function BirdsPage() {
     // holds any active error message
     const [err, setErr] = useState(null)
+    // tracks the current pagination state
     const [currentPage, setCurrentPage] = useState(0)
     // fetch Birds list
     const {
@@ -67,48 +67,53 @@ function BirdsPage() {
         error: birdsError,
         isLoading: birdsLoading,
     } = useGetBirdsQuery()
+    // tracks the position and content of the drop-down list
     const listSet = useSelector((state) => state.listPosition.value)
-    // const [filteredBirds, setFilteredBirds] = useState([])
+    // changes the width of the rows as the screen gets smaller
+    const rowModulus = useWindowDimensions()
+    // tracks the state of the filters
+    const [filterSightings, setFilterSightings] = useState(false)
+    const [filterSearch, setFilterSearch] = useState('')
 
+    // Check for fetching errors
     useEffect(()=> {
         if(!birdsLoading && birdsError) {
             setErr(birdsError)
         }
     }, [setErr, birdsError, birdsLoading])
 
-    const rowModulus = useWindowDimensions()
-
-    const [filterSightings, setFilterSightings] = useState(false)
-    const [filterSearch, setFilterSearch] = useState('')
-
-    let filteredBirds = [...birds]
-    if (filterSightings)
-        filteredBirds = birds.filter((bird) => bird.sightings.length > 0)
-    if (filterSearch) {
-        filteredBirds = filteredBirds.filter(
-            (bird) =>
-                bird.common_name
-                    .toLowerCase()
-                    .includes(filterSearch.toLowerCase()) ||
-                bird.sci_name
-                    .toLowerCase()
-                    .includes(filterSearch.toLowerCase())
-        )
-    }
-
+    // cancels rendering if birds data is not missing
     if (birdsLoading) {
         return <div>Data Loading...</div>
     }
 
+    // filters the birds list
+    let filteredBirds = birds.filter((bird)=>{
+        let keep = true
+        if (filterSightings) keep = keep && bird.sightings.length > 0
+        if (filterSearch) keep = keep &&
+            (bird.common_name
+                .toLowerCase()
+                .includes(filterSearch.toLowerCase()) ||
+            bird.sci_name
+                .toLowerCase()
+                .includes(filterSearch.toLowerCase())
+        )
+        return keep
+    })
+
+    // functions to  the filter state changes
     const filterSightingsToggle = () => {
         setFilterSightings(!filterSightings)
         setCurrentPage(0)
     }
+
     function filterSearchChange(event) {
         setFilterSearch(event.target.value)
         setCurrentPage(0)
     }
 
+    // builds the rows of cards
     const rowBuilder = (birds, i, row) => {
         const newRow = []
         do {
@@ -146,6 +151,7 @@ function BirdsPage() {
         ]
     }
 
+    // call each rowbuilder as necessary
     let row = 0
     let rows = []
     let cardIndex = 0
