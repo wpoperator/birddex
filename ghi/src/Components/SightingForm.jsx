@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
+import { setListPosition } from './listPosition/listPositionSlice.js'
 import {
     useGetTokenQuery,
     useAddSightingMutation,
     useUpdateSightingMutation,
     useDeleteSightingMutation,
 } from '../Components/api/birddexApi.js'
-import { setListInitialState } from '../Components/listPosition/listPositionSlice'
-import { setSelectedInitialState } from '../Components/selectedCard/selectedCardSlice'
 
 function SightingForm({
     action = '',
@@ -16,7 +15,7 @@ function SightingForm({
     toggle,
 }) {
     const { data: user } = useGetTokenQuery()
-
+    const dispatch = useDispatch()
     const [addSighting] = useAddSightingMutation()
     const [updateSighting] = useUpdateSightingMutation()
     const [deleteSighting] = useDeleteSightingMutation()
@@ -27,7 +26,6 @@ function SightingForm({
         image: sightingInfo.image || birdInfo.image,
     })
 
-    const dispatch = useDispatch()
 
     const formatDate = (date) => {
         const isoString = new Date(date).toISOString()
@@ -68,9 +66,7 @@ function SightingForm({
                 break
         }
         toggle()
-
-        // dispatch(setListInitialState())
-        // dispatch(setSelectedInitialState())
+        dispatch(setListPosition(-1))
     }
 
     const handleChange = (e) => {

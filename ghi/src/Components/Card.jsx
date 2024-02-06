@@ -25,17 +25,32 @@ function Card(props) {
         }
         if (listSet.row !== props.rowNum) {
             dispatch(setListPosition(props.rowNum))
-            dispatch(setListItems(props.sighting))
+            dispatch(setListItems({
+                sightings: [...props.info.sightings],
+                bird: {
+                    image: props.info.image,
+                    common_name: props.info.common_name,
+                    id: props.info.id
+                },
+            }))
         } else {
             if (selectedCard.id !== props.info.id) {
                 dispatch(setListPosition(props.rowNum))
-                dispatch(setListItems(props.sighting))
+                dispatch(
+                    setListItems({
+                        sightings: [...props.info.sightings],
+                        bird: {
+                            image: props.info.image,
+                            common_name: props.info.common_name,
+                        },
+                    })
+                )
             } else {
                 dispatch(setListPosition(-1))
             }
         }
     }
-    // {props.sighting.map((sighting) => sighting.id)}
+
     const toggle = () => {
         setAddSighting(!addSighting)
     }
@@ -91,7 +106,7 @@ function Card(props) {
                                 <Button
                                     type="button"
                                     className={
-                                        props.sighting && props.sighting.length
+                                        props.info.sighting && props.info.sighting.length
                                             ? 'showButtonHasSighting showButton'
                                             : 'showButton'
                                     }

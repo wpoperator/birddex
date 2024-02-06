@@ -31,7 +31,7 @@ function Accordion(props) {
         sightingInfoUpdate ? setSightingInfoUpdate(false) : 0
         sightingInfoDelete ? setSightingInfoDelete(false) : 0
     }
-
+    console.log(props)
     return (
         <>
             <div className="accordion" id="accordion">

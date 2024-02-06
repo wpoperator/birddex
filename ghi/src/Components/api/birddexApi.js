@@ -86,7 +86,7 @@ export const birdsApi = createApi({
                 }
             },
             invalidatesTags: (result) => {
-                return (result && ['Sightings']) || []
+                return (result && ['Sightings', 'Birds']) || []
             },
         }),
         updateSighting: builder.mutation({
@@ -102,7 +102,7 @@ export const birdsApi = createApi({
                 }
             },
             invalidatesTags: (result) => {
-                return (result && ['Sightings']) || []
+                return (result && ['Sightings', 'Birds']) || []
             },
         }),
         deleteSighting: builder.mutation({
@@ -113,7 +113,7 @@ export const birdsApi = createApi({
                     credentials: 'include',
                 }
             },
-            invalidatesTags: ['Sightings'],
+            invalidatesTags: ['Sightings', 'Birds'],
         }),
     }),
 })

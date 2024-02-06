@@ -4,7 +4,12 @@ export const listPositionSlice = createSlice({
     name: 'listPosition',
     initialState: {
         value: {
-            listItems: [],
+            listItems: {
+                sightings: [],
+                bird: {
+                    image: '',
+                    common_name: '',
+                }},
             row: -1,
         },
     },
@@ -24,8 +29,13 @@ export const listPositionSlice = createSlice({
         setListItems: (state, action) => {
             state.value.listItems = action.payload
         },
-        setListInitialState: (state, action) => {
-            state.value.listItems = []
+        setListInitialState: (state) => {
+            state.value.listItems = {
+                sightings: [],
+                bird: {
+                    image: '',
+                    common_name: '',
+                }}
             state.value.row = -1
         },
         // addListItem: (state, action) => {

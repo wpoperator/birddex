@@ -1,11 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useReducer, useCallback } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import ReactPaginate from 'react-paginate'
 import Card from '../Components/Card'
-import Accordion from '../Components/Accordion'
+import BirdsListAccordion from '../Components/BirdsListAccordion'
 import {
     useGetBirdsQuery,
-    useGetSightingsQuery,
 } from '../Components/api/birddexApi'
 import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
 import { setListInitialState } from '../Components/listPosition/listPositionSlice'
@@ -59,44 +58,31 @@ function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
 }
 
 function BirdsPage() {
-    // const {data: userAuth } = useGetTokenQuery()
     // holds any active error message
     const [err, setErr] = useState(null)
     const [currentPage, setCurrentPage] = useState(0)
-
+    // fetch Birds list
     const {
         data: birds,
         error: birdsError,
         isLoading: birdsLoading,
     } = useGetBirdsQuery()
-    const {
-        data: sightings,
-        error: sightingsError,
-        isLoading: sightingsLoading,
-    } = useGetSightingsQuery(1) // userAuth.user.id   #######
     const listSet = useSelector((state) => state.listPosition.value)
-    // const selectedCard = useSelector((state) => state.selectedCard.value)
 
     useEffect(()=> {
         if(!birdsLoading && birdsError) {
             setErr(birdsError)
         }
-        if(!sightingsLoading && sightingsError) {
-            setErr(sightingsError)
-        }
-    }, [setErr, birdsError, birdsLoading, sightingsError, sightingsLoading])
+    }, [setErr, birdsError, birdsLoading])
 
     const rowModulus = useWindowDimensions()
 
     const [filterSightings, setFilterSightings] = useState(false)
     const [filterSearch, setFilterSearch] = useState('')
 
-    if (birdsLoading || sightingsLoading) {
+    if (birdsLoading) {
         return <div>Data Loading...</div>
     }
-    // if (birdsError || sightingsError) {
-    //     return <div>Data Error...</div>
-    // }
 
     const filterSightingsToggle = () => {
         setFilterSightings(!filterSightings)
@@ -111,15 +97,11 @@ function BirdsPage() {
         const newRow = []
         do {
             if (i < birds.length) {
-                let sightingData = sightings.filter(
-                    (sighting) => sighting.bird.id === birds[i].id
-                )
                 newRow.push(
                     <Card
                         key={birds[i].id}
                         rowNum={row}
                         info={birds[i]}
-                        sighting={sightingData}
                     />
                 )
             } else {
@@ -140,7 +122,7 @@ function BirdsPage() {
                 <div>
                     {listSet.row !== row ? null : (
                         <>
-                            <Accordion info={listSet.listItems} />
+                            <BirdsListAccordion info={listSet.listItems} />
                         </>
                     )}
                 </div>
@@ -149,20 +131,19 @@ function BirdsPage() {
     }
     let filteredBirds = [...birds]
     let c = 0
+    if (filterSightings)
+        filteredBirds.filter((bird) => bird.sightings.length > 0)
     while (c < filteredBirds.length) {
         let removedItem = false
-        let sightingData = {}
-        if (filterSightings) {
-            sightingData = sightings.filter(
-                (sighting) => sighting.bird.id === filteredBirds[c].id
-            )
-            if (sightingData.length === 0) {
-                filteredBirds.splice(c, 1)
-                removedItem = true
-            }
-        }
+            // sightingData = sightings.filter(
+            //     (sighting) => sighting.bird.id === filteredBirds[c].id
+            // )
+            // if (sightingData.length === 0) {
+            //     filteredBirds.splice(c, 1)
+            //     removedItem = true
+            // }
+        // }
         if (
-            !removedItem &&
             !(
                 filteredBirds[c].common_name
                     .toLowerCase()
@@ -183,11 +164,11 @@ function BirdsPage() {
 
     let row = 0
     let rows = []
-    let i = 0
-    while (i < filteredBirds.length) {
-        const [x, jsx] = rowBuilder(filteredBirds, i, row)
+    let cardIndex = 0
+    while (cardIndex < filteredBirds.length) {
+        const [endOfRow, jsx] = rowBuilder(filteredBirds, cardIndex, row)
         rows.push(jsx)
-        i = x
+        cardIndex = endOfRow
 
         row++
     }
