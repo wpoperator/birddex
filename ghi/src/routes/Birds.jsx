@@ -1,9 +1,6 @@
 import { useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-// import ReactDOM from 'react-dom'
-// import { Provider } from 'react-redux'
 import ReactPaginate from 'react-paginate'
-// import Carousel from "../Components/Carousel"
 import Card from '../Components/Card'
 import Accordion from '../Components/Accordion'
 import {
@@ -11,7 +8,6 @@ import {
     useGetSightingsQuery,
 } from '../Components/api/birddexApi' // useGetTokenQuery,
 import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
-// import { setSelectedCard } from '../Components/selectedCard/selectedCardSlice'
 import { setListInitialState } from '../Components/listPosition/listPositionSlice'
 import { setSelectedInitialState } from '../Components/selectedCard/selectedCardSlice'
 
@@ -19,19 +15,13 @@ function Rows({ currentRows }) {
     return <>{currentRows && currentRows.map((row) => row)}</>
 }
 
-function PaginatedRows({ rowsPerPage, rows }) {
+function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
+    // const [currentPage, setCurrentPage] = useState(0)
     const [rowOffset, setRowOffset] = useState(0)
 
     const endOffset = rowOffset + rowsPerPage
     const currentRows = rows.slice(rowOffset, endOffset)
-    // const pageCount = Math.ceil(rows.length / rowsPerPage)
 
-    // const offset = currentPage * rowsPerPage
-    // const paginatedRows = rows?.slice(offset, offset + rowsPerPage) || []
-
-    // const handlePageChange = ({ selected }) => {
-    //     setCurrentPage(selected)
-    // }
     const dispatch = useDispatch()
 
     const handlePageChange = (event) => {
@@ -39,8 +29,8 @@ function PaginatedRows({ rowsPerPage, rows }) {
         setRowOffset(newOffset)
         dispatch(setListInitialState())
         dispatch(setSelectedInitialState())
+        setCurrentPage(event.selected)
     }
-    // const [currentPage, setCurrentPage] = useState(0)
 
     return (
         <>
@@ -51,7 +41,7 @@ function PaginatedRows({ rowsPerPage, rows }) {
                     pageRangeDisplayed={5}
                     marginPagesDisplayed={1}
                     onPageChange={handlePageChange}
-                    // forcePage={currentPage}
+                    forcePage={currentPage}
                     containerClassName={'pagination'}
                     activeClassName={'active'}
                     pageClassName={'page-item'}
@@ -70,6 +60,8 @@ function PaginatedRows({ rowsPerPage, rows }) {
 
 function BirdsPage() {
     // const {data: userAuth } = useGetTokenQuery()
+    const [currentPage, setCurrentPage] = useState(0)
+
     const {
         data: birds,
         error: birdsError,
@@ -97,20 +89,20 @@ function BirdsPage() {
 
     const filterSightingsToggle = () => {
         setFilterSightings(!filterSightings)
+        setCurrentPage(0)
     }
     function filterSearchChange(event) {
         setFilterSearch(event.target.value)
+        setCurrentPage(0)
     }
 
     const rowBuilder = (birds, i, row) => {
         const newRow = []
         do {
             if (i < birds.length) {
-                // birds[i].row = row;
                 let sightingData = sightings.filter(
                     (sighting) => sighting.bird.id === birds[i].id
                 )
-                // if (sightingData.length) console.log(sightingData)
                 newRow.push(
                     <Card
                         key={birds[i].id}
@@ -188,15 +180,29 @@ function BirdsPage() {
 
         row++
     }
-
     return (
         <>
-            <button onClick={() => filterSightingsToggle()}>
+            <button
+                onClick={() => filterSightingsToggle()}
+                className={
+                    filterSightings ? 'btn btn-primary' : 'btn btn-secondary'
+                }
+            >
                 With Sightings
             </button>
-            <input type="text" onChange={filterSearchChange} />
-
-            <PaginatedRows rowsPerPage={3} rows={rows} />
+            <input
+                type="text"
+                onChange={filterSearchChange}
+                className="search-bar"
+            />
+            <p>Results: {filteredBirds.length} birds</p>
+            <PaginatedRows
+                key={rows.length}
+                rowsPerPage={3}
+                rows={rows}
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+            />
         </>
     )
 }

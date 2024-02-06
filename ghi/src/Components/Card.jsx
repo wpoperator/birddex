@@ -42,7 +42,11 @@ function Card(props) {
     return (
         <>
             <div
-                className="card-container mx-auto my-2"
+                className={
+                    selectedCard.id === props.info.id
+                        ? 'card-container-selected card-container mx-auto my-2'
+                        : 'card-container mx-auto my-2'
+                }
                 style={{ width: '17.5rem', height: '20.625rem' }}
             >
                 <div className="card">
@@ -60,15 +64,7 @@ function Card(props) {
                                 }}
                             />
                         </div>
-                        <div
-                            className="card-body"
-                            style={{
-                                backgroundColor:
-                                    selectedCard.id === props.info.id
-                                        ? 'white'
-                                        : '',
-                            }}
-                        >
+                        <div className="card-body">
                             <h5 className="card-title">
                                 {props.info.common_name}
                             </h5>
@@ -94,14 +90,11 @@ function Card(props) {
                                 </Button>
                                 <Button
                                     type="button"
-                                    className="showButton"
-                                    style={{
-                                        color:
-                                            props.sighting &&
-                                            props.sighting.length
-                                                ? 'tan'
-                                                : '',
-                                    }}
+                                    className={
+                                        props.sighting && props.sighting.length
+                                            ? 'showButtonSelected showButton'
+                                            : 'showButton'
+                                    }
                                     onClick={showSightings}
                                 >
                                     Show Sighting
