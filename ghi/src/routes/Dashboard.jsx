@@ -63,23 +63,23 @@ function Dashboard() {
         <main>
             {!userLoading && user !== null ? (
                 <>
-                    <h1>Birddex</h1>
+                    <h1 id='title'>Birddex</h1>
                     <div className="row">
                         <img
                             className="col"
+                            id='hero'
                             src="..\..\public\flock-of-flying-birds-vector.jpg"
                             alt="Flock of flying birds"
-                            style={{ width: 'auto', height: '50vh' }}
                         />
                     </div>
                     <div
                         className="row"
                         style={{ marginTop: '30px', marginBottom: '90px' }}
                     >
-                        <div className="col">
+                        <div className="col" id='sightings'>
                             <Carousel cards={birds} />
                         </div>
-                        <div className="col">
+                        <div className="col" id='obs'>
                             <Carousel cards={birds} />
                         </div>
                     </div>
