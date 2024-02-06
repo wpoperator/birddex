@@ -25,10 +25,6 @@
     position: relative;
 }
 
-.card-container-selected {
-    background-color: 'white';
-}
-
 .card {
     background-color: #000;
     border-radius: 0.3125rem;

@@ -7,7 +7,8 @@ import { useSelector, useDispatch } from 'react-redux'
 import { setSelectedCard } from './selectedCard/selectedCardSlice'
 import { setListPosition, setListItems } from './listPosition/listPositionSlice'
 import SightingForm from './SightingForm'
-import './Card.css'
+// import './Card.css'
+import '../styles/Dashboard.css'
 
 function Card(props) {
     const [addSighting, setAddSighting] = useState(false)

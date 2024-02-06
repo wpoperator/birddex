@@ -56,7 +56,6 @@ export const Form = styled.form`
 `
 
 export const Title = styled.h1`
-    font-weight: bold;
     margin: 0;
 `
 

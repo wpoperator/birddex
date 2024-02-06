@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import ReactPaginate from 'react-paginate'
 import Card from '../Components/Card'
@@ -60,6 +60,8 @@ function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
 
 function BirdsPage() {
     // const {data: userAuth } = useGetTokenQuery()
+    // holds any active error message
+    const [err, setErr] = useState(null)
     const [currentPage, setCurrentPage] = useState(0)
 
     const {
@@ -72,9 +74,18 @@ function BirdsPage() {
         error: sightingsError,
         isLoading: sightingsLoading,
     } = useGetSightingsQuery(1) // userAuth.user.id   #######
-
     const listSet = useSelector((state) => state.listPosition.value)
     // const selectedCard = useSelector((state) => state.selectedCard.value)
+
+    useEffect(()=> {
+        if(!birdsLoading && birdsError) {
+            setErr(birdsError)
+        }
+        if(!sightingsLoading && sightingsError) {
+            setErr(sightingsError)
+        }
+    }, [setErr, birdsError, birdsLoading, sightingsError, sightingsLoading])
+
     const rowModulus = useWindowDimensions()
 
     const [filterSightings, setFilterSightings] = useState(false)
@@ -182,6 +193,9 @@ function BirdsPage() {
     }
     return (
         <>
+            <div id="title">
+                <h1>Birddex</h1>
+            </div>
             <button
                 onClick={() => filterSightingsToggle()}
                 className={
@@ -196,6 +210,14 @@ function BirdsPage() {
                 className="search-bar"
             />
             <p>Results: {filteredBirds.length} birds</p>
+            {err ? (
+                <div
+                    className={'alert alert-danger alert-dismissible'}
+                    role="alert"
+                >
+                    {err}
+                </div>
+            ) : null}
             <PaginatedRows
                 key={rows.length}
                 rowsPerPage={3}
