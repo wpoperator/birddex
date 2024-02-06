@@ -34,7 +34,7 @@ function SightingForm({
         addSighting({
             userId: user.user.id,
             info: {
-                // bird_id: birdInfo.birdInfo.id,
+                bird_id: birdInfo.id,
                 date: formatDate(formData.date),
                 location: formData.location,
                 image: formData.image,
