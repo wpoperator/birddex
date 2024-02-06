@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Modal } from 'react-bootstrap'
 import Button from 'react-bootstrap/Button'
-
+import { useGetTokenQuery } from './api/birddexApi'
 import { useSelector, useDispatch } from 'react-redux'
 
 import { setSelectedCard } from './selectedCard/selectedCardSlice'
@@ -10,6 +10,10 @@ import SightingForm from './SightingForm'
 import '../styles/Dashboard.css'
 
 function Card(props) {
+    const {
+        data: token,
+        isLoading: tokenLoading,
+    } = useGetTokenQuery()
     const [addSighting, setAddSighting] = useState(false)
     const selectedCard = useSelector((state) => state.selectedCard.value)
     const listSet = useSelector((state) => state.listPosition.value)
@@ -17,7 +21,6 @@ function Card(props) {
 
     const showSightings = (e) => {
         e.preventDefault()
-        // console.log('props :>> ', props)
         if (selectedCard.id !== props.info.id) {
             dispatch(setSelectedCard(props.info.id))
         } else {
@@ -25,14 +28,16 @@ function Card(props) {
         }
         if (listSet.row !== props.rowNum) {
             dispatch(setListPosition(props.rowNum))
-            dispatch(setListItems({
-                sightings: [...props.info.sightings],
-                bird: {
-                    image: props.info.image,
-                    common_name: props.info.common_name,
-                    id: props.info.id
-                },
-            }))
+            dispatch(
+                setListItems({
+                    sightings: [...props.info.sightings],
+                    bird: {
+                        image: props.info.image,
+                        common_name: props.info.common_name,
+                        id: props.info.id,
+                    },
+                })
+            )
         } else {
             if (selectedCard.id !== props.info.id) {
                 dispatch(setListPosition(props.rowNum))
@@ -96,24 +101,34 @@ function Card(props) {
                                 </ul>
                             </div>
                             <div className="buttons">
-                                <Button
-                                    type="button"
-                                    className="addButton"
-                                    onClick={() => setAddSighting(true)}
-                                >
-                                    Add Sighting
-                                </Button>
-                                <Button
-                                    type="button"
-                                    className={
-                                        props.info.sighting && props.info.sighting.length
-                                            ? 'showButtonHasSighting showButton'
-                                            : 'showButton'
-                                    }
-                                    onClick={showSightings}
-                                >
-                                    Show Sighting
-                                </Button>
+                                {!tokenLoading && token && (
+                                    <>
+                                        <Button
+                                            type="button"
+                                            className="addButton"
+                                            onClick={() => setAddSighting(true)}
+                                        >
+                                            Add Sighting
+                                        </Button>
+                                        <Button
+                                            type="button"
+                                            className={
+                                                props.info.sightings &&
+                                                props.info.sightings.length
+                                                    ? 'showButtonHasSighting showButton'
+                                                    : 'showDeadButton'
+                                            }
+                                            onClick={
+                                                props.info.sightings &&
+                                                props.info.sightings.length
+                                                    ? showSightings
+                                                    : null
+                                            }
+                                        >
+                                            Show Sighting
+                                        </Button>
+                                    </>
+                                )}
                             </div>
                         </div>
                     </div>

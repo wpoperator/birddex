@@ -1,4 +1,4 @@
-import { useState, useEffect, useReducer, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import ReactPaginate from 'react-paginate'
 import Card from '../Components/Card'
@@ -68,6 +68,7 @@ function BirdsPage() {
         isLoading: birdsLoading,
     } = useGetBirdsQuery()
     const listSet = useSelector((state) => state.listPosition.value)
+    // const [filteredBirds, setFilteredBirds] = useState([])
 
     useEffect(()=> {
         if(!birdsLoading && birdsError) {
@@ -79,6 +80,21 @@ function BirdsPage() {
 
     const [filterSightings, setFilterSightings] = useState(false)
     const [filterSearch, setFilterSearch] = useState('')
+
+    let filteredBirds = [...birds]
+    if (filterSightings)
+        filteredBirds = birds.filter((bird) => bird.sightings.length > 0)
+    if (filterSearch) {
+        filteredBirds = filteredBirds.filter(
+            (bird) =>
+                bird.common_name
+                    .toLowerCase()
+                    .includes(filterSearch.toLowerCase()) ||
+                bird.sci_name
+                    .toLowerCase()
+                    .includes(filterSearch.toLowerCase())
+        )
+    }
 
     if (birdsLoading) {
         return <div>Data Loading...</div>
@@ -129,43 +145,12 @@ function BirdsPage() {
             </div>,
         ]
     }
-    let filteredBirds = [...birds]
-    let c = 0
-    if (filterSightings)
-        filteredBirds.filter((bird) => bird.sightings.length > 0)
-    while (c < filteredBirds.length) {
-        let removedItem = false
-            // sightingData = sightings.filter(
-            //     (sighting) => sighting.bird.id === filteredBirds[c].id
-            // )
-            // if (sightingData.length === 0) {
-            //     filteredBirds.splice(c, 1)
-            //     removedItem = true
-            // }
-        // }
-        if (
-            !(
-                filteredBirds[c].common_name
-                    .toLowerCase()
-                    .startsWith(filterSearch.toLowerCase()) ||
-                filteredBirds[c].sci_name
-                    .toLowerCase()
-                    .startsWith(filterSearch.toLowerCase())
-            )
-        ) {
-            filteredBirds.splice(c, 1)
-            removedItem = true
-        }
-
-        if (!removedItem) {
-            c++
-        }
-    }
 
     let row = 0
     let rows = []
     let cardIndex = 0
-    while (cardIndex < filteredBirds.length) {
+
+    while (cardIndex <= filteredBirds.length) {
         const [endOfRow, jsx] = rowBuilder(filteredBirds, cardIndex, row)
         rows.push(jsx)
         cardIndex = endOfRow
@@ -175,7 +160,7 @@ function BirdsPage() {
     return (
         <>
             <div id="title">
-                <h1>Birddex</h1>
+                <h1>Birds List</h1>
             </div>
             <button
                 onClick={() => filterSightingsToggle()}

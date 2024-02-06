@@ -69,6 +69,24 @@
     position: absolute centered;
 }
 
+.card-container-selected {
+    background-image: radial-gradient(
+        circle,
+        #dff400,
+        #dbec06,
+        #d7e30c,
+        #d3db11,
+        #ced315,
+        #c3c614,
+        #b7b912,
+        #acac11,
+        #97970b,
+        #838306,
+        #6f6f02,
+        #5c5c00
+    );
+}
+
 .card {
     background-color: #000;
     border-radius: 0.3125rem;
@@ -157,27 +175,51 @@
 }
 
 .showButton {
-    background-image: linear-gradient(
-        to right bottom,
-        #3b6b57,
-        #3b7d62,
-        #3b906d,
-        #39a378,
-        #36b782,
-        #36b782,
-        #36b782,
-        #36b782,
-        #39a378,
-        #3b906d,
-        #3b7d62,
-        #3b6b57
+    background-image: radial-gradient(
+        circle,
+        rgba(218, 218, 218, 1),
+        rgba(225, 225, 225, 1),
+        rgba(232, 232, 232, 1),
+        rgba(239, 239, 239, 1),
+        rgba(246, 246, 246, 1),
+        rgba(235, 235, 235, 1),
+        rgba(223, 223, 223, 1),
+        rgba(212, 212, 212, 1),
+        rgba(180, 180, 180, 1),
+        rgba(150, 150, 150, 1),
+        rgba(120, 120, 120, 1),
+        rgba(92, 92, 92, 1)
     );
     border-radius: 6.25rem;
     border-width: 0;
     font-size: 0.75rem;
     margin-left: 0.5rem;
     margin-right: 0.5rem;
-    color: white;
+    color: black;
+}
+
+.showDeadButton {
+    background-image: radial-gradient(
+        circle,
+        rgba(218, 218, 218, 1),
+        rgba(225, 225, 225, 1),
+        rgba(232, 232, 232, 1),
+        rgba(239, 239, 239, 1),
+        rgba(246, 246, 246, 1),
+        rgba(235, 235, 235, 1),
+        rgba(223, 223, 223, 1),
+        rgba(212, 212, 212, 1),
+        rgba(180, 180, 180, 1),
+        rgba(150, 150, 150, 1),
+        rgba(120, 120, 120, 1),
+        rgba(92, 92, 92, 1)
+    );
+    border-radius: 6.25rem;
+    border-width: 0;
+    font-size: 0.75rem;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+    color: black;
 }
 
 .showButton:hover {
@@ -199,10 +241,39 @@
 }
 
 .showButtonHasSighting {
-    color: tan;
+    background-image: linear-gradient(
+        to right bottom,
+        #3b6b57,
+        #3b7d62,
+        #3b906d,
+        #39a378,
+        #36b782,
+        #36b782,
+        #36b782,
+        #36b782,
+        #39a378,
+        #3b906d,
+        #3b7d62,
+        #3b6b57
+    );
+    color: white
 }
 .showButtonHasSighting:focus {
-    color: tan;
+    background-image: linear-gradient(
+        to right bottom,
+        #3b6b57,
+        #3b7d62,
+        #3b906d,
+        #39a378,
+        #36b782,
+        #36b782,
+        #36b782,
+        #36b782,
+        #39a378,
+        #3b906d,
+        #3b7d62,
+        #3b6b57
+    );
 }
 .showButtonHasSighting:hover {
     color: tan;

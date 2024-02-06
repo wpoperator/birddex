@@ -31,12 +31,10 @@ function Accordion(props) {
         sightingInfoUpdate ? setSightingInfoUpdate(false) : 0
         sightingInfoDelete ? setSightingInfoDelete(false) : 0
     }
-    console.log(props)
     return (
         <>
             <div className="accordion" id="accordion">
                 {props.info.map((sighting) => {
-                    // console.log('sighting :>> ', sighting)
                     return (
                         <div className="accordion-item" key={sighting.id}>
                             <h2 className="accordion-header">

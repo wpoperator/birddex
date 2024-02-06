@@ -5,7 +5,6 @@ import { setSelectedInitialState } from '../selectedCard/selectedCardSlice'
 
 function getWindowDimensions() {
     const { innerWidth: width, innerHeight: height } = window
-    //   console.log(width);
     if (width > 1400) {
         return 4
     } else if (width > 992) {
