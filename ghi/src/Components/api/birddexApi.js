@@ -24,6 +24,13 @@ export const birdsApi = createApi({
             }),
             providesTags: ['User'],
         }),
+        getObservations: builder.query({
+            query: () => ({
+                url: `/ebirds/nearby`,
+                credentials: 'include',
+            }),
+            providesTags: ['Observations'],
+        }),
         login: builder.mutation({
             query: (info) => {
                 let formData = new FormData()
@@ -91,4 +98,5 @@ export const {
     useSignupMutation,
     useAddSightingMutation,
     useLazyGetSightingsQuery,
+    useGetObservationsQuery,
 } = birdsApi

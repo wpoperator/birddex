@@ -4,6 +4,7 @@ import RBCarousel from '../Components/RBCarousel'
 import {
     useGetTokenQuery,
     useLazyGetSightingsQuery,
+    useGetObservationsQuery,
 } from '../Components/api/birddexApi'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -23,6 +24,8 @@ function Dashboard() {
         fetchSightings,
         { data: sightings, error: sightingsError, isLoading: sightingsLoading },
     ] = useLazyGetSightingsQuery()
+
+    const { data: observations } = useGetObservationsQuery()
 
     // if the user is logged in and validated, fetch their sightings,
     // if error, set the error message
@@ -85,7 +88,7 @@ function Dashboard() {
                         </div>
                         <div className="col">
                             <h3 className="py-2">Nearby Observations</h3>
-                            <RBCarousel info={birds} />
+                            <RBCarousel info={observations} />
                         </div>
                     </div>
                     <div className="pb-3">

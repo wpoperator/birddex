@@ -1,6 +1,7 @@
 import Carousel from 'react-bootstrap/Carousel'
 
 function RBCarousel(props) {
+    console.table(props)
     return (
         <Carousel>
             {props.info.map((bird, index) => (
