@@ -42,7 +42,7 @@ export const birdsApi = createApi({
 
                 return {
                     url: '/token',
-                    method: 'post',
+                    method: 'POST',
                     body: formData,
                     credentials: 'include',
                 }
@@ -61,7 +61,7 @@ export const birdsApi = createApi({
             query: (info) => {
                 return {
                     url: '/api/users',
-                    method: 'post',
+                    method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                     },
@@ -77,7 +77,7 @@ export const birdsApi = createApi({
             query: ({ userId, info }) => {
                 return {
                     url: `/api/users/${userId}/sightings/`,
-                    method: 'post',
+                    method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                     },
@@ -88,6 +88,32 @@ export const birdsApi = createApi({
             invalidatesTags: (result) => {
                 return (result && ['Sightings']) || []
             },
+        }),
+        updateSighting: builder.mutation({
+            query: ({ userId, sightingId, info }) => {
+                return {
+                    url: `/api/users/${userId}/sightings/${sightingId}`,
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(info),
+                    credentials: 'include',
+                }
+            },
+            invalidatesTags: (result) => {
+                return (result && ['Sightings']) || []
+            },
+        }),
+        deleteSighting: builder.mutation({
+            query: ({ userId, sightingId }) => {
+                return {
+                    url: `/api/users/${userId}/sightings/${sightingId}`,
+                    method: 'DELETE',
+                    credentials: 'include',
+                }
+            },
+            invalidatesTags: ['Sightings'],
         }),
     }),
 })
@@ -100,6 +126,8 @@ export const {
     useGetTokenQuery,
     useSignupMutation,
     useAddSightingMutation,
+    useUpdateSightingMutation,
+    useDeleteSightingMutation,
     useLazyGetSightingsQuery,
     useLazyGetObservationsQuery,
 } = birdsApi

@@ -1,7 +1,6 @@
 import Carousel from 'react-bootstrap/Carousel'
 
 function RBCarousel(props) {
-    console.table(props)
     return (
         <Carousel>
             {props.info.map((bird, index) => (
@@ -22,9 +21,16 @@ function RBCarousel(props) {
                             style={{ backgroundColor: 'rgba(0, 0, 0, 0.3)' }}
                         ></div>
                         <Carousel.Caption className="position-absolute bottom-0 start-0 end-0 pb-5 text-white text-center">
-                            <h2>{bird.common_name}</h2>
+                            <h2>
+                                {bird.common_name
+                                    ? bird.common_name
+                                    : bird.bird.common_name}
+                            </h2>
                             <p>
-                                <u>Scientific Name:</u> {bird.sci_name}
+                                <u>Scientific Name:</u>{' '}
+                                {bird.sci_name
+                                    ? bird.sci_name
+                                    : bird.bird.sci_name}
                             </p>
                             <p>
                                 <u>Location:</u> {bird.location}

@@ -1,19 +1,33 @@
 import { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import {
-    useAddSightingMutation,
     useGetTokenQuery,
+    useAddSightingMutation,
+    useUpdateSightingMutation,
+    useDeleteSightingMutation,
 } from '../Components/api/birddexApi.js'
+import { setListInitialState } from '../Components/listPosition/listPositionSlice'
+import { setSelectedInitialState } from '../Components/selectedCard/selectedCardSlice'
 
-function SightingForm(birdInfo) {
+function SightingForm({
+    action = '',
+    sightingInfo = '',
+    birdInfo = '',
+    toggle,
+}) {
     const { data: user } = useGetTokenQuery()
 
     const [addSighting] = useAddSightingMutation()
+    const [updateSighting] = useUpdateSightingMutation()
+    const [deleteSighting] = useDeleteSightingMutation()
 
     const [formData, setFormData] = useState({
-        date: '',
-        location: '',
-        image: birdInfo.birdInfo.image,
+        date: sightingInfo.date || '',
+        location: sightingInfo.location || '',
+        image: sightingInfo.image || birdInfo.image,
     })
+
+    const dispatch = useDispatch()
 
     const formatDate = (date) => {
         const isoString = new Date(date).toISOString()
@@ -22,19 +36,43 @@ function SightingForm(birdInfo) {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        addSighting({
-            userId: user.user.id,
-            info: {
-                bird_id: birdInfo.birdInfo.id,
-                date: formatDate(formData.date),
-                location: formData.location,
-                image: formData.image,
-            },
-        })
-        birdInfo.toggle()
+        switch (action) {
+            case 'create':
+                addSighting({
+                    userId: user.user.id,
+                    info: {
+                        bird_id: birdInfo.id,
+                        date: formatDate(formData.date),
+                        location: formData.location,
+                        image: formData.image,
+                    },
+                })
+                break
+            case 'update':
+                updateSighting({
+                    userId: user.user.id,
+                    sightingId: sightingInfo.id,
+                    info: {
+                        bird_id: birdInfo.id,
+                        date: formatDate(formData.date),
+                        location: formData.location,
+                        image: formData.image,
+                    },
+                })
+                break
+            case 'delete':
+                deleteSighting({
+                    userId: user.user.id,
+                    sightingId: sightingInfo.id,
+                })
+                break
+        }
+        toggle()
+
+        // dispatch(setListInitialState())
+        // dispatch(setSelectedInitialState())
     }
 
-    // update form data
     const handleChange = (e) => {
         const value = e.target.value
         const inputName = e.target.name
@@ -43,7 +81,6 @@ function SightingForm(birdInfo) {
             [inputName]: value,
         })
     }
-
     return (
         <div className="row">
             <div className="offset-1 col-10">
@@ -59,6 +96,7 @@ function SightingForm(birdInfo) {
                                 name="date"
                                 id="date"
                                 className="form-control"
+                                readOnly={action === 'delete'}
                             />
                             <label htmlFor="date">Date</label>
                         </div>
@@ -72,6 +110,7 @@ function SightingForm(birdInfo) {
                                 name="location"
                                 id="location"
                                 className="form-control"
+                                readOnly={action === 'delete'}
                             />
                             <label htmlFor="location">Location</label>
                         </div>
@@ -85,12 +124,17 @@ function SightingForm(birdInfo) {
                                 name="image"
                                 id="image"
                                 className="form-control"
+                                readOnly={action === 'delete'}
                             />
                             <label htmlFor="image">Image</label>
                         </div>
                         <div className="d-grid gap-2 col-12 mx-auto">
                             <button className="btn btn-success">
-                                <b>+ Sighting</b>
+                                <b>
+                                    {action.charAt(0).toUpperCase() +
+                                        action.slice(1)}{' '}
+                                    Sighting
+                                </b>
                             </button>
                         </div>
                     </form>

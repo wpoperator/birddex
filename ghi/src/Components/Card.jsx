@@ -17,6 +17,7 @@ function Card(props) {
 
     const showSightings = (e) => {
         e.preventDefault()
+        // console.log('props :>> ', props)
         if (selectedCard.id !== props.info.id) {
             dispatch(setSelectedCard(props.info.id))
         } else {
@@ -91,7 +92,7 @@ function Card(props) {
                                     type="button"
                                     className={
                                         props.sighting && props.sighting.length
-                                            ? 'showButtonSelected showButton'
+                                            ? 'showButtonHasSighting showButton'
                                             : 'showButton'
                                     }
                                     onClick={showSightings}
@@ -117,7 +118,11 @@ function Card(props) {
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    <SightingForm birdInfo={props.info} toggle={toggle} />
+                    <SightingForm
+                        action="create"
+                        birdInfo={props.info}
+                        toggle={toggle}
+                    />
                 </Modal.Body>
             </Modal>
         </>
