@@ -53,7 +53,7 @@ function Dashboard() {
             {!userLoading && user !== null ? (
                 <>
                     <div id="title">
-                        <h1 className="py-3">Birddex</h1>
+                        <h1 className="py-3">Welcome {user.user.first_name}</h1>
                     </div>
                     <div className="row justify-content-center">
                         <div className="col text-center">
