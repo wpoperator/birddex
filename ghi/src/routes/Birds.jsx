@@ -114,30 +114,34 @@ function BirdsPage() {
     }
 
     // builds the rows of cards
-    const rowBuilder = (birds, i, row) => {
+    const rowBuilder = (birds, cardIndex, row) => {
         const newRow = []
+        // create a card box for each place in the row,
+        // and exit when the row length = rowModulus
         do {
-            if (i < birds.length) {
+            // if there are more birds, create a card, else add an empty box
+            if (cardIndex < birds.length) {
                 newRow.push(
                     <Card
-                        key={birds[i].id}
+                        key={birds[cardIndex].id}
                         rowNum={row}
-                        info={birds[i]}
+                        info={birds[cardIndex]}
                     />
                 )
             } else {
                 newRow.push(
                     <div
-                        key={row + '' + i}
+                        key={row + '' + cardIndex}
                         className="mx-auto my-2"
                         style={{ width: '17.5rem', height: '20.625rem' }}
                     ></div>
                 )
             }
-            i++
-        } while (i % rowModulus !== 0)
+            cardIndex++
+        } while (cardIndex % rowModulus !== 0)
+
         return [
-            i,
+            cardIndex,
             <div className="container" key={'row' + row}>
                 <div className="row">{newRow}</div>
                 <div>
@@ -156,6 +160,8 @@ function BirdsPage() {
     let rows = []
     let cardIndex = 0
 
+    // while there are cards in the filteredList,
+    // create rows of cards && lists
     while (cardIndex <= filteredBirds.length) {
         const [endOfRow, jsx] = rowBuilder(filteredBirds, cardIndex, row)
         rows.push(jsx)
@@ -163,6 +169,7 @@ function BirdsPage() {
 
         row++
     }
+    
     return (
         <>
             <div id="title">

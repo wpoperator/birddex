@@ -3,29 +3,36 @@ import { Modal } from 'react-bootstrap'
 import Button from 'react-bootstrap/Button'
 import { useGetTokenQuery } from './api/birddexApi'
 import { useSelector, useDispatch } from 'react-redux'
-
 import { setSelectedCard } from './selectedCard/selectedCardSlice'
 import { setListPosition, setListItems } from './listPosition/listPositionSlice'
 import SightingForm from './SightingForm'
 import '../styles/Dashboard.css'
 
+
 function Card(props) {
+    // get the user token
     const {
         data: token,
         isLoading: tokenLoading,
     } = useGetTokenQuery()
+    // visibility state of the add sighting modal
     const [addSighting, setAddSighting] = useState(false)
+    // the currently selected card state
     const selectedCard = useSelector((state) => state.selectedCard.value)
+    // the current list state
     const listSet = useSelector((state) => state.listPosition.value)
     const dispatch = useDispatch()
 
-    const showSightings = (e) => {
-        e.preventDefault()
+    // populate and place the list of sightings for the selected bird
+    const showSightings = () => {
+        // set or unset selected card status
         if (selectedCard.id !== props.info.id) {
             dispatch(setSelectedCard(props.info.id))
         } else {
             dispatch(setSelectedCard(-1))
         }
+
+        // set or unset list position and content
         if (listSet.row !== props.rowNum) {
             dispatch(setListPosition(props.rowNum))
             dispatch(
@@ -56,6 +63,7 @@ function Card(props) {
         }
     }
 
+    // toggle the add sighting modal
     const toggle = () => {
         setAddSighting(!addSighting)
     }
