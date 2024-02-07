@@ -12,10 +12,18 @@ function BirdsListAccordion(props) {
         sightingInfoUpdate ? setSightingInfoUpdate(false) : 0
         sightingInfoDelete ? setSightingInfoDelete(false) : 0
     }
+
+    const sortByDate = (sightings) =>
+        sightings.sort(({ date: a }, { date: b }) =>
+            a < b ? 1 : a > b ? -1 : 0
+        )
+
+    const sortedSightings = sortByDate([...props.info.sightings])
+
     return (
         <>
             <div className="accordion" id="accordion">
-                {props.info.sightings.map((sighting) => {
+                {sortedSightings.map((sighting) => {
                     return (
                         <div className="accordion-item" key={sighting.id}>
                             <h2 className="accordion-header">
@@ -27,8 +35,7 @@ function BirdsListAccordion(props) {
                                     aria-expanded="true"
                                     aria-controls={'item' + sighting.id}
                                 >
-                                    {sighting.id}: {bird.common_name},{' '}
-                                    {sighting.date}
+                                    {sighting.date}, {sighting.location}
                                 </button>
                             </h2>
                             <div
@@ -106,10 +113,7 @@ function BirdsListAccordion(props) {
             >
                 <Modal.Header closeButton>
                     <Modal.Title id="example-modal-sizes-title-sm">
-                        Update{' '}
-                        {sightingInfoUpdate.bird &&
-                            (sightingInfoUpdate.bird.common_name || '')}{' '}
-                        sighting
+                        Update {bird && (bird.common_name || '')} sighting
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
@@ -131,17 +135,14 @@ function BirdsListAccordion(props) {
             >
                 <Modal.Header closeButton>
                     <Modal.Title id="example-modal-sizes-title-sm">
-                        Delete{' '}
-                        {sightingInfoDelete.bird &&
-                            (sightingInfoDelete.bird.common_name || '')}{' '}
-                        sighting
+                        Delete {bird && (bird.common_name || '')} sighting
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                     <SightingForm
                         action="delete"
                         sightingInfo={sightingInfoDelete}
-                        birdInfo={sightingInfoDelete.bird}
+                        birdInfo={bird}
                         toggle={toggleSighting}
                     />
                 </Modal.Body>

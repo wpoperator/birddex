@@ -1,29 +1,9 @@
 import { useState } from 'react'
 import { Modal } from 'react-bootstrap'
-// import Button from 'react-bootstrap/Button'
 
 import SightingForm from './SightingForm'
 
 function Accordion(props) {
-    // let sightings
-    // if (typeof props.info === 'undefined') {
-    //     sightings = [
-    //         {
-    //             id: 0,
-    //             bird: {
-    //                 common_name: 'No Sightings',
-    //                 image: 'https://images.unsplash.com/photo-1643650997626-0124dbb98261',
-    //             },
-    //             date: '',
-    //             location: '',
-    //             lat: '',
-    //             lng: '',
-    //         },
-    //     ]
-    // } else {
-    //     sightings = props.info
-
-    // }
     const [sightingInfoUpdate, setSightingInfoUpdate] = useState(false)
     const [sightingInfoDelete, setSightingInfoDelete] = useState(false)
 
@@ -31,10 +11,18 @@ function Accordion(props) {
         sightingInfoUpdate ? setSightingInfoUpdate(false) : 0
         sightingInfoDelete ? setSightingInfoDelete(false) : 0
     }
+
+    const sortByDate = (sightings) =>
+        sightings.sort(({ date: a }, { date: b }) =>
+            a < b ? 1 : a > b ? -1 : 0
+        )
+
+    const sortedSightings = sortByDate([...props.info])
+
     return (
         <>
             <div className="accordion" id="accordion">
-                {props.info.map((sighting) => {
+                {sortedSightings.map((sighting) => {
                     return (
                         <div className="accordion-item" key={sighting.id}>
                             <h2 className="accordion-header">
@@ -46,8 +34,7 @@ function Accordion(props) {
                                     aria-expanded="true"
                                     aria-controls={'item' + sighting.id}
                                 >
-                                    {sighting.id}: {sighting.bird.common_name},{' '}
-                                    {sighting.date}
+                                    {sighting.date}, {sighting.bird.common_name}
                                 </button>
                             </h2>
                             <div
@@ -89,22 +76,22 @@ function Accordion(props) {
                                             </li>
                                         </ul>
                                     </div>
-                                    <div className="col --bs-body-bg py-2">
+                                    <div className="col --bs-body-bg">
                                         <button
                                             type="button"
+                                            className="btb px-1 py-1 rounded btn-primary"
                                             onClick={() =>
                                                 setSightingInfoUpdate(sighting)
                                             }
-                                            className="btb px-1 py-1 rounded btn-primary"
                                         >
                                             Update Sighting
                                         </button>
                                         <button
                                             type="button"
+                                            className="btb btn-danger rounded px-1 py-1 mx-2"
                                             onClick={() =>
                                                 setSightingInfoDelete(sighting)
                                             }
-                                            className="btb btn-danger rounded px-1 py-1 mx-2"
                                         >
                                             Delete Sighting
                                         </button>
