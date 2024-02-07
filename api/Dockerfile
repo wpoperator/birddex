@@ -17,7 +17,7 @@ COPY authenticator.py authenticator.py
 COPY main.py main.py
 COPY models.py models.py
 COPY requirements.txt requirements.txt
-COPY seeder.py
+COPY seeder.py seeder.py
 
 # Copy all of the subdirectories in your service's directory
 # Modify these instructions to do that
