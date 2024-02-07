@@ -26,8 +26,8 @@ export const SignUpContainer = styled.div`
     ${(props) =>
         props.$signin !== true
             ? `transform: translateX(100%);
-    opacity: 1;
-    z-index: 5;
+        opacity: 1;
+        z-index: 5;
   `
             : null}
 `

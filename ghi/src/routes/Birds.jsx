@@ -76,8 +76,8 @@ function BirdsPage() {
     const [filterSearch, setFilterSearch] = useState('')
 
     // Check for fetching errors
-    useEffect(()=> {
-        if(!birdsLoading && birdsError) {
+    useEffect(() => {
+        if (!birdsLoading && birdsError) {
             setErr(birdsError)
         }
     }, [setErr, birdsError, birdsLoading])
@@ -169,7 +169,7 @@ function BirdsPage() {
 
         row++
     }
-    
+
     return (
         <>
             <div id="title">
@@ -178,10 +178,12 @@ function BirdsPage() {
             <button
                 onClick={() => filterSightingsToggle()}
                 className={
-                    filterSightings ? 'btn btn-primary' : 'btn btn-secondary'
+                    filterSightings
+                        ? 'btn btn-primary px-2 py-2 me-2'
+                        : 'btn btn-success px-2 py-2 me-2'
                 }
             >
-                With Sightings
+                Filter Sightings
             </button>
             <input
                 type="text"
