@@ -77,6 +77,7 @@ def test_sightings_detail():
                 "conservation_status": "Low Concern",
                 "image": "https://images.unsplash.com/"
                 "photo-1502202758319-377d4fe4b6fa",
+                "sightings": None,
             },
         }
     ]

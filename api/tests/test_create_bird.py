@@ -28,6 +28,7 @@ def test_create_bird():
         "sci_name": "Dendrocygna autumnalis",
         "conservation_status": "Low Concern",
         "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
+        "sightings": None,
     }
 
     # Act
