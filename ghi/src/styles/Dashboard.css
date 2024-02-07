@@ -72,18 +72,18 @@
 .card-container-selected {
     background-image: radial-gradient(
         circle,
-        #dff400,
-        #dbec06,
-        #d7e30c,
-        #d3db11,
-        #ced315,
-        #c3c614,
-        #b7b912,
-        #acac11,
-        #97970b,
-        #838306,
-        #6f6f02,
-        #5c5c00
+        #ffffff,
+        #fffdff,
+        #fffafa,
+        #fff8f1,
+        #fff9ea,
+        #fffadb,
+        #fffccc,
+        #fdfebe,
+        #feffa2,
+        #feff84,
+        #ffff63,
+        #ffff39
     );
 }
 
@@ -274,7 +274,7 @@
         #3b7d62,
         #3b6b57
     );
-    color: white
+    color: white;
 }
 
 .showButtonHasSighting:focus {
