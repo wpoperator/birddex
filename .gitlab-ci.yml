@@ -15,9 +15,21 @@ tests:
         - pip install flake8
         - flake8 api
         # Run unit tests
-        # - cd api
-        # - pip install -r requirements.txt
-        # - python -m pytest
+        - cd api
+        - pip install -r requirements.txt
+        - python -m pytest
+    variables:
+        SIGNING_KEY: AFAFEESFSEF
+#      CORS_HOST: ${CORS_HOST}
+#      DATABASE_URL: ${DATABASE_URL}
+#      WAIT_HOSTS: db:5432
+#      PORT: 8000
+#      WAIT_BEFORE: 5
+#      WAIT_TIMEOUT: 60
+#      NUTHATCH_API_KEY: ${NUTHATCH_API_KEY}
+#      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+#      EBIRDS_API_KEY: ${EBIRDS_API_KEY}
+
 # # Build API Image:
 # # This job builds the API docker image and pushes it to the GitLab docker registry
 # # When this job finishes you will need to use the glv-cloud-cli reset command
@@ -50,7 +62,6 @@ tests:
 #     # You need to substitute in your real values for
 #     # GROUP_NAME, PROJECT_NAME, & WEBSERVICE_NAME below.
 #     # Don't forget to also replace PROJECT NAME in the npm run build line as well
-#     VITE_API_HOST: https://DEPLOYED_API_SERVICE.mod3projects.com
 #   script:
 #     - cd ghi
 #     - npm install
