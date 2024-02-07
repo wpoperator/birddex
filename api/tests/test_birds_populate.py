@@ -6,7 +6,7 @@ client = TestClient(app)
 
 
 class FakeNuthatch:
-    def get_birds(page_number: int):
+    def get_birds(self, page_number: int):
         return [
             {
                 "common_name": "Golduck",
@@ -26,8 +26,11 @@ class FakeNuthatch:
             },
         ]
 
+    def populate_table(self, page_num: int = None) -> bool:
+        return True
 
-def populate_fake_table(self, page_number: int = 1) -> bool:
+
+def populate_fake_table(page_number: int = 1) -> bool:
     birds = FakeNuthatch.populate_table(page_number)
     return birds
 
@@ -38,7 +41,7 @@ def fake_get_birds(page_number: int):
 
 def test_populate_table():
     # Arrange
-    app.dependency_overrides[BirdsRepo.populate_table] = fake_get_birds
+    app.dependency_overrides[BirdsRepo] = FakeNuthatch
 
     # Act
     response = client.get("/api/birds/populate")
