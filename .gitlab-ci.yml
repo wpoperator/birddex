@@ -20,8 +20,8 @@ tests:
         - python -m pytest
     variables:
         SIGNING_KEY: AFAFEESFSEF
+        DATABASE_URL: http://laisefij.com
 #      CORS_HOST: ${CORS_HOST}
-#      DATABASE_URL: ${DATABASE_URL}
 #      WAIT_HOSTS: db:5432
 #      PORT: 8000
 #      WAIT_BEFORE: 5
