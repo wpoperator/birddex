@@ -1,9 +1,21 @@
+import { useGetBirdsQuery } from '../Components/api/birddexApi'
 import Carousel from 'react-bootstrap/Carousel'
 
 function RBCarousel(props) {
+    const {
+        data: birds,
+        error: birdsError,
+        isLoading: birdsLoading,
+    } = useGetBirdsQuery()
+
+    const birdsCarousel = !(props.info.length > 0)
+        ? !birdsLoading
+            ? birds.slice(0, 3)
+            : []
+        : props.info
     return (
         <Carousel>
-            {props.info.map((bird, index) => (
+            {birdsCarousel.map((bird, index) => (
                 <Carousel.Item key={index} interval={5000}>
                     <div
                         className="overlay-container"
@@ -32,9 +44,13 @@ function RBCarousel(props) {
                                     ? bird.sci_name
                                     : bird.bird.sci_name}
                             </p>
-                            <p>
-                                <u>Location:</u> {bird.location}
-                            </p>
+                            {bird.location ? (
+                                <p>
+                                    <u>Location:</u> {bird.location}
+                                </p>
+                            ) : (
+                                ''
+                            )}
                         </Carousel.Caption>
                     </div>
                 </Carousel.Item>

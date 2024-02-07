@@ -133,7 +133,14 @@ function Dashboard() {
                             ) : sightingsError ? (
                                 setErr(sightingsError)
                             ) : sightings ? (
-                                <Accordion info={sightings} />
+                                sightings.length > 0 ? (
+                                    <Accordion info={sightings} />
+                                ) : (
+                                    <h4 className="m-3">
+                                        You currently have no sightings. Get out
+                                        there and see some birds!
+                                    </h4>
+                                )
                             ) : null
                         ) : null}
                     </div>
