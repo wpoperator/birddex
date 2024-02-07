@@ -19,8 +19,8 @@ const basename = import.meta.env.VITE_PUBLIC_URL
 if (!API_HOST) {
     throw new Error('VITE_API_HOST is not defined')
 }
-if (!basename) {
-    throw new Error('PUBLIC_URL is not defined')
+if (typeof basename === 'undefined') {
+    throw new Error('VITE_PUBLIC_URL is not defined')
 }
 
 /**
@@ -32,7 +32,7 @@ if (!basename) {
  */
 function App() {
     return (
-        <BrowserRouter>
+        <BrowserRouter basename={basename}>
             <Nav />
             <main className="container">
                 <Routes>
