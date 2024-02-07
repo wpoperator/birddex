@@ -1,10 +1,11 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import process from 'process'
 
 export const birdsApi = createApi({
     reducerPath: 'birddexApi',
     tagTypes: ['Birds', 'Sighting', 'User'],
     baseQuery: fetchBaseQuery({
-        baseUrl: 'http://localhost:8000',
+        baseUrl: `${process.env.API_HOST}`,
     }),
     endpoints: (builder) => ({
         getBirds: builder.query({
