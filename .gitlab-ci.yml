@@ -19,11 +19,11 @@ tests:
         - pip install -r requirements.txt
         - python -m pytest
     variables:
-        SIGNING_KEY: AFAFEESFSEF
+        SIGNING_KEY: doesntmatter
         DATABASE_URL: http://laisefij.com
-        NUTHATCH_API_KEY: asdfasdf
-        GOOGLE_API_KEY: asdfasdf
-        EBIRDS_API_KEY: asdfsadfsdf
+        NUTHATCH_API_KEY: doesntmatter
+        GOOGLE_API_KEY: doesntmatter
+        EBIRDS_API_KEY: doesntmatter
         CORS_HOST: http://afeijasf.com
 
 # Build API Image:
@@ -72,7 +72,8 @@ build-front-end-job:
   artifacts:
     paths:
       - ghi/dist/
-
+  only:
+      - main
 # Deploy the React/JavaScript front-end to GitLab pages
 pages:
   stage: deploy
