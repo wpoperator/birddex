@@ -1,14 +1,18 @@
 import { NavLink } from 'react-router-dom'
 import {useGetTokenQuery, useLogoutMutation} from './api/birddexApi'
 import { useNavigate } from 'react-router-dom'
+import { setSelectedCard } from './selectedCard/selectedCardSlice'
+import { useDispatch } from 'react-redux'
 
 function Nav() {
     const {data: user } = useGetTokenQuery()
     const [logout] = useLogoutMutation()
     const navigate = useNavigate()
+    const dispatch = useDispatch()
 
     const handleLogout = async () => {
         await logout()
+        dispatch(setSelectedCard(-1))
         navigate('/')
     }
 
