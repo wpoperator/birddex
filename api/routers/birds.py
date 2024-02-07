@@ -63,9 +63,7 @@ async def get_bird_by_nametype(
         else:
             birds = repo.get_bird_by_nametype("'1'", "1")
         if user:
-            print(user)
-            sightings = sightingsRepo.get(user['id'], "'1'", "1")
-            print(sightings)
+            sightings = sightingsRepo.get(user["id"], "'1'", "1")
         else:
             sightings = []
         for bird in birds:

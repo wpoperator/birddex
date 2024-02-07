@@ -79,7 +79,7 @@ function BirdsListAccordion(props) {
                                     </div>
                                     <div className="col --bs-body-bg">
                                         <button
-                                            className="btb px-1 py-1 rounded btn-primary"
+                                            className="btn px-1 py-1 rounded btn-primary"
                                             type="button"
                                             onClick={() =>
                                                 setSightingInfoUpdate(sighting)
@@ -88,7 +88,7 @@ function BirdsListAccordion(props) {
                                             Update Sighting
                                         </button>
                                         <button
-                                            className="btb btn-danger rounded px-1 py-1 mx-2"
+                                            className="btn btn-danger rounded px-1 py-1 mx-2"
                                             type="button"
                                             onClick={() =>
                                                 setSightingInfoDelete(sighting)

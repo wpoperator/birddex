@@ -79,7 +79,7 @@ function Accordion(props) {
                                     <div className="col --bs-body-bg">
                                         <button
                                             type="button"
-                                            className="btb px-1 py-1 rounded btn-primary"
+                                            className="btn px-1 py-1 rounded btn-primary"
                                             onClick={() =>
                                                 setSightingInfoUpdate(sighting)
                                             }
@@ -88,7 +88,7 @@ function Accordion(props) {
                                         </button>
                                         <button
                                             type="button"
-                                            className="btb btn-danger rounded px-1 py-1 mx-2"
+                                            className="btn btn-danger rounded px-1 py-1 mx-2"
                                             onClick={() =>
                                                 setSightingInfoDelete(sighting)
                                             }

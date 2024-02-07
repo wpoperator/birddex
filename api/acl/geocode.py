@@ -31,4 +31,4 @@ def get_location(location: str) -> Union[Tuple[float, float], Dict[str, str]]:
         return lat, lng
 
     except (KeyError, IndexError):
-        return 0.0, 0.0
+        return 37, -97

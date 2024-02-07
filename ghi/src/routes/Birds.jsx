@@ -3,9 +3,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import ReactPaginate from 'react-paginate'
 import Card from '../Components/Card'
 import BirdsListAccordion from '../Components/BirdsListAccordion'
-import {
-    useGetBirdsQuery,
-} from '../Components/api/birddexApi'
+import { useGetBirdsQuery } from '../Components/api/birddexApi'
 import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
 import { setListInitialState } from '../Components/listPosition/listPositionSlice'
 import { setSelectedInitialState } from '../Components/selectedCard/selectedCardSlice'
@@ -88,17 +86,18 @@ function BirdsPage() {
     }
 
     // filters the birds list
-    let filteredBirds = birds.filter((bird)=>{
+    let filteredBirds = birds.filter((bird) => {
         let keep = true
         if (filterSightings) keep = keep && bird.sightings.length > 0
-        if (filterSearch) keep = keep &&
-            (bird.common_name
-                .toLowerCase()
-                .includes(filterSearch.toLowerCase()) ||
-            bird.sci_name
-                .toLowerCase()
-                .includes(filterSearch.toLowerCase())
-        )
+        if (filterSearch)
+            keep =
+                keep &&
+                (bird.common_name
+                    .toLowerCase()
+                    .includes(filterSearch.toLowerCase()) ||
+                    bird.sci_name
+                        .toLowerCase()
+                        .includes(filterSearch.toLowerCase()))
         return keep
     })
 
@@ -187,9 +186,11 @@ function BirdsPage() {
             </button>
             <input
                 type="text"
+                id="searchFilter"
                 onChange={filterSearchChange}
                 className="search-bar"
             />
+
             <p>Results: {filteredBirds.length} birds</p>
             {err ? (
                 <div
