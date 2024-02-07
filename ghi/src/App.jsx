@@ -6,7 +6,6 @@ import Nav from './Components/Nav.jsx'
 import Landing from './routes/Landing.jsx'
 import Dashboard from './routes/Dashboard.jsx'
 import Birds from './routes/Birds.jsx'
-import process from 'process'
 //  import "./styles/Card.css"
 
 // All your environment variables in vite are in this object
@@ -15,10 +14,13 @@ console.table(import.meta.env)
 // When using environment variables, you should do a check to see if
 // they are defined or not and throw an appropriate error message
 const API_HOST = import.meta.env.VITE_API_HOST
-const domain = /https:\/\/[^/]+/
-const basename = process.env.PUBLIC_URL.replace(domain, '')
+const basename = import.meta.env.VITE_PUBLIC_URL
+
 if (!API_HOST) {
     throw new Error('VITE_API_HOST is not defined')
+}
+if (!basename) {
+    throw new Error('PUBLIC_URL is not defined')
 }
 
 /**
@@ -30,7 +32,7 @@ if (!API_HOST) {
  */
 function App() {
     return (
-        <BrowserRouter basename={basename}>
+        <BrowserRouter>
             <Nav />
             <main className="container">
                 <Routes>

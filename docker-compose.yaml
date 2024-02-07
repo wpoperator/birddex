@@ -32,8 +32,8 @@ services:
             - "5173:5173"
         environment:
             VITE_API_HOST: ${VITE_API_HOST}
-            PUBLIC_URL: ${PUBLIC_URL}
-            API_HOST: ${API_HOST}
+            VITE_PUBLIC_URL: ${PUBLIC_URL}
+            VITE_BACKEND_HOST: ${API_HOST}
     db:
       image: postgres:14.5-bullseye
       environment:

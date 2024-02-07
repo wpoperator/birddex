@@ -4,7 +4,6 @@ import Carousel from 'react-bootstrap/Carousel'
 function RBCarousel(props) {
     const {
         data: birds,
-        error: birdsError,
         isLoading: birdsLoading,
     } = useGetBirdsQuery()
 

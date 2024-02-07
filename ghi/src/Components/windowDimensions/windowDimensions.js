@@ -4,7 +4,7 @@ import { setListInitialState } from '../listPosition/listPositionSlice'
 import { setSelectedInitialState } from '../selectedCard/selectedCardSlice'
 
 function getWindowDimensions() {
-    const { innerWidth: width, innerHeight: height } = window
+    const { innerWidth: width } = window
     if (width > 1400) {
         return 4
     } else if (width > 992) {
@@ -32,7 +32,10 @@ export default function useWindowDimensions() {
 
         window.addEventListener('resize', handleResize)
         return () => window.removeEventListener('resize', handleResize)
-    }, [getWindowDimensions()])
+    }, [
+        dispatch,
+        setWindowDimensions,
+    ])
 
     return windowDimensions
 }
