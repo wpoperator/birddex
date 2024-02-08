@@ -34,6 +34,27 @@ anything
 
 ***
 
+#### Day 17 - Date: 02/07/2024
+
+##### Tasks/Issues:
+
+Open issues are mine connecting **Birds** page with the new birds GET and Brian's adapting the landing page to mobile screens. We have some polish left to do, but MVP is complete after my merge. Possibly starting CI/CD today?
+
+##### Progress:
+
+Completed my branch and merged. We spent the morning tweaking the accordion lists and working on the mobile screen css. _Brian spent last night and this morning working on the mobile screen css and was getting frustrated. We advised taking a break to work on something else. When couldn't get the route protection working on day 13, I decided to shelve the idea and move on to more important things._
+
+We got the site working just in time to end the day. _Phil noticed that our data was on the server at root instead of at `/birddex`. So we removed the `birddex/` from `npm run build` and from the `VITE_PUBLIC_URL` and it works now._
+
+##### Next Steps:
+
+Stretch goals and fine tuning!
+
+##### Blockers:
+
+Styled-components doesn't play well with @media for some reason.<br>
+[This may be related](https://stackoverflow.com/questions/72602422/how-to-override-styles-with-higher-specificity-styled-components)
+
 #### Day 16 - Date: 02/06/2024
 
 ##### Tasks/Issues:
