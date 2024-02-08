@@ -7,7 +7,7 @@ function Accordion(props) {
     const [sightingInfoUpdate, setSightingInfoUpdate] = useState(false)
     const [sightingInfoDelete, setSightingInfoDelete] = useState(false)
 
-    const toggleSighting = () => {
+    const toggleEditSighting = () => {
         sightingInfoUpdate ? setSightingInfoUpdate(false) : 0
         sightingInfoDelete ? setSightingInfoDelete(false) : 0
     }
@@ -53,7 +53,7 @@ function Accordion(props) {
                                             }
                                             className="card-img-top"
                                             loading="lazy"
-                                            alt="..."
+                                            alt={sighting.bird.common_name}
                                             style={{
                                                 objectFit: 'contain',
                                                 height: '10rem',
@@ -102,10 +102,11 @@ function Accordion(props) {
                     )
                 })}
             </div>
+            {/* Update Modal */}
             <Modal
                 size="md"
                 show={sightingInfoUpdate}
-                onHide={() => toggleSighting()}
+                onHide={() => toggleEditSighting()}
                 backdrop="static"
                 aria-labelledby="contained-modal-title-vcenter"
                 centered
@@ -123,14 +124,15 @@ function Accordion(props) {
                         action="update"
                         sightingInfo={sightingInfoUpdate}
                         birdInfo={sightingInfoUpdate.bird}
-                        toggle={toggleSighting}
+                        toggle={toggleEditSighting}
                     />
                 </Modal.Body>
             </Modal>
+            {/* Delete Modal */}
             <Modal
                 size="md"
                 show={sightingInfoDelete}
-                onHide={() => toggleSighting()}
+                onHide={() => toggleEditSighting()}
                 backdrop="static"
                 aria-labelledby="contained-modal-title-vcenter"
                 centered
@@ -148,7 +150,7 @@ function Accordion(props) {
                         action="delete"
                         sightingInfo={sightingInfoDelete}
                         birdInfo={sightingInfoDelete.bird}
-                        toggle={toggleSighting}
+                        toggle={toggleEditSighting}
                     />
                 </Modal.Body>
             </Modal>

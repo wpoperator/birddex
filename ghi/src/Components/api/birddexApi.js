@@ -120,7 +120,6 @@ export const birdsApi = createApi({
 
 export const {
     useGetBirdsQuery,
-    useGetSightingsQuery,
     useLogoutMutation,
     useLoginMutation,
     useGetTokenQuery,

@@ -15,18 +15,24 @@ def get_obs(
     repo: BirdsRepo,
     lat_lng: Tuple[float, float] | None = None,
 ) -> List[Observation] | ApiError:
+
     headers = {"X-eBirdApiToken": EBIRDS_API_KEY}
+
+    # set url and params depending on inputs
     if lat_lng is None:
         params = {"maxResults": 50}
         url = "https://api.ebird.org/v2/data/obs/US/recent"
     else:
         params = {"lat": lat_lng[0], "lng": lat_lng[1], "maxResults": 100}
         url = "https://api.ebird.org/v2/data/obs/geo/recent"
+
+    # make request and handle response
     try:
         response = requests.get(url, headers=headers, params=params)
         if response.status_code == 200:
             data = json.loads(response.text)
 
+            # get 3 random birds from the response
             obs_list = []
             backup_list = []
             i = len(data)

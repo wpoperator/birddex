@@ -6,11 +6,14 @@ import { setListInitialState } from './listPosition/listPositionSlice'
 import { useDispatch } from 'react-redux'
 
 function Nav() {
-    const { data: user } = useGetTokenQuery()
-    const [logout] = useLogoutMutation()
     const navigate = useNavigate()
     const dispatch = useDispatch()
+    // fetch logged in user
+    const { data: user } = useGetTokenQuery()
+    // logout mutation
+    const [logout] = useLogoutMutation()
 
+    // Logout the current user, reset states, and return to Landing
     const handleLogout = async () => {
         await logout()
         dispatch(setSelectedCard(-1))

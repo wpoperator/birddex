@@ -6557,10 +6557,10 @@ def seed_data():
                     try:
                         for bird in birds["entities"]:
                             if not (
-                                bird.get("status")
-                                and bird.get("images")
-                                and bird.get("name")
-                                and bird.get("sciName")
+                                bird.get("status") and
+                                bird.get("images") and
+                                bird.get("name") and
+                                bird.get("sciName")
                             ):
                                 continue
                             birds_repo.create(

@@ -19,7 +19,7 @@ h1 {
     color: white;
 }
 
-#hero{
+#hero {
     background-image: radial-gradient(
         circle,
         rgb(218, 218, 218),
@@ -40,5 +40,11 @@ h1 {
     position: absolute centered;
     height: 50vh;
     margin-bottom: 3rem;
+}
 
+@media only screen and (max-width: 600px) {
+    #hero {
+        object-fit: cover;
+        width: 100%;
+    }
 }

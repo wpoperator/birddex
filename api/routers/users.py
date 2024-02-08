@@ -17,7 +17,6 @@ from models import (
     HttpError,
     UserIn,
     UserOut,
-    DuplicateUserError,
 )
 
 router = APIRouter()
@@ -33,14 +32,21 @@ async def create_account(
     hash_password = authenticator.hash_password(info.password)
     try:
         user = repo.create(info, hash_password)
-    except DuplicateUserError:
+    except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Cannot create an User with those credentials",
+            detail="Cannot create an User with those credentials. "
+            "Exception: " + str(e),
         )
-    form = UserForm(username=info.email, password=info.password)
-    token = await authenticator.login(response, request, form, repo)
-    return UserToken(user=user, **token.dict())
+    try:
+        form = UserForm(username=info.email, password=info.password)
+        token = await authenticator.login(response, request, form, repo)
+        return UserToken(user=user, **token.dict())
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal error: " + str(e),
+        )
 
 
 @router.get("/token", response_model=UserToken | None)

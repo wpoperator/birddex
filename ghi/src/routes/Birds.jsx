@@ -23,6 +23,7 @@ function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
     const handlePageChange = (event) => {
         const newOffset = (event.selected * rowsPerPage) % rows.length
         setRowOffset(newOffset)
+        // Close the list and unselect cards
         dispatch(setListInitialState())
         dispatch(setSelectedInitialState())
         setCurrentPage(event.selected)

@@ -31,4 +31,5 @@ def get_location(location: str) -> Union[Tuple[float, float], Dict[str, str]]:
         return lat, lng
 
     except (KeyError, IndexError):
+        # middle of the US if no location found
         return 37, -97
