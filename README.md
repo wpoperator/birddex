@@ -43,18 +43,39 @@
 
 [Top](#index)
 
-**Make sure you have Docker, Git, and Node.js 18.2 or above**
+To use the live app, simply visit:
+https://canarydevs.gitlab.io/birddex
+
+If you would like to run your own local instance, follow these steps:
+
+(Make sure you have Docker, Git, and Node.js 18.2 or above)
 
 <!-- TODO: Incomplete -->
 
-1. Fork this repository
-2. Clone the forked repository onto your local computer:
+1. Visit our Gitlab and fork the repository:
+```https://gitlab.com/canarydevs/birddex```
 
+2. Clone the forked repository onto your local computer.
+
+3. Create a file named `.env` in the root directory and add the following lines:
 ```
-git clone https://gitlab.com/canarydevs/birddex.git
+PSQL_PASSWORD=postgresql
+PSQL_USER=postgresql
+PSQL_DB=postgresql
+DATABASE_URL=postgresql://postgresql:postgresql@db/postgresql
+SIGNIN_KEY={Insert a random string here}
+VITE_API_HOST=localhost
+CORS_HOST=http://localhost:5173
+GOOGLE_API_KEY={API key goes here}
+NUTHATCH_API_KEY={API key goes here}
+EBIRDS_API_KEY={API key goes here}
+PUBLIC_URL=''
+API_HOST=http://localhost:8000
 ```
 
-3. Build and run the project using Docker with these commands:
+4. Edit the file .gitlab-ci.yml and comment out all lines from `build-api-image:` to the end of the file. These lines are used for live deployment.
+
+5. Build and run the project using Docker with these commands:
 
 ```
 docker volume create birddex-db
@@ -77,7 +98,7 @@ docker-compose up
 
 ### Description
 
-This bird watching app comprises three main pages:
+This bird watching app is comprised of three main pages:
 
 The landing page serves as a gateway for users to sign up or sign in. When signing up, a user must specify an email address, which will be used as their user name.
 
@@ -266,7 +287,7 @@ email=string&password=string
 ```
 
 #### User Actions Diagram:
-![Birddex Users Diagram](docs/birddex-user-diagram.png)
+![Birddex Users Diagram](docs/User-Diagram.png)
 
 ##### Check User Status:
 ###### Example Request:
