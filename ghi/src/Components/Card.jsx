@@ -84,7 +84,7 @@ function Card(props) {
                                 src={props.info.image}
                                 className="card-img-top"
                                 loading="lazy"
-                                alt="..."
+                                alt={props.info.common_name}
                                 style={{
                                     objectFit: 'cover',
                                     objectPosition: '50% 25%',

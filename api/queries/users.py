@@ -30,8 +30,7 @@ class UsersRepo:
                     )
                     return user
         except Exception as e:
-            print(e)
-            return {"message": "error"}
+            return {"message": "error " + e}
 
     def create(self, info: UserIn, hash_password: str) -> UserOutWithPassword:
         address = get_location(info.location)
@@ -68,5 +67,4 @@ class UsersRepo:
                         lng=address[1],
                     )
         except Exception as e:
-            print(e)
-            return {"message": "error"}
+            return {"message": "error " + e}

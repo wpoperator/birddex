@@ -1,12 +1,9 @@
-// This makes VSCode check types as if you are using TypeScript
-//@ts-check
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './styles/App.css'
 import Nav from './Components/Nav.jsx'
 import Landing from './routes/Landing.jsx'
 import Dashboard from './routes/Dashboard.jsx'
 import Birds from './routes/Birds.jsx'
-//  import "./styles/Card.css"
 
 // All your environment variables in vite are in this object
 console.table(import.meta.env)

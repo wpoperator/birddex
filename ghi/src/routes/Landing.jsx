@@ -186,7 +186,7 @@ function Landing() {
                                     our growing community.
                                 </Components.Paragraph>
                                 <Components.GhostButton onClick={reset}>
-                                    Sigin Up
+                                    Sign Up
                                 </Components.GhostButton>
                             </Components.RightOverlayPanel>
                         </Components.Overlay>
