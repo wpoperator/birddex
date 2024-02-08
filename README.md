@@ -1,8 +1,6 @@
 <!-- prettier-ignore-start -->
 ***
-# :baby_chick: :bird: :owl:
-# Bird Dex
-# :eagle: :duck: :turkey:
+# :baby_chick: Bird Dex :bird:
 
 ## Team:
 
@@ -20,11 +18,13 @@
   - [Screenshots](#screenshots)
   - [Project Diagram](#project-diagram)
   - [Entity Relationship Diagram](#entity-relationship-diagram)
+- [Definition of Terms](#definition-of-terms)
 - [Database Schemas](#database-schemas)
 - [Local API Descriptions](#local-api-descriptions)
   - [User Actions](#user-actions)
   - [Birds Actions](#birds-actions)
   - [Sightings Actions](#sightings-actions)
+  - [Observations](#observations-ebirds)
 - [Third-Party API's](#third-party-apis)
   - [eBirds](#ebirds)
   - [Nuthatch](#nuthatch)
@@ -140,17 +140,21 @@ The app aims to enhance your bird watching experience by efficiently organizing 
 
 ### Definition of Terms
 
-#### User
+#### Users
 
 Stored as a record in the `users` table. User is expected to use their email address as their login name, which has a Unique constraint to prevent duplicate usernames. First name, last name and location are recorded on user sign up. Geocoding is performed on user creation to record latitude and longitude for the user for the "Nearby Sightings" feature utilizing the eBirds API.
 
-#### Bird
+#### Birds
 
 Each bird is a record in the `birds` table, pulled via a poller from the Nuthatch API. Each record includes: common name, scientific name, an unsplash image url, and conservation status.
 
-#### Sighting
+#### Sightings
 
 A sighting is a recorded observation of a bird, with details such as date, location, bird type, and (optionally) a user-submitted image of their sighting. A user may have many sightings, and a bird may have many sightings.
+
+#### Observations
+
+Recent observation data is pulled in real time from the eBirds API to be displayed on the landing page carousels. If a logged in user has provided their location, then eBirds observations within a 50km radius will be displayed. Otherwise, the most recent observations available from eBirds will be used.
 
 ***
 
@@ -588,7 +592,7 @@ true
 ```
 ***
 
-### eBirds
+### Observations (eBirds)
 
 | Action         | Method | URL              |
 | -------------- | :----: | ---------------- |
@@ -748,7 +752,7 @@ Queried on a poller to build local ```Birds``` table.  Used to provide bird info
 
 The function `get_birds(pageNum=1, pageSize=100)` can be called from the module `acl.nuthatch` and takes optional arguments for page number, and page size. It returns a list of BirdIn objects.
 
-The poller.py polls bird data from the nuthatch api every 60 minutes. It will automatically retrieve an initial instance of bird data by calling the get_bird_data function. The poller will poll a maximum of 3 pages of bird data (each consisting of 100 birds) and will reset to 1 after 3 pages.
+The poller.py polls bird data from the nuthatch API once per day. It will automatically retrieve an initial instance of bird data by calling the get_bird_data function. The poller will poll a maximum of 4 pages of bird data (each consisting of 100 birds).
 
 | Action     | Method | URL                                          |
 | ---------- | :----: | -------------------------------------------- |
