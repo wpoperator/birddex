@@ -36,7 +36,7 @@ async def create_account(
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Cannot create an User with those credentials. "
-            "Exception: " + e,
+            "Exception: " + str(e),
         )
     try:
         form = UserForm(username=info.email, password=info.password)
@@ -45,7 +45,7 @@ async def create_account(
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Internal error: " + e,
+            detail="Internal error: " + str(e),
         )
 
 

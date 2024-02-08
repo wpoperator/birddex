@@ -33,7 +33,7 @@ class BirdsRepo:
 
                     return birds
         except Exception as e:
-            return {"message": "error " + e}
+            return {"message": "error " + str(e)}
 
     def create(self, info: BirdIn) -> BirdOut:
         try:
@@ -68,7 +68,7 @@ class BirdsRepo:
                         image=info.image,
                     )
         except Exception as e:
-            return {"message": "error " + e}
+            return {"message": "error " + str(e)}
 
     def populate_table(self, page_number: int = 1) -> bool:
         # get a list of birds and add each to the database

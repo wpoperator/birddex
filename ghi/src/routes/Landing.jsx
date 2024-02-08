@@ -84,6 +84,7 @@ function Landing() {
                                 </div>
                             ) : null}
                             <Components.Input
+                                required
                                 type="text"
                                 placeholder="First Name"
                                 name="first_name"
@@ -92,6 +93,7 @@ function Landing() {
                                 onChange={handleChange}
                             />
                             <Components.Input
+                                required
                                 type="text"
                                 placeholder="Last Name"
                                 name="last_name"
@@ -100,6 +102,7 @@ function Landing() {
                                 onChange={handleChange}
                             />
                             <Components.Input
+                                required
                                 type="location"
                                 placeholder="Location"
                                 name="location"
@@ -108,6 +111,7 @@ function Landing() {
                                 onChange={handleChange}
                             />
                             <Components.Input
+                                required
                                 type="email"
                                 placeholder="Email"
                                 name="email"
@@ -116,6 +120,7 @@ function Landing() {
                                 onChange={handleChange}
                             />
                             <Components.Input
+                                required
                                 type="password"
                                 placeholder="Password"
                                 name="password"
@@ -144,6 +149,7 @@ function Landing() {
                                 </div>
                             ) : null}
                             <Components.Input
+                                required
                                 type="email"
                                 placeholder="Email"
                                 name="email"
@@ -152,6 +158,7 @@ function Landing() {
                                 onChange={handleChange}
                             />
                             <Components.Input
+                                required
                                 type="password"
                                 placeholder="Password"
                                 name="password"

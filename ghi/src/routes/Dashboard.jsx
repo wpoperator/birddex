@@ -10,7 +10,6 @@ import { useNavigate } from 'react-router-dom'
 
 // function to abstract rendering the accordion list
 function renderList(sightings) {
-    console.log(sightings)
     if (sightings && sightings.length > 0)
         return <Accordion info={sightings} />
     else
@@ -48,6 +47,12 @@ function Dashboard() {
             isLoading: observationsLoading,
         },
     ] = useLazyGetObservationsQuery()
+
+
+
+    useEffect(()=> {
+        setErr(null)
+    }, [])
 
     // if the user is logged in and validated, fetch their sightings,
     // if error, set the error message
