@@ -1,12 +1,8 @@
 <!-- prettier-ignore-start -->
 ***
-<!-- -->
 # :baby_chick: :bird: :owl:
-<!-- -->
 # Bird Dex
-<!-- -->
 # :eagle: :duck: :turkey:
-<!-- -->
 
 ## Team:
 
@@ -150,15 +146,11 @@ Stored as a record in the `users` table. User is expected to use their email add
 
 #### Bird
 
-Each bird is a record in the `birds` table, pulled via a poller from the Nuthatch API. Each record includes: common name, scientific name, and conservation status.
+Each bird is a record in the `birds` table, pulled via a poller from the Nuthatch API. Each record includes: common name, scientific name, an unsplash image url, and conservation status.
 
 #### Sighting
 
-A sighting is a recorded observation of a bird, with details such as date, location, and bird type, referencing the `birds` table for additional information. A user may have many sightings, and a bird may have many sightings.
-
-#### Image
-
-Images are stored as records in the `images` table. An image can reference either a bird from the `birds` table (Nuthatch) or a recorded sighting via the `sightings` table. A sighting may have many images, and a bird may have many images.
+A sighting is a recorded observation of a bird, with details such as date, location, bird type, and (optionally) a user-submitted image of their sighting. A user may have many sightings, and a bird may have many sightings.
 
 ***
 
@@ -183,17 +175,6 @@ Images are stored as records in the `images` table. An image can reference eithe
     )
 ```
 
-###### Images
-
-```
-    CREATE TABLE images (
-        id SERIAL PRIMARY KEY NOT NULL,
-        image VARCHAR(300),
-        bird INTEGER REFERENCES birds(id) NOT NULL,
-        sighting INTEGER REFERENCES sightings(id) NOT NULL
-    )
-```
-
 ###### Birds
 
 ```
@@ -201,7 +182,8 @@ Images are stored as records in the `images` table. An image can reference eithe
         id SERIAL PRIMARY KEY NOT NULL,
         common_name VARCHAR(100) UNIQUE NOT NULL,
         sci_name VARCHAR(100) NOT NULL,
-        conservation_status VARCHAR(100) NOT NULL
+        conservation_status VARCHAR(100) NOT NULL,
+        image VARCHAR(200) NOT NULL
     )
 ```
 
@@ -211,8 +193,10 @@ Images are stored as records in the `images` table. An image can reference eithe
     CREATE TABLE sightings (
         id SERIAL PRIMARY KEY NOT NULL,
         date DATE NOT NULL,
+        location VARCHAR(100) NOT NULL,
         lat FLOAT NOT NULL,
         lng FLOAT NOT NULL,
+        image VARCHAR(200) NOT NULL,
         bird_id INTEGER REFERENCES birds(id) NOT NULL,
         user_id INTEGER REFERENCES users(id) NOT NULL
     )
@@ -440,14 +424,14 @@ Method: POST
 
 ```json
 {
-  "id": 1,
-  "date": "2024-01-25",
+  "id": 0,
+  "date": "2024-02-08",
   "location": "string",
   "lat": 0,
   "lng": 0,
   "image": "string",
   "user": {
-    "id": 1,
+    "id": 0,
     "email": "string",
     "first_name": "string",
     "last_name": "string",
@@ -456,11 +440,11 @@ Method: POST
     "lng": 0
   },
   "bird": {
-    "id": 1,
+    "id": 0,
     "common_name": "string",
     "sci_name": "string",
     "conservation_status": "string",
-    "image": "string"
+    "image": "string",
   }
 }
 ```
@@ -591,8 +575,6 @@ Method: PUT
 ```
 
 ##### Delete sighting:
-
-To delete a sighting for a user ...
 
 ```
 URL: /api/users/{user_id}/sightings/{id}/
