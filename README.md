@@ -50,9 +50,7 @@ If you would like to run your own local instance, follow these steps:
 
 (Make sure you have Docker, Git, and Node.js 18.2 or above)
 
-<!-- TODO: Incomplete -->
-
-1. Visit our Gitlab and fork the repository:
+1. Visit our Gitlab:
 ```https://gitlab.com/canarydevs/birddex```
 
 2. Clone the forked repository onto your local computer.
@@ -608,6 +606,77 @@ true
 ```
 ***
 
+### eBirds
+
+| Action         | Method | URL              |
+| -------------- | :----: | ---------------- |
+| Get Obs US     |  GET   | `/ebirds/region` |
+| Get Obs Nearby |  GET   | `/ebirds/nearby` |
+
+##### Get Region Observations
+Returns three recent observations from the eBirds API. Used by Carousel on the dashboard.
+
+###### Example Request
+```
+URL: /ebirds/region
+Method: GET
+```
+###### Example Response:
+```json
+[
+  {
+    "common_name": "Red-tailed Hawk",
+    "sci_name": "Buteo jamaicensis",
+    "location": "NY-374, Plattsburgh US-NY 44.71616, -73.54012",
+    "image": "https://images.unsplash.com/photo-1623974109467-68cd795737be"
+  },
+  {
+    "common_name": "Horned Lark",
+    "sci_name": "Eremophila alpestris",
+    "location": "455 Donerville Rd, Lancaster US-PA (40.0190,-76.3953)",
+    "image": "https://images.unsplash.com/photo-1631980851215-f200418ae825"
+  },
+  {
+    "common_name": "Great Black-backed Gull",
+    "sci_name": "Larus marinus",
+    "location": "Gloucester Point Beach Park, Gloucester Point US-VA 37.24648, -76.50292",
+    "image": "https://images.unsplash.com/photo-1656513321623-78d54f36dde8"
+  }
+]
+```
+
+
+##### Get Nearby Observations
+Returns three recent eBirds observations within 50km radius of the logged in user.
+
+###### Example Request
+```
+URL: /ebirds/nearby
+Method: GET
+```
+###### Example Response:
+```json
+[
+  {
+    "common_name": "Merlin",
+    "sci_name": "Falco columbarius",
+    "location": "West Matheson Hammock Park",
+    "image": "https://images.unsplash.com/photo-1611656564077-d9acc625bfc5"
+  },
+  {
+    "common_name": "Yellow-rumped Warbler",
+    "sci_name": "Setophaga coronata",
+    "location": "Dolphin Mall",
+    "image": "https://images.unsplash.com/photo-1650818671693-4a71ddb9fda4"
+  },
+  {
+    "common_name": "Brown Pelican",
+    "sci_name": "Pelecanus occidentalis",
+    "location": "Mondrian Hotel - South Beach",
+    "image": "https://images.unsplash.com/photo-1517516745392-000dfd0d26c1"
+  }
+]
+```
 ***
 
 ## Third-Party API's :turkey:
