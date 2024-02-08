@@ -1,3 +1,108 @@
+### Week 17
+
+#### Day 5 - Date: 02/9/2024
+
+##### Tasks/Issues:
+
+-
+
+##### Progress:
+
+-
+
+##### Next Steps:
+
+-
+
+##### Blockers:
+
+-
+
+---
+
+#### Day 4 - Date: 02/8/2024
+
+##### Tasks/Issues:
+
+-   Code cleanup
+
+##### Progress:
+
+-
+
+##### Next Steps:
+
+-   Merges
+
+##### Blockers:
+
+-   None
+
+---
+
+#### Day 3 - Date: 02/7/2024
+
+##### Tasks/Issues:
+
+-   (Team) CI/CD
+
+##### Progress:
+
+-   Successfully deployed our DB, Container, Front-end with live URL
+
+##### Next Steps:
+
+-   Code Cleanup
+
+##### Blockers:
+
+-   None
+
+---
+
+#### Day 2 - Date: 02/6/2024
+
+##### Tasks/Issues:
+
+-   Integrate Carousels for sightings and observations
+-   UI touchup
+
+##### Progress:
+
+-   Built a carousel componenent with React Bootstrap
+-   Works for both sightings and observation API
+-   Added interface styling
+
+##### Next Steps:
+
+-   CI/CD
+
+##### Blockers:
+
+-   None
+
+---
+
+#### Day 1 - Date: 02/5/2024
+
+##### Tasks/Issues:
+
+-   Start building out carousel
+
+##### Progress:
+
+-   Skeleton carousel populates with fake data
+
+##### Next Steps:
+
+-   Fix Redux query
+
+##### Blockers:
+
+-   Carousel data
+
+---
+
 ### Week 16
 
 #### Day 4 - Date: 02/1/2024
