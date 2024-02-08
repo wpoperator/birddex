@@ -121,6 +121,9 @@ The app aims to enhance your bird watching experience by efficiently organizing 
 #### Birds Page:
 ![Birds Page Screenshot](docs/Screenshot-BirdsPage.png)
 
+#### Updating a Sighting:
+![Birds Page Screenshot](docs/Screenshot-BirdsPageWithModal.png)
+
 ***
 
 ### Front End Wireframe
