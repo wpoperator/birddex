@@ -1,31 +1,35 @@
 <!-- prettier-ignore-start -->
-***
 # :baby_chick: Bird Dex :bird:
 
 ## Team:
 
 - **Robert Anderson - Team Lead - Point of contact for Galvanize staff, Tracker Admin**
 - **Brian Stormes - Design Lead - Theming + GHI Design, Approves styles used by the team**
-- **Denny Bucklin - Backend Lead - Developing API+Model Architecture, verifies SOP's before team pushes**
-- **Phil Bunker - Docs Lead - Establish Docs formatting SOP, approve Docs from team**
+- **Denny Bucklin - Backend Lead - Developing API + Model Architecture, Verifies best practices before team pushes**
+- **Phil Bunker - Docs Lead - Establish Docs formatting standards, Approves Docs from team**
 
 ***
 
 ### Index
 
 - [Getting Started](#getting-started-hatching_chick)
-- [Design](#design)
+- [Design](#design-eagle)
   - [Screenshots](#screenshots)
+  - [Wireframe](#front-end-wireframe)
   - [Project Diagram](#project-diagram)
   - [Entity Relationship Diagram](#entity-relationship-diagram)
-- [Definition of Terms](#definition-of-terms)
-- [Database Schemas](#database-schemas)
-- [Local API Descriptions](#local-api-descriptions)
+- [Definition of Terms](#definition-of-terms-bird)
+  - [Users](#users)
+  - [Birds](#birds)
+  - [Sightings](#sightings)
+  - [Observations](#observations)
+- [Database Schemas](#database-schemas-owl)
+- [Local API Descriptions](#local-api-descriptions-duck)
   - [User Actions](#user-actions)
   - [Birds Actions](#birds-actions)
   - [Sightings Actions](#sightings-actions)
   - [Observations](#observations-ebirds)
-- [Third-Party API's](#third-party-apis)
+- [Third-Party API's](#third-party-apis-turkey)
   - [eBirds](#ebirds)
   - [Nuthatch](#nuthatch)
   - [Google Geocoding](#google-geocoding)
@@ -49,7 +53,7 @@ If you would like to run your own local instance, follow these steps:
 1. Visit our Gitlab:
 ```https://gitlab.com/canarydevs/birddex```
 
-2. Clone the forked repository onto your local computer.
+2. Fork and clone the repository onto your local computer.
 
 3. Create a file named `.env` in the root directory and add the following lines:
 ```
@@ -100,7 +104,7 @@ Once logged in, the dashboard features two carousels – one showcasing birds kn
 
 The "All Birds" page presents a grid of all bird species within the app, visually highlighting those observed. Users can access a list of their observations by selecting a specific bird. An "Add Sighting" button is available on each image to allow the user to record a sighting via a popup modal. When adding a sighting, users have the option to indicate the date and location of the sighting and provide a url to an image.
 
-The app aims to enhance your bird watching experience by efficiently organizing sightings and providing valuable species information.
+The app aims to enhance your bird watching experience by efficiently organizing sightings and providing useful species information.
 
 ***
 
@@ -138,7 +142,7 @@ The app aims to enhance your bird watching experience by efficiently organizing 
 
 ***
 
-### Definition of Terms
+### Definition of Terms :bird:
 
 #### Users
 
@@ -379,7 +383,7 @@ Method: GET
     "sightings": []
   },
   {
-    "id": 1,
+    "id": 2,
     "common_name": "string",
     "sci_name": "string",
     "conservation_status": "string",
@@ -685,9 +689,9 @@ Header: "X-eBirdApiToken": "{key}"
 
 ```json
 {
-  "back": 1-30             // default: 14; The number of days back to fetch observations.
-  "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
-  "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
+  "back": 14,               // 1-30; The number of days back to fetch observations.
+  "maxResults": 10000,      // 1-10000; Only fetch this number of observations.
+  "r": "any location code"  // default: (none); Fetch observations from up to 10 locations.
 }
 ```
 
@@ -700,12 +704,12 @@ Method: GET
 
 ```json
 {
-  "back": 1-30             // default: 14; The number of days back to fetch observations.
-  "dist": 0 - 50           // default: 25; The search radius from the given position, in kilometers.
-  "lat": -90 - 90          // Required. Latitude to 2 decimal places.
-  "lng": -180 - 180        // Required. Longitude to 2 decimal places.
-  "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
-  "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
+  "back": 14,               // 1-30; The number of days back to fetch observations.
+  "dist": 25,               // 0-50; The search radius from the given position, in kilometers.
+  "lat": 37,                // -90 - 90; Required. Latitude to 2 decimal places.
+  "lng": -97,               // -180 - 180; Required. Longitude to 2 decimal places.
+  "maxResults": 10000,      // 1-10000; Only fetch this number of observations.
+  "r": "any location code"  // default: (none); Fetch observations from up to 10 locations.
 }
 ```
 
