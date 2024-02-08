@@ -6,7 +6,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { setSelectedCard } from './selectedCard/selectedCardSlice'
 import { setListPosition, setListItems } from './listPosition/listPositionSlice'
 import SightingForm from './SightingForm'
-import '../styles/Dashboard.css'
+import '../styles/Card.css'
 
 
 function Card(props) {
