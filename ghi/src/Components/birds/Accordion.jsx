@@ -49,8 +49,8 @@ function BirdsListAccordion(props) {
                                             src={
                                                 sighting.image &&
                                                 sighting.image.length
-                                                    ? sighting.image
-                                                    : bird.image
+                                                    ? sighting.image + '?w=225'
+                                                    : bird.image + '?w=225'
                                             }
                                             className="card-img-top"
                                             loading="lazy"

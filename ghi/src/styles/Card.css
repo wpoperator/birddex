@@ -87,6 +87,7 @@
     );
     border-end-end-radius: 1rem;
     border-top-left-radius: 0.25rem;
+    padding-right: 0.75rem;
 }
 
 .card-body {

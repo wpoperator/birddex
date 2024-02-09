@@ -67,6 +67,7 @@ function Card(props) {
     const toggle = () => {
         setAddSighting(!addSighting)
     }
+    
     return (
         <>
             <div
@@ -81,7 +82,7 @@ function Card(props) {
                     <div className="card-background">
                         <div className="image-container">
                             <img
-                                src={props.info.image}
+                                src={props.info.image + '?w=225'}
                                 className="card-img-top"
                                 loading="lazy"
                                 alt={props.info.common_name}
@@ -99,7 +100,7 @@ function Card(props) {
                             <div>
                                 <ul className="list-group list-group-flush">
                                     <li className="list-group-item">
-                                        <strong>Latin: </strong>
+                                        <strong>Scientific Name: </strong>
                                         {props.info.sci_name}
                                     </li>
                                     <li className="list-group-item">

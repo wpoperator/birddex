@@ -41,8 +41,9 @@ function Accordion(props) {
                                             src={
                                                 sighting.image &&
                                                 sighting.image.length
-                                                    ? sighting.image
-                                                    : sighting.bird.image
+                                                    ? sighting.image + '?w=225'
+                                                    : sighting.bird.image +
+                                                      '?w=225'
                                             }
                                             className="card-img-top"
                                             loading="lazy"
@@ -126,7 +127,7 @@ function Accordion(props) {
                     />
                 </Modal.Body>
             </Modal>
-            
+
             {/* Delete Modal */}
             <Modal
                 size="md"
