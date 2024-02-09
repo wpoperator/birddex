@@ -23,7 +23,7 @@ function RBCarousel(props) {
                         }}
                     >
                         <img
-                            src={bird.image}
+                            src={bird.image + '?w=400'}
                             alt={`Bird ${index + 1}`}
                             className="w-100 h-100 object-fit-cover object-position-center"
                         />

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useSelector } from 'react-redux'
-import Card from '../Components/Card'
+import Card from '../Components/birds/Card'
 import BirdsListAccordion from '../Components/birds/Accordion'
 import { useGetBirdsQuery } from '../Components/api/birddexApi'
 import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
@@ -59,8 +59,8 @@ function BirdsPage() {
         switch (orderSelection) {
             case 'date-order':
                 filteredBirds.sort(({ sightings: a }, { sightings: b }) => {
-                    let dateA = "0000-00-00"
-                    let dateB = "0000-00-00"
+                    let dateA = '0000-00-00'
+                    let dateB = '0000-00-00'
                     for (const sighting of a) {
                         if (sighting.date > dateA) {
                             dateA = sighting.date
