@@ -24,12 +24,14 @@ class UserAuth(Authenticator):
     def get_hashed_password(self, user: UserOutWithPassword):
         # Return the encrypted password value from your
         # user object
-        return user.hash_password
-
-    # def get_account_data_for_cookie(self, user: User):
-    #     # Return the username and the data for the cookie.
-    #     # You must return TWO values from this method.
-    #     return user.username, UserOut(**user.dict())
+        try:
+            return user.hash_password
+        except AttributeError:
+            return None
 
 
-authenticator = UserAuth(os.environ["SIGNING_KEY"])
+SIGNING_KEY = os.environ.get("SIGNING_KEY")
+if not SIGNING_KEY:
+    raise ValueError("SIGNING_KEY environment variable not defined")
+
+authenticator = UserAuth(SIGNING_KEY)

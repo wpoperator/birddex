@@ -1,15 +1,9 @@
-// This makes VSCode check types as if you are using TypeScript
-//@ts-check
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useState, useEffect } from 'react'
-import ErrorNotification from './Components/ErrorNotification'
-import Construct from './Components/Construct'
-import './App.css'
-import Nav from './Components/Nav.jsx';
-import Landing from './Components/Landing.jsx';
-import Dashboard from './Components/Dashboard.jsx';
-import Birds from './Components/Birds.jsx';
-
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import './styles/App.css'
+import Nav from './Components/Nav.jsx'
+import Landing from './routes/Landing.jsx'
+import Dashboard from './routes/Dashboard.jsx'
+import Birds from './routes/Birds.jsx'
 
 // All your environment variables in vite are in this object
 console.table(import.meta.env)
@@ -17,9 +11,13 @@ console.table(import.meta.env)
 // When using environment variables, you should do a check to see if
 // they are defined or not and throw an appropriate error message
 const API_HOST = import.meta.env.VITE_API_HOST
+const basename = import.meta.env.VITE_PUBLIC_URL
 
 if (!API_HOST) {
     throw new Error('VITE_API_HOST is not defined')
+}
+if (typeof basename === 'undefined') {
+    throw new Error('VITE_PUBLIC_URL is not defined')
 }
 
 /**
@@ -30,17 +28,16 @@ if (!API_HOST) {
  * @returns {React.ReactNode}
  */
 function App() {
-
     return (
-        <BrowserRouter>
+        <BrowserRouter basename={basename}>
             <Nav />
-            <div className="container">
+            <main className="container">
                 <Routes>
                     <Route path="/" element={<Landing />} />
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/birds" element={<Birds />} />
                 </Routes>
-            </div>
+            </main>
         </BrowserRouter>
     )
 }

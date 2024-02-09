@@ -4,14 +4,16 @@ volumes:
 services:
     fastapi:
         environment:
-            CORS_HOST: http://127.0.0.1:5173
+            CORS_HOST: ${CORS_HOST}
             DATABASE_URL: ${DATABASE_URL}
             WAIT_HOSTS: db:5432
             PORT: 8000
             WAIT_BEFORE: 5
             WAIT_TIMEOUT: 60
             SIGNING_KEY: ${SIGNIN_KEY}
-
+            NUTHATCH_API_KEY: ${NUTHATCH_API_KEY}
+            GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+            EBIRDS_API_KEY: ${EBIRDS_API_KEY}
         build:
             context: api
             dockerfile: Dockerfile.dev
@@ -30,7 +32,8 @@ services:
             - "5173:5173"
         environment:
             VITE_API_HOST: ${VITE_API_HOST}
-
+            VITE_PUBLIC_URL: ${PUBLIC_URL}
+            VITE_BACKEND_HOST: ${API_HOST}
     db:
       image: postgres:14.5-bullseye
       environment:
@@ -41,3 +44,16 @@ services:
         - "15432:5432"
       volumes:
         - birddex-db:/var/lib/postgresql/data
+    poller:
+        build:
+          context: ./Poller
+          dockerfile: Dockerfile.dev
+        volumes:
+          - ./poller:/app
+        depends_on:
+          - db
+          - fastapi
+        environment:
+          WAIT_HOSTS: db:5432,fastapi:8000
+          WAIT_BEFORE: 10
+          WAIT_TIMEOUT: 60
