@@ -20,11 +20,11 @@ tests:
         - python -m pytest
     variables:
         SIGNING_KEY: doesntmatter
-        DATABASE_URL: http://laisefij.com
+        DATABASE_URL: http://example.com
         NUTHATCH_API_KEY: doesntmatter
         GOOGLE_API_KEY: doesntmatter
         EBIRDS_API_KEY: doesntmatter
-        CORS_HOST: http://afeijasf.com
+        CORS_HOST: http://example.com
 
 # Build API Image:
 # This job builds the API docker image and pushes it to the GitLab docker registry
