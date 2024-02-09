@@ -1,7 +1,6 @@
+<!-- prettier-ignore-start -->
 ***
-# :baby_chick: :bird: :owl:
-# Bird Dex
-# :eagle: :duck: :turkey:
+# :baby_chick: Bird Dex :bird:
 
 ## Team:
 
@@ -14,11 +13,23 @@
 
 ### Index
 
-[Getting Started](#getting-started-hatching_chick)
-[Design](#design)
-[Database Schemas](#database-schemas)
-[Local API Descriptions](#local-api-descriptions)
-[Third-Party API's](#third-party-apis)
+- [Getting Started](#getting-started-hatching_chick)
+- [Design](#design)
+  - [Screenshots](#screenshots)
+  - [Project Diagram](#project-diagram)
+  - [Entity Relationship Diagram](#entity-relationship-diagram)
+- [Definition of Terms](#definition-of-terms)
+- [Database Schemas](#database-schemas)
+- [Local API Descriptions](#local-api-descriptions)
+  - [User Actions](#user-actions)
+  - [Birds Actions](#birds-actions)
+  - [Sightings Actions](#sightings-actions)
+  - [Observations](#observations-ebirds)
+- [Third-Party API's](#third-party-apis)
+  - [eBirds](#ebirds)
+  - [Nuthatch](#nuthatch)
+  - [Google Geocoding](#google-geocoding)
+  - [Bird Classifier](#stretch-goal-bird-classifier)
 
 ***
 
@@ -28,21 +39,40 @@
 
 [Top](#index)
 
-**Make sure you have Docker, Git, and Node.js 18.2 or above**
+To use the live app, simply visit:
+https://canarydevs.gitlab.io/birddex
 
-<!-- TODO: Incomplete -->
+If you would like to run your own local instance, follow these steps:
 
-1. Fork this repository
-2. Clone the forked repository onto your local computer:
+(Make sure you have Docker, Git, and Node.js 18.2 or above)
+
+1. Visit our Gitlab:
+```https://gitlab.com/canarydevs/birddex```
+
+2. Clone the forked repository onto your local computer.
+
+3. Create a file named `.env` in the root directory and add the following lines:
+```
+PSQL_PASSWORD=postgresql
+PSQL_USER=postgresql
+PSQL_DB=postgresql
+DATABASE_URL=postgresql://postgresql:postgresql@db/postgresql
+SIGNIN_KEY={Insert a random string here}
+VITE_API_HOST=localhost
+CORS_HOST=http://localhost:5173
+GOOGLE_API_KEY={API key goes here}
+NUTHATCH_API_KEY={API key goes here}
+EBIRDS_API_KEY={API key goes here}
+PUBLIC_URL=''
+API_HOST=http://localhost:8000
+```
+
+4. Edit the file .gitlab-ci.yml and comment out all lines from `build-api-image:` to the end of the file. These lines are used for live deployment.
+
+5. Build and run the project using Docker with these commands:
 
 ```
-git clone https://gitlab.com/canarydevs/birddex.git
-```
-
-3. Build and run the project using Docker with these commands:
-
-```
-docker volume create beta-data
+docker volume create birddex-db
 docker-compose build
 docker-compose up
 ```
@@ -54,7 +84,7 @@ docker-compose up
 
 ***
 
-## Design
+## Design :eagle:
 
 [Top](#index)
 
@@ -62,15 +92,31 @@ docker-compose up
 
 ### Description
 
-This bird watching app comprises three main pages:
+This bird watching app is comprised of three main pages:
 
-The landing page serves as a gateway for users to sign up or sign in and a carousel of birds found on the Nuthatch API along with species information.
+The landing page serves as a gateway for users to sign up or sign in. When signing up, a user must specify an email address, which will be used as their user name.
 
-Once logged in, the dashboard features two carousels – one showcasing birds known to the Nuthatch API, and the other displaying birds with local sightings. The dashboard also includes a list of all bird sightings made by the user.
+Once logged in, the dashboard features two carousels – one showcasing birds known to the Nuthatch API, and the other displaying birds with local sightings. The dashboard also includes an accordion list of all bird sightings made by the user.
 
-The "All Birds" page presents a grid of all bird species within the app, visually highlighting those observed. Users can access a list of their observations by selecting a specific bird. A "Add Sighting" button is available on each image to allow the User to record a sighting via a popup modal. When adding a sighting, users have the option to indicate the location and provide an image.
+The "All Birds" page presents a grid of all bird species within the app, visually highlighting those observed. Users can access a list of their observations by selecting a specific bird. An "Add Sighting" button is available on each image to allow the user to record a sighting via a popup modal. When adding a sighting, users have the option to indicate the date and location of the sighting and provide a url to an image.
 
-With a focus on simplicity, the app aims to enhance your bird watching experience by efficiently organizing sightings and providing valuable species information.
+The app aims to enhance your bird watching experience by efficiently organizing sightings and providing valuable species information.
+
+***
+
+### Screenshots
+
+#### Landing Page:
+![Landing Page Screenshot](docs/Screenshot-LandingPage.png)
+
+#### Dashboard:
+![Dashboard Screenshot](docs/Screenshot-Dashboard.png)
+
+#### Birds Page:
+![Birds Page Screenshot](docs/Screenshot-BirdsPage.png)
+
+#### Updating a Sighting:
+![Birds Page Screenshot](docs/Screenshot-BirdsPageWithModal.png)
 
 ***
 
@@ -94,27 +140,27 @@ With a focus on simplicity, the app aims to enhance your bird watching experienc
 
 ### Definition of Terms
 
-#### User
+#### Users
 
 Stored as a record in the `users` table. User is expected to use their email address as their login name, which has a Unique constraint to prevent duplicate usernames. First name, last name and location are recorded on user sign up. Geocoding is performed on user creation to record latitude and longitude for the user for the "Nearby Sightings" feature utilizing the eBirds API.
 
-#### Bird
+#### Birds
 
-Each bird is a record in the `birds` table, pulled via a poller from the Nuthatch API. Each record includes: common name, scientific name, and conservation status.
+Each bird is a record in the `birds` table, pulled via a poller from the Nuthatch API. Each record includes: common name, scientific name, an unsplash image url, and conservation status.
 
-#### Sighting
+#### Sightings
 
-A sighting is a recorded observation of a bird, with details such as date, location, and bird type, referencing the `birds` table for additional information. A user may have many sightings, and a bird may have many sightings.
+A sighting is a recorded observation of a bird, with details such as date, location, bird type, and (optionally) a user-submitted image of their sighting. A user may have many sightings, and a bird may have many sightings.
 
-#### Image
+#### Observations
 
-Images are stored as records in the `images` table. An image can reference either a bird from the `birds` table (Nuthatch) or a recorded sighting via the `sightings` table. A sighting may have many images, and a bird may have many images.
-
-***
+Recent observation data is pulled in real time from the eBirds API to be displayed on the landing page carousels. If a logged in user has provided their location, then eBirds observations within a 50km radius will be displayed. Otherwise, the most recent observations available from eBirds will be used.
 
 ***
 
-## Database Schemas
+***
+
+## Database Schemas :owl:
 
 [Top](#index)
 
@@ -133,17 +179,6 @@ Images are stored as records in the `images` table. An image can reference eithe
     )
 ```
 
-###### Images
-
-```
-    CREATE TABLE images (
-        id SERIAL PRIMARY KEY NOT NULL,
-        image VARCHAR(300),
-        bird INTEGER REFERENCES birds(id) NOT NULL,
-        sighting INTEGER REFERENCES sightings(id) NOT NULL
-    )
-```
-
 ###### Birds
 
 ```
@@ -151,7 +186,8 @@ Images are stored as records in the `images` table. An image can reference eithe
         id SERIAL PRIMARY KEY NOT NULL,
         common_name VARCHAR(100) UNIQUE NOT NULL,
         sci_name VARCHAR(100) NOT NULL,
-        conservation_status VARCHAR(100) NOT NULL
+        conservation_status VARCHAR(100) NOT NULL,
+        image VARCHAR(200) NOT NULL
     )
 ```
 
@@ -161,8 +197,10 @@ Images are stored as records in the `images` table. An image can reference eithe
     CREATE TABLE sightings (
         id SERIAL PRIMARY KEY NOT NULL,
         date DATE NOT NULL,
+        location VARCHAR(100) NOT NULL,
         lat FLOAT NOT NULL,
         lng FLOAT NOT NULL,
+        image VARCHAR(200) NOT NULL,
         bird_id INTEGER REFERENCES birds(id) NOT NULL,
         user_id INTEGER REFERENCES users(id) NOT NULL
     )
@@ -172,13 +210,11 @@ Images are stored as records in the `images` table. An image can reference eithe
 
 ***
 
-## Local API Descriptions:
+## Local API Descriptions :duck:
 
 [Top](#index)
 
-### User interactions
-
-### Authentication:
+### User Actions
 
 
 | Action            | Method | URL          |
@@ -210,7 +246,7 @@ Method: POST
   "access_token": "string",
   "token_type": "Bearer",
   "user": {
-    "id": 0,
+    "id": 1,
     "email": "string",
     "first_name": "string",
     "last_name": "string",
@@ -239,8 +275,8 @@ email=string&password=string
 }
 ```
 
-#### User Interactions Diagram:
-![Birddex Users Diagram](docs/birddex-user-diagram.png)
+#### User Actions Diagram:
+![Birddex Users Diagram](docs/User-Diagram.png)
 
 ##### Check User Status:
 ###### Example Request:
@@ -255,7 +291,7 @@ Returns null if no user, or:
   "access_token": "string",
   "token_type": "Bearer",
   "user": {
-    "id": 0,
+    "id": 1,
     "email": "string",
     "first_name": "string",
     "last_name": "string",
@@ -308,7 +344,7 @@ Method: POST
 ###### Example Response:
 ```json
 {
-  "id": 0,
+  "id": 1,
   "common_name": "string",
   "sci_name": "string",
   "conservation_status": "string",
@@ -318,7 +354,7 @@ Method: POST
 
 ##### List Birds:
 
-To receive information about a specific bird, supply `common_name` or `sci_name`.  Otherwise, all birds are returned.
+To receive information about a specific bird, supply `common_name` or `sci_name`.  Otherwise, all birds are returned. If a user is signed in, then an array of their sightings is included with the bird information.
 
 ###### Example Request:
 ```
@@ -335,11 +371,29 @@ Method: GET
 ```json
 [
   {
-    "id": 0,
+    "id": 1,
     "common_name": "string",
     "sci_name": "string",
     "conservation_status": "string",
-    "image": "string"
+    "image": "string",
+    "sightings": []
+  },
+  {
+    "id": 1,
+    "common_name": "string",
+    "sci_name": "string",
+    "conservation_status": "string",
+    "image": "string",
+    "sightings": [
+      {
+        "id": 1,
+        "date": "2024-01-25",
+        "location": "string",
+        "lat": 0,
+        "lng": 0,
+        "image": "string"
+      }
+    ]
   }
 ]
 ```
@@ -375,7 +429,7 @@ Method: POST
 ```json
 {
   "id": 0,
-  "date": "2024-01-25",
+  "date": "2024-02-08",
   "location": "string",
   "lat": 0,
   "lng": 0,
@@ -394,7 +448,7 @@ Method: POST
     "common_name": "string",
     "sci_name": "string",
     "conservation_status": "string",
-    "image": "string"
+    "image": "string",
   }
 }
 ```
@@ -416,14 +470,14 @@ Method: GET
 ```json
 [
   {
-    "id": 0,
+    "id": 1,
     "date": "2024-01-25",
     "location": "string",
     "lat": 0,
     "lng": 0,
     "image": "string",
     "user": {
-      "id": 0,
+      "id": 1,
       "email": "string",
       "first_name": "string",
       "last_name": "string",
@@ -432,7 +486,7 @@ Method: GET
       "lng": 0
     },
     "bird": {
-      "id": 0,
+      "id": 1,
       "common_name": "string",
       "sci_name": "string",
       "conservation_status": "string",
@@ -454,14 +508,14 @@ Method: GET
 ```json
 [
   {
-    "id": 0,
+    "id": 1,
     "date": "2024-01-25",
     "location": "string",
     "lat": 0,
     "lng": 0,
     "image": "string",
     "user": {
-      "id": 0,
+      "id": 1,
       "email": "string",
       "first_name": "string",
       "last_name": "string",
@@ -470,7 +524,7 @@ Method: GET
       "lng": 0
     },
     "bird": {
-      "id": 0,
+      "id": 1,
       "common_name": "string",
       "sci_name": "string",
       "conservation_status": "string",
@@ -499,14 +553,14 @@ Method: PUT
 ###### Example Response
 ```json
 {
-  "id": 0,
+  "id": 1,
   "date": "2024-01-25",
   "location": "string",
   "lat": 0,
   "lng": 0,
   "image": "string",
   "user": {
-    "id": 0,
+    "id": 1,
     "email": "string",
     "first_name": "string",
     "last_name": "string",
@@ -515,7 +569,7 @@ Method: PUT
     "lng": 0
   },
   "bird": {
-    "id": 0,
+    "id": 1,
     "common_name": "string",
     "sci_name": "string",
     "conservation_status": "string",
@@ -525,8 +579,6 @@ Method: PUT
 ```
 
 ##### Delete sighting:
-
-To delete a sighting for a user ...
 
 ```
 URL: /api/users/{user_id}/sightings/{id}/
@@ -540,9 +592,80 @@ true
 ```
 ***
 
+### Observations (eBirds)
+
+| Action         | Method | URL              |
+| -------------- | :----: | ---------------- |
+| Get Obs US     |  GET   | `/ebirds/region` |
+| Get Obs Nearby |  GET   | `/ebirds/nearby` |
+
+##### Get Region Observations
+Returns three recent observations from the eBirds API. Used by Carousel on the dashboard.
+
+###### Example Request
+```
+URL: /ebirds/region
+Method: GET
+```
+###### Example Response:
+```json
+[
+  {
+    "common_name": "Red-tailed Hawk",
+    "sci_name": "Buteo jamaicensis",
+    "location": "NY-374, Plattsburgh US-NY 44.71616, -73.54012",
+    "image": "https://images.unsplash.com/photo-1623974109467-68cd795737be"
+  },
+  {
+    "common_name": "Horned Lark",
+    "sci_name": "Eremophila alpestris",
+    "location": "455 Donerville Rd, Lancaster US-PA (40.0190,-76.3953)",
+    "image": "https://images.unsplash.com/photo-1631980851215-f200418ae825"
+  },
+  {
+    "common_name": "Great Black-backed Gull",
+    "sci_name": "Larus marinus",
+    "location": "Gloucester Point Beach Park, Gloucester Point US-VA 37.24648, -76.50292",
+    "image": "https://images.unsplash.com/photo-1656513321623-78d54f36dde8"
+  }
+]
+```
+
+
+##### Get Nearby Observations
+Returns three recent eBirds observations within 50km radius of the logged in user.
+
+###### Example Request
+```
+URL: /ebirds/nearby
+Method: GET
+```
+###### Example Response:
+```json
+[
+  {
+    "common_name": "Merlin",
+    "sci_name": "Falco columbarius",
+    "location": "West Matheson Hammock Park",
+    "image": "https://images.unsplash.com/photo-1611656564077-d9acc625bfc5"
+  },
+  {
+    "common_name": "Yellow-rumped Warbler",
+    "sci_name": "Setophaga coronata",
+    "location": "Dolphin Mall",
+    "image": "https://images.unsplash.com/photo-1650818671693-4a71ddb9fda4"
+  },
+  {
+    "common_name": "Brown Pelican",
+    "sci_name": "Pelecanus occidentalis",
+    "location": "Mondrian Hotel - South Beach",
+    "image": "https://images.unsplash.com/photo-1517516745392-000dfd0d26c1"
+  }
+]
+```
 ***
 
-## Third-Party API's
+## Third-Party API's :turkey:
 
 [Top](#index)
 
@@ -562,7 +685,7 @@ Header: "X-eBirdApiToken": "{key}"
 
 ```json
 {
-    "back": 1-30             // default: 14; The number of days back to fetch observations.
+  "back": 1-30             // default: 14; The number of days back to fetch observations.
   "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
   "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
 }
@@ -621,13 +744,15 @@ Method: GET
 ]
 ```
 
+***
+
 ### Nuthatch
 
 Queried on a poller to build local ```Birds``` table.  Used to provide bird information: an image url, scientific name, common name, and conservation status.  The poller will only query for results where ```hasImg``` is ```true```.  ```pageSize``` is limited to 100.
 
 The function `get_birds(pageNum=1, pageSize=100)` can be called from the module `acl.nuthatch` and takes optional arguments for page number, and page size. It returns a list of BirdIn objects.
 
-The poller.py polls bird data from the nuthatch api every 60 minutes. It will automatically retrieve an initial instance of bird data by calling the get_bird_data function. The poller will poll a maximum of 3 pages of bird data (each consisting of 100 birds) and will reset to 1 after 3 pages.
+The poller.py polls bird data from the nuthatch API once per day. It will automatically retrieve an initial instance of bird data by calling the get_bird_data function. The poller will poll a maximum of 4 pages of bird data (each consisting of 100 birds).
 
 | Action     | Method | URL                                          |
 | ---------- | :----: | -------------------------------------------- |
@@ -711,14 +836,120 @@ Header:
 ###### Example Query Parameters:
 
 ```json
-
+{
+  "address": "1600 Pennsylvania Ave, Washington DC"
+}
 ```
 
 ###### Example Response:
 
 ```json
-
+{
+  "results": [
+    {
+      "address_components": [
+        {
+          "long_name": "1600",
+          "short_name": "1600",
+          "types": [
+            "street_number"
+          ]
+        },
+        {
+          "long_name": "Pennsylvania Avenue Northwest",
+          "short_name": "Pennsylvania Avenue NW",
+          "types": [
+            "route"
+          ]
+        },
+        {
+          "long_name": "Northwest Washington",
+          "short_name": "Northwest Washington",
+          "types": [
+            "neighborhood",
+            "political"
+          ]
+        },
+        {
+          "long_name": "Washington",
+          "short_name": "Washington",
+          "types": [
+            "locality",
+            "political"
+          ]
+        },
+        {
+          "long_name": "District of Columbia",
+          "short_name": "DC",
+          "types": [
+            "administrative_area_level_1",
+            "political"
+          ]
+        },
+        {
+          "long_name": "United States",
+          "short_name": "US",
+          "types": [
+            "country",
+            "political"
+          ]
+        },
+        {
+          "long_name": "20500",
+          "short_name": "20500",
+          "types": [
+            "postal_code"
+          ]
+        },
+        {
+          "long_name": "0005",
+          "short_name": "0005",
+          "types": [
+            "postal_code_suffix"
+          ]
+        }
+      ],
+      "formatted_address": "1600 Pennsylvania Avenue NW, Washington, DC 20500, USA",
+      "geometry": {
+        "bounds": {
+          "northeast": {
+            "lat": 38.8979044,
+            "lng": -77.0355124
+          },
+          "southwest": {
+            "lat": 38.8973063,
+            "lng": -77.03795749999999
+          }
+        },
+        "location": {
+          "lat": 38.8976633,
+          "lng": -77.03657389999999
+        },
+        "location_type": "ROOFTOP",
+        "viewport": {
+          "northeast": {
+            "lat": 38.8989543302915,
+            "lng": -77.03538596970849
+          },
+          "southwest": {
+            "lat": 38.8962563697085,
+            "lng": -77.03808393029151
+          }
+        }
+      },
+      "place_id": "ChIJGVtI4by3t4kRr51d_Qm_x58",
+      "types": [
+        "establishment",
+        "point_of_interest",
+        "premise"
+      ]
+    }
+  ],
+  "status": "OK"
+}
 ```
+
+***
 
 ### (Stretch Goal) Bird Classifier
 
@@ -772,3 +1003,4 @@ Header:
 ***
 
 ***
+<!-- prettier-ignore-end -->

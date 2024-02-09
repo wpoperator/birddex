@@ -8,6 +8,20 @@ import {
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 
+// function to abstract rendering the accordion list
+function renderList(sightings) {
+    if (sightings && sightings.length > 0)
+        return <Accordion info={sightings} />
+    else
+        return (
+            <h4 className="m-3">
+                You currently have no sightings. Get out
+                there and see some birds!
+            </h4>
+        )
+}
+
+
 function Dashboard() {
     const navigate = useNavigate()
     // holds any active error message
@@ -33,6 +47,12 @@ function Dashboard() {
             isLoading: observationsLoading,
         },
     ] = useLazyGetObservationsQuery()
+
+
+
+    useEffect(()=> {
+        setErr(null)
+    }, [])
 
     // if the user is logged in and validated, fetch their sightings,
     // if error, set the error message
@@ -132,16 +152,7 @@ function Dashboard() {
                                 <p>Loading...</p>
                             ) : sightingsError ? (
                                 setErr(sightingsError)
-                            ) : sightings ? (
-                                sightings.length > 0 ? (
-                                    <Accordion info={sightings} />
-                                ) : (
-                                    <h4 className="m-3">
-                                        You currently have no sightings. Get out
-                                        there and see some birds!
-                                    </h4>
-                                )
-                            ) : null
+                            ) : renderList(sightings)
                         ) : null}
                     </div>
                 </>
@@ -157,7 +168,16 @@ function Dashboard() {
                                 alt="Flock of flying birds"
                             />
                         </div>
+                        <div className='text-center'>
+                            <button
+                                className="btn btn-success large px-5 py-3 mt-5"
+                                onClick={() => navigate('/')}
+                            >
+                                Sign In
+                            </button>
+                        </div>
                     </div>
+                    <div>
                     {err ? (
                         <div
                             className={'alert alert-danger alert-dismissible'}
@@ -166,13 +186,6 @@ function Dashboard() {
                             {err}
                         </div>
                     ) : null}
-                    <div>
-                        <button
-                            className="btn btn-primary"
-                            onClick={() => navigate('/')}
-                        >
-                            Sign In
-                        </button>
                     </div>
                 </>
             )}

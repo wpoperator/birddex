@@ -8,7 +8,7 @@ function BirdsListAccordion(props) {
     const [sightingInfoUpdate, setSightingInfoUpdate] = useState(false)
     const [sightingInfoDelete, setSightingInfoDelete] = useState(false)
 
-    const toggleSighting = () => {
+    const toggleEditSighting = () => {
         sightingInfoUpdate ? setSightingInfoUpdate(false) : 0
         sightingInfoDelete ? setSightingInfoDelete(false) : 0
     }
@@ -54,7 +54,7 @@ function BirdsListAccordion(props) {
                                             }
                                             className="card-img-top"
                                             loading="lazy"
-                                            alt="..."
+                                            alt={bird.common_name}
                                             style={{
                                                 objectFit: 'contain',
                                                 height: '10rem',
@@ -106,7 +106,7 @@ function BirdsListAccordion(props) {
             <Modal
                 size="md"
                 show={sightingInfoUpdate}
-                onHide={() => toggleSighting()}
+                onHide={() => toggleEditSighting()}
                 backdrop="static"
                 aria-labelledby="contained-modal-title-vcenter"
                 centered
@@ -121,14 +121,14 @@ function BirdsListAccordion(props) {
                         action="update"
                         sightingInfo={sightingInfoUpdate}
                         birdInfo={bird}
-                        toggle={toggleSighting}
+                        toggle={toggleEditSighting}
                     />
                 </Modal.Body>
             </Modal>
             <Modal
                 size="md"
                 show={sightingInfoDelete}
-                onHide={() => toggleSighting()}
+                onHide={() => toggleEditSighting()}
                 backdrop="static"
                 aria-labelledby="contained-modal-title-vcenter"
                 centered
@@ -143,7 +143,7 @@ function BirdsListAccordion(props) {
                         action="delete"
                         sightingInfo={sightingInfoDelete}
                         birdInfo={bird}
-                        toggle={toggleSighting}
+                        toggle={toggleEditSighting}
                     />
                 </Modal.Body>
             </Modal>

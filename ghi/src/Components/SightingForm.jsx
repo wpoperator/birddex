@@ -14,24 +14,27 @@ function SightingForm({
     birdInfo = '',
     toggle,
 }) {
-    const { data: user } = useGetTokenQuery()
     const dispatch = useDispatch()
+    // fetch logged in user data
+    const { data: user } = useGetTokenQuery()
+    // RTK Query mutations
     const [addSighting] = useAddSightingMutation()
     const [updateSighting] = useUpdateSightingMutation()
     const [deleteSighting] = useDeleteSightingMutation()
-
+    // initial form data state
     const [formData, setFormData] = useState({
         date: sightingInfo.date || '',
         location: sightingInfo.location || '',
         image: sightingInfo.image || birdInfo.image,
     })
 
-
+    // convert date data for JSON
     const formatDate = (date) => {
         const isoString = new Date(date).toISOString()
         return isoString.split('T')[0]
     }
 
+    // handle form submit
     const handleSubmit = (e) => {
         e.preventDefault()
         switch (action) {
@@ -65,10 +68,13 @@ function SightingForm({
                 })
                 break
         }
+        // Closes the modal
         toggle()
+        // Closes the accordion so the list can update
         dispatch(setListPosition(-1))
     }
 
+    // updates form data state
     const handleChange = (e) => {
         const value = e.target.value
         const inputName = e.target.name
