@@ -12,7 +12,7 @@ function BirdsPage() {
     // tracks the current pagination state
     const [currentPage, setCurrentPage] = useState(0)
     // tracks the current order state
-    const [orderSelection, setOrderSelection] = useState('most-order')
+    const [orderSelection, setOrderSelection] = useState('common-order')
     // fetch Birds list
     const {
         data: birds,
@@ -204,20 +204,20 @@ function BirdsPage() {
                 className="m-1 p-1"
             >
                 Order By:
-                <option value="most-order" key="most-order">
-                    # sightings - Descending
-                </option>
-                <option value="least-order" key="least-order">
-                    # sightings - Ascending
-                </option>
-                <option value="date-order" key="date-order">
-                    Recent sighting
-                </option>
                 <option value="common-order" key="common-order">
                     Common Name - A-Z
                 </option>
                 <option value="sci-order" key="sci-order">
                     Scientific Name - A-Z
+                </option>
+                <option value="date-order" key="date-order">
+                    Recent sighting
+                </option>
+                <option value="most-order" key="most-order">
+                    # sightings - Descending
+                </option>
+                <option value="least-order" key="least-order">
+                    # sightings - Ascending
                 </option>
             </select>
 
