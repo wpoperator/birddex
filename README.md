@@ -228,6 +228,10 @@ Recent observation data is pulled in real time from the eBirds API to be display
 | Check User Status |  GET   | `/token`     |
 | Logout            | DELETE | `/token`     |
 
+
+#### User Actions Diagram:
+![Birddex Users Diagram](docs/User-Diagram.png)
+
 ##### Create User:
 
 ###### Example Request:
@@ -237,26 +241,26 @@ Method: POST
 ```
 ```json
 {
-  "email": "string",
-  "password": "string",
-  "first_name": "string",
-  "last_name": "string",
-  "location": "string"
+  "email": "user1@example.com",
+  "password": "hash1",
+  "first_name": "Emily",
+  "last_name": "Johnson",
+  "location": "Miami, FL"
 }
 ```
 ###### Example Response:
 ```json
 {
-  "access_token": "string",
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJlOGNjYzQxYS0yYmMzLTRlZjAtYWM5Yy0xMmUyNDZmYzAzOWMiLCJleHAiOjE3MDc0OTI5NjYsInN1YiI6InVzZXI4QGV4YW1wbGUuY29tIiwiYWNjb3VudCI6eyJpZCI6MTEsImVtYWlsIjoidXNlcjhAZXhhbXBsZS5jb20iLCJmaXJzdF9uYW1lIjoiRW1pbHkiLCJsYXN0X25hbWUiOiJKb2huc29uIiwibG9jYXRpb24iOiJNaWFtaSwgRkwiLCJsYXQiOjI1Ljc2MTY3OTgsImxuZyI6LTgwLjE5MTc5MDJ9fQ.ea5Le-zpWg-lqehl-hLL-AWWpK-QdHRYVooowWZ3Gw0",
   "token_type": "Bearer",
   "user": {
     "id": 1,
-    "email": "string",
-    "first_name": "string",
-    "last_name": "string",
-    "location": "string",
-    "lat": 0,
-    "lng": 0
+    "email": "user1@example.com",
+    "first_name": "Emily",
+    "last_name": "Johnson",
+    "location": "Miami, FL",
+    "lat": 25.7616798,
+    "lng": -80.1917902
   }
 }
 ```
@@ -269,18 +273,15 @@ Method: POST
 Content-Type: application/x-www-form-urlencoded
 ```
 ```
-email=string&password=string
+email=user1@example.com&password=hash1
 ```
 ###### Example Response:
 ```json
 {
-  "access_token": "string",
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI5OTQwZjYzYi1mNGJiLTQwMDgtYjVmYi01OWRiYmU1ZTllMmMiLCJleHAiOjE3MDc0OTI1NDgsInN1YiI6InVzZXIxQGV4YW1wbGUuY29tIiwiYWNjb3VudCI6eyJpZCI6MSwiZW1haWwiOiJ1c2VyMUBleGFtcGxlLmNvbSIsImZpcnN0X25hbWUiOiJFbWlseSIsImxhc3RfbmFtZSI6IkpvaG5zb24iLCJsb2NhdGlvbiI6Ik1pYW1pLCBGTCIsImxhdCI6MjUuNzYxNjc5OCwibG5nIjotODAuMTkxNzkwMn19.gKT5lxFnE-vLtHEg9W7-79iE9sSRjV6jOTXyXkFhxB4",
   "token_type": "Bearer"
 }
 ```
-
-#### User Actions Diagram:
-![Birddex Users Diagram](docs/User-Diagram.png)
 
 ##### Check User Status:
 ###### Example Request:
@@ -292,16 +293,16 @@ Method: GET
 Returns null if no user, or:
 ```json
 {
-  "access_token": "string",
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiZmI5YTAwNy04ZDlhLTRjZTMtOWIzNy0yM2I0ZTgzNjdmYWMiLCJleHAiOjE3MDc0OTMyMTksInN1YiI6InVzZXIxQGV4YW1wbGUuY29tIiwiYWNjb3VudCI6eyJpZCI6MSwiZW1haWwiOiJ1c2VyMUBleGFtcGxlLmNvbSIsImZpcnN0X25hbWUiOiJFbWlseSIsImxhc3RfbmFtZSI6IkpvaG5zb24iLCJsb2NhdGlvbiI6Ik1pYW1pLCBGTCIsImxhdCI6MjUuNzYxNjc5OCwibG5nIjotODAuMTkxNzkwMn19.5B3XkTQwY42wIoGsj6oampK6G6iai1vl2xxiWb-_kRY",
   "token_type": "Bearer",
   "user": {
     "id": 1,
-    "email": "string",
-    "first_name": "string",
-    "last_name": "string",
-    "location": "string",
-    "lat": 0,
-    "lng": 0
+    "email": "user1@example.com",
+    "first_name": "Emily",
+    "last_name": "Johnson",
+    "location": "Miami, FL",
+    "lat": 25.7616798,
+    "lng": -80.1917902
   }
 }
 ```
@@ -339,20 +340,21 @@ Method: POST
 ```
 ```json
 {
-  "common_name": "string",
-  "sci_name": "string",
-  "conservation_status": "string",
-  "image": "string"
+  "common_name": "Snow Goose",
+  "sci_name": "Anser caerulescens",
+  "conservation_status": "Low Concern",
+  "image": "https://images.unsplash.com/photo-1643650997626-0124dbb98261"
 }
 ```
 ###### Example Response:
 ```json
 {
   "id": 1,
-  "common_name": "string",
-  "sci_name": "string",
-  "conservation_status": "string",
-  "image": "string"
+  "common_name": "Snow Goose",
+  "sci_name": "Anser caerulescens",
+  "conservation_status": "Low Concern",
+  "image": "https://images.unsplash.com/photo-1643650997626-0124dbb98261",
+  "sightings": null
 }
 ```
 
@@ -367,35 +369,27 @@ Method: GET
 ```
 ```json
 {
-  "common_name": "string",
-  "sci_name": "string"
+  "common_name": "Snow Goose",
+  "sci_name": ""
 }
 ```
 ###### Example Response:
 ```json
 [
   {
-    "id": 1,
-    "common_name": "string",
-    "sci_name": "string",
-    "conservation_status": "string",
-    "image": "string",
-    "sightings": []
-  },
-  {
     "id": 2,
-    "common_name": "string",
-    "sci_name": "string",
-    "conservation_status": "string",
-    "image": "string",
+    "common_name": "Snow Goose",
+    "sci_name": "Anser caerulescens",
+    "conservation_status": "Low Concern",
+    "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
     "sightings": [
       {
-        "id": 1,
-        "date": "2024-01-25",
-        "location": "string",
-        "lat": 0,
-        "lng": 0,
-        "image": "string"
+        "id": 40,
+        "date": "2024-02-03",
+        "location": "South Beach, FL",
+        "lat": 25.7826123,
+        "lng": -80.1340772,
+        "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93"
       }
     ]
   }
@@ -416,43 +410,45 @@ Method: GET
 
 ##### Create sighting:
 
+###### Example Request:
 ```
 URL: /api/users/{user_id}/sightings/
 Method: POST
 ```
 ```json
 {
-  "date": "2024-01-25",
-  "location": "string",
-  "image": "string",
-  "bird_id": 0
+  "date": "2024-02-09",
+  "location": "North Beach, FL",
+  "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
+  "bird_id": 2
 }
 ```
 ###### Example Response
 
 ```json
 {
-  "id": 0,
-  "date": "2024-02-08",
-  "location": "string",
-  "lat": 0,
-  "lng": 0,
-  "image": "string",
+  "id": 45,
+  "date": "2024-02-09",
+  "location": "North Beach, FL",
+  "lat": 25.860567,
+  "lng": -80.123494,
+  "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
   "user": {
-    "id": 0,
-    "email": "string",
-    "first_name": "string",
-    "last_name": "string",
-    "location": "string",
-    "lat": 0,
-    "lng": 0
+    "id": 1,
+    "email": "user1@example.com",
+    "first_name": "Emily",
+    "last_name": "Johnson",
+    "location": "Miami, FL",
+    "lat": 25.7616798,
+    "lng": -80.1917902
   },
   "bird": {
-    "id": 0,
-    "common_name": "string",
-    "sci_name": "string",
-    "conservation_status": "string",
-    "image": "string",
+    "id": 2,
+    "common_name": "Snow Goose",
+    "sci_name": "Anser caerulescens",
+    "conservation_status": "Low Concern",
+    "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
+    "sightings": null
   }
 }
 ```
@@ -461,40 +457,37 @@ Method: POST
 
 To receive only Sightings of a specific bird, supply `common_name`.  Otherwise, all Sightings for User are returned.
 
+###### Example Request:
 ```
-URL: /api/users/{user_id}/sightings/
+URL: /api/users/1/sightings/?common_name=Snow%20Goose
 Method: GET
-```
-```json
-{
-    "common_name": "string",
-}
 ```
 ###### Example Response
 ```json
 [
   {
-    "id": 1,
-    "date": "2024-01-25",
-    "location": "string",
-    "lat": 0,
-    "lng": 0,
-    "image": "string",
+    "id": 40,
+    "date": "2024-02-03",
+    "location": "South Beach, FL",
+    "lat": 25.7826123,
+    "lng": -80.1340772,
+    "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
     "user": {
       "id": 1,
-      "email": "string",
-      "first_name": "string",
-      "last_name": "string",
-      "location": "string",
-      "lat": 0,
-      "lng": 0
+      "email": "user1@example.com",
+      "first_name": "Emily",
+      "last_name": "Johnson",
+      "location": "Miami, FL",
+      "lat": 25.7616798,
+      "lng": -80.1917902
     },
     "bird": {
-      "id": 1,
-      "common_name": "string",
-      "sci_name": "string",
-      "conservation_status": "string",
-      "image": "string"
+      "id": 2,
+      "common_name": "Snow Goose",
+      "sci_name": "Anser caerulescens",
+      "conservation_status": "Low Concern",
+      "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
+      "sightings": null
     }
   }
 ]
@@ -502,8 +495,9 @@ Method: GET
 
 ##### Get Sighting Details:
 
+###### Example Request:
 ```
-URL: /api/users/{user_id}/sightings/{id}/
+URL: /api/users/1/sightings/40
 Method: GET
 ```
 
@@ -512,27 +506,28 @@ Method: GET
 ```json
 [
   {
-    "id": 1,
-    "date": "2024-01-25",
-    "location": "string",
-    "lat": 0,
-    "lng": 0,
-    "image": "string",
+    "id": 40,
+    "date": "2024-02-03",
+    "location": "South Beach, FL",
+    "lat": 25.7826123,
+    "lng": -80.1340772,
+    "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
     "user": {
       "id": 1,
-      "email": "string",
-      "first_name": "string",
-      "last_name": "string",
-      "location": "string",
-      "lat": 0,
-      "lng": 0
+      "email": "user1@example.com",
+      "first_name": "Emily",
+      "last_name": "Johnson",
+      "location": "Miami, FL",
+      "lat": 25.7616798,
+      "lng": -80.1917902
     },
     "bird": {
-      "id": 1,
-      "common_name": "string",
-      "sci_name": "string",
-      "conservation_status": "string",
-      "image": "string"
+      "id": 2,
+      "common_name": "Snow Goose",
+      "sci_name": "Anser caerulescens",
+      "conservation_status": "Low Concern",
+      "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
+      "sightings": null
     }
   }
 ]
@@ -542,42 +537,43 @@ Method: GET
 
 ###### Example Request
 ```
-URL: /api/users/{user_id}/sightings/{id}/
+URL: /api/users/1/sightings/40
 Method: PUT
 ```
 ```json
 {
-  "date": "2024-01-25",
-  "location": "string",
-  "image": "string",
-  "bird_id": 0
+  "date": "2024-02-03",
+  "location": "North Beach, FL",
+  "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
+  "bird_id": 2
 }
 ```
 
 ###### Example Response
 ```json
 {
-  "id": 1,
-  "date": "2024-01-25",
-  "location": "string",
-  "lat": 0,
-  "lng": 0,
-  "image": "string",
+  "id": 40,
+  "date": "2024-02-03",
+  "location": "North Beach, FL",
+  "lat": 25.860567,
+  "lng": -80.123494,
+  "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
   "user": {
     "id": 1,
-    "email": "string",
-    "first_name": "string",
-    "last_name": "string",
-    "location": "string",
-    "lat": 0,
-    "lng": 0
+    "email": "user1@example.com",
+    "first_name": "Emily",
+    "last_name": "Johnson",
+    "location": "Miami, FL",
+    "lat": 25.7616798,
+    "lng": -80.1917902
   },
   "bird": {
-    "id": 1,
-    "common_name": "string",
-    "sci_name": "string",
-    "conservation_status": "string",
-    "image": "string"
+    "id": 2,
+    "common_name": "Snow Goose",
+    "sci_name": "Anser caerulescens",
+    "conservation_status": "Low Concern",
+    "image": "https://images.unsplash.com/photo-1542252223-c7f5b1142f93",
+    "sightings": null
   }
 }
 ```
@@ -585,7 +581,7 @@ Method: PUT
 ##### Delete sighting:
 
 ```
-URL: /api/users/{user_id}/sightings/{id}/
+URL: /api/users/1/sightings/40
 Method: DELETE
 ```
 
