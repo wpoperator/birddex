@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from datetime import date
 from jwtdown_fastapi.authentication import Token
 
 
@@ -43,6 +44,15 @@ class DuplicateUserError(ValueError):
 
 
 # Bird Classes
+class BirdSighting(BaseModel):
+    id: int
+    date: date
+    location: str
+    lat: float
+    lng: float
+    image: str
+
+
 class BirdIn(BaseModel):
     common_name: str
     sci_name: str
@@ -56,3 +66,39 @@ class BirdOut(BaseModel):
     sci_name: str
     conservation_status: str
     image: str
+    sightings: list[BirdSighting] | None
+
+
+# Sighting Classes
+class SightingInBase(BaseModel):
+    date: date
+    location: str
+    image: str
+    bird_id: int
+
+
+class SightingIn(SightingInBase):
+    user_id: int
+
+
+class SightingOut(BaseModel):
+    id: int
+    date: date
+    location: str
+    lat: float
+    lng: float
+    image: str
+    user: UserOut
+    bird: BirdOut
+
+
+# Observation Classes
+class Observation(BaseModel):
+    common_name: str
+    sci_name: str
+    location: str
+    image: str | None
+
+
+class ApiError(BaseModel):
+    detail: str

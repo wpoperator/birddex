@@ -1,5 +1,6 @@
 from models import UserOutWithPassword, UserIn
 from queries.pool import pool
+from acl.geocode import get_location
 
 
 class UsersRepo:
@@ -9,14 +10,12 @@ class UsersRepo:
             with pool.connection() as conn:
                 with conn.cursor() as db:
                     db.execute(
-                        '''
+                        """
                         SELECT *
                         FROM users
                         WHERE email = %s
-                        ''',
-                        [
-                            email
-                        ]
+                        """,
+                        [email],
                     )
                     data = db.fetchone()
                     user = UserOutWithPassword(
@@ -27,7 +26,7 @@ class UsersRepo:
                         last_name=data[4],
                         location=data[5],
                         lat=data[6],
-                        lng=data[7]
+                        lng=data[7],
                     )
                     return user
         except Exception as e:
@@ -35,29 +34,27 @@ class UsersRepo:
             return {"message": "error"}
 
     def create(self, info: UserIn, hash_password: str) -> UserOutWithPassword:
-        # call geocode for lat and lng
-        lat = 0
-        lng = 0
+        address = get_location(info.location)
         try:
             with pool.connection() as conn:
                 with conn.cursor() as db:
                     db.execute(
-                        '''
+                        """
                         INSERT INTO users
                             (email, hash_password, first_name,
                              last_name, location, lat, lng)
                         VALUES (%s, %s, %s, %s, %s, %s, %s)
                         RETURNING id
-                        ''',
+                        """,
                         [
                             info.email,
                             hash_password,
                             info.first_name,
                             info.last_name,
                             info.location,
-                            lat,
-                            lng
-                        ]
+                            address[0],
+                            address[1],
+                        ],
                     )
                     id = db.fetchone()[0]
                     return UserOutWithPassword(
@@ -67,8 +64,8 @@ class UsersRepo:
                         first_name=info.first_name,
                         last_name=info.last_name,
                         location=info.location,
-                        lat=lat,
-                        lng=lng
+                        lat=address[0],
+                        lng=address[1],
                     )
         except Exception as e:
             print(e)

@@ -1,5 +1,9 @@
-/* You should probably replace this with your own CSS */
+@import url('https://fonts.googleapis.com/css2?family=Protest+Riot&display=swap');
 
+h1 {
+    font-family: 'Protest Riot', sans-serif;
+    font-size: 3rem;
+}
 .App {
     text-align: center;
 }

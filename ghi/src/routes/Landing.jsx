@@ -1,7 +1,8 @@
 import React from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
-
-import * as Components from '../Components/LandingComp.jsx'
+import { useEffect } from 'react'
+import { useLoginMutation, useSignupMutation } from '../Components/api/birddexApi.js'
+import * as Components from '../styles/LandingComp.jsx'
+import { useNavigate } from 'react-router-dom'
 
 const defaultUserInfo = {
     first_name: '',
@@ -12,103 +13,49 @@ const defaultUserInfo = {
 }
 
 function Landing() {
+    const navigate = useNavigate()
+    // holds the state of the overlay
     const [signIn, toggle] = React.useState(true)
-    const [authUser, setAuthUser] = React.useState(false)
+    // holds the state of the form data
     const [userInfo, setUserInfo] = React.useState(defaultUserInfo)
+    // holds any active error message
+    const [err, setErr] = React.useState(null)
+    // RTK Query state
+    const [login, loginStatus] = useLoginMutation();
+    const [signup, signupStatus] = useSignupMutation();
 
+
+    // on login success navigate, on error display the error
+    useEffect(() => {
+        if (loginStatus.isSuccess || signupStatus.isSuccess) {
+            navigate('/dashboard')
+        }
+        if (loginStatus.isError) {
+            setErr('Invalid login credentials')
+        } else if (signupStatus.isError) {
+            setErr("Invalid signup credentials")
+        }
+    }, [loginStatus, signupStatus, navigate])
+
+    // changes the displayed OverlayComponent
     const reset = () => {
         toggle(!signIn)
         setUserInfo(defaultUserInfo)
+        setErr(null)
     }
 
-    // GET /token, respond accordingly.
-    const getToken = async () => {
-        const url = 'http://localhost:8000/token'
-
-        const fetchConfig = {
-            method: 'get',
-            credentials: 'include',
-        }
-
-        try {
-            const response = await fetch(url, fetchConfig)
-
-            if (response.ok) {
-                const data = await response.json()
-                if (data !== null) {
-                    setAuthUser(true)
-                }
-            } else {
-                // TODO handle unauthorized error
-                // setErr(
-                //     <div className={"alert alert-warning alert-dismissible"} role="alert">{"Invalid request at GET/token API"}</div>
-                // );
-            }
-        } catch (e) {
-            // TODO handle fetch error
-            // setErr(
-            //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
-            // );
-            console.log('Failed to fetch at Get Token API: ' + e)
-        }
-    }
-
-    React.useEffect(() => {
-        getToken()
-    }, [])
-
-    const handleSubmit = async (e) => {
+    // login or signup according to the form used
+    const handleSubmit = (e) => {
         e.preventDefault()
 
-        let url
-        let fetchConfig
         if (e.target.name === 'signInForm') {
-            url = 'http://localhost:8000/token'
-
-            fetchConfig = {
-                method: 'post',
-                credentials: 'include',
-                body: new URLSearchParams({
-                    username: userInfo.email,
-                    password: userInfo.password,
-                }),
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-            }
+            login({email: userInfo.email, password: userInfo.password})
         } else {
-            url = 'http://localhost:8000/api/users'
-
-            fetchConfig = {
-                method: 'post',
-                credentials: 'include',
-                body: JSON.stringify(userInfo),
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            }
-        }
-
-        try {
-            const response = await fetch(url, fetchConfig)
-
-            if (response.ok) {
-                setAuthUser(true)
-            } else {
-                // TODO handle unauthorized error
-                // setErr(
-                //     <div className={"alert alert-warning alert-dismissible"} role="alert">{"Invalid request at Manufacturers API"}</div>
-                // );
-            }
-        } catch (e) {
-            // TODO handle fetch error
-            // setErr(
-            //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
-            // );
-            console.log('Failed to fetch at Users API: ' + e)
+            signup(userInfo)
         }
     }
 
+    // update form data
     const handleChange = (e) => {
         setUserInfo({
             ...userInfo,
@@ -118,105 +65,134 @@ function Landing() {
 
     return (
         <>
-        {authUser ? (<Navigate to="/dashboard" />) : null}
-        <Components.CenteredContainer>
-            <Components.Container>
-                <Components.SignUpContainer $signin={signIn}>
-                    <Components.Form onSubmit={handleSubmit} name="signUpForm">
-                        <Components.Title>Join Us</Components.Title>
-                        <Components.Input
-                            type="text"
-                            placeholder="First Name"
-                            name="first_name"
-                            value={userInfo.firstName}
-                            onChange={handleChange}
-                        />
-                        <Components.Input
-                            type="text"
-                            placeholder="Last Name"
-                            name="last_name"
-                            value={userInfo.lastName}
-                            onChange={handleChange}
-                        />
-                        <Components.Input
-                            type="location"
-                            placeholder="Location"
-                            name="location"
-                            value={userInfo.location}
-                            onChange={handleChange}
-                        />
-                        <Components.Input
-                            type="email"
-                            placeholder="Email"
-                            name="email"
-                            value={userInfo.email}
-                            onChange={handleChange}
-                        />
-                        <Components.Input
-                            type="password"
-                            placeholder="Password"
-                            name="password"
-                            value={userInfo.password}
-                            onChange={handleChange}
-                        />
-                        <Components.Button>Sign Up</Components.Button>
-                    </Components.Form>
-                </Components.SignUpContainer>
+            <Components.CenteredContainer>
+                <Components.Container>
+                    <Components.SignUpContainer $signin={signIn}>
+                        <Components.Form
+                            onSubmit={handleSubmit}
+                            name="signUpForm"
+                        >
+                            <Components.Title>Join Us</Components.Title>
+                            {err ? (
+                                <div
+                                    className={
+                                        'alert alert-danger alert-dismissible'
+                                    }
+                                    role="alert"
+                                >
+                                    {err}
+                                </div>
+                            ) : null}
+                            <Components.Input
+                                type="text"
+                                placeholder="First Name"
+                                name="first_name"
+                                autoComplete="given-name"
+                                value={userInfo.firstName}
+                                onChange={handleChange}
+                            />
+                            <Components.Input
+                                type="text"
+                                placeholder="Last Name"
+                                name="last_name"
+                                autoComplete="family-name"
+                                value={userInfo.lastName}
+                                onChange={handleChange}
+                            />
+                            <Components.Input
+                                type="location"
+                                placeholder="Location"
+                                name="location"
+                                autoComplete="location"
+                                value={userInfo.location}
+                                onChange={handleChange}
+                            />
+                            <Components.Input
+                                type="email"
+                                placeholder="Email"
+                                name="email"
+                                autoComplete="email"
+                                value={userInfo.email}
+                                onChange={handleChange}
+                            />
+                            <Components.Input
+                                type="password"
+                                placeholder="Password"
+                                name="password"
+                                autoComplete="new-password"
+                                value={userInfo.password}
+                                onChange={handleChange}
+                            />
+                            <Components.Button>Sign Up</Components.Button>
+                        </Components.Form>
+                    </Components.SignUpContainer>
 
-                <Components.SignInContainer $signin={signIn}>
-                    <Components.Form onSubmit={handleSubmit} name="signInForm">
-                        <Components.Title>Sign in</Components.Title>
-                        <Components.Input
-                            type="email"
-                            placeholder="Email"
-                            name="email"
-                            value={userInfo.email}
-                            onChange={handleChange}
-                        />
-                        <Components.Input
-                            type="password"
-                            placeholder="Password"
-                            name="password"
-                            value={userInfo.password}
-                            onChange={handleChange}
-                        />
-                        <Components.Anchor href="#">
-                            Forgot your password?
-                        </Components.Anchor>
-                        <Components.Button>Sigin In</Components.Button>
-                    </Components.Form>
-                </Components.SignInContainer>
+                    <Components.SignInContainer $signin={signIn}>
+                        <Components.Form
+                            onSubmit={handleSubmit}
+                            name="signInForm"
+                        >
+                            <Components.Title>Sign in</Components.Title>
+                            {err ? (
+                                <div
+                                    className={
+                                        'alert alert-danger alert-dismissible'
+                                    }
+                                    role="alert"
+                                >
+                                    {err}
+                                </div>
+                            ) : null}
+                            <Components.Input
+                                type="email"
+                                placeholder="Email"
+                                name="email"
+                                autoComplete="email"
+                                value={userInfo.email}
+                                onChange={handleChange}
+                            />
+                            <Components.Input
+                                type="password"
+                                placeholder="Password"
+                                name="password"
+                                autoComplete="current-password"
+                                value={userInfo.password}
+                                onChange={handleChange}
+                            />
+                            <Components.Button>Sigin In</Components.Button>
+                        </Components.Form>
+                    </Components.SignInContainer>
 
-                <Components.OverlayContainer $signin={signIn}>
-                    <Components.Overlay $signin={signIn}>
-                        <Components.LeftOverlayPanel $signin={signIn}>
-                            <Components.Title>
-                                Birds! Birds! Everywhere!
-                            </Components.Title>
-                            <Components.Paragraph>
-                                Back to birding
-                            </Components.Paragraph>
-                            <Components.GhostButton onClick={reset}>
-                                Sign In
-                            </Components.GhostButton>
-                        </Components.LeftOverlayPanel>
+                    <Components.OverlayContainer $signin={signIn}>
+                        <Components.Overlay $signin={signIn}>
+                            <Components.LeftOverlayPanel $signin={signIn}>
+                                <Components.Title>
+                                    Birds! Birds! Everywhere!
+                                </Components.Title>
+                                <Components.Paragraph>
+                                    Back to birding
+                                </Components.Paragraph>
+                                <Components.GhostButton onClick={reset}>
+                                    Sign In
+                                </Components.GhostButton>
+                            </Components.LeftOverlayPanel>
 
-                        <Components.RightOverlayPanel $signin={signIn}>
-                            <Components.Title>
-                                Start birding today!
-                            </Components.Title>
-                            <Components.Paragraph>
-                                Sign up and begin your birding journey with our
-                                growing community.
-                            </Components.Paragraph>
-                            <Components.GhostButton onClick={reset}>
-                                Sigin Up
-                            </Components.GhostButton>
-                        </Components.RightOverlayPanel>
-                    </Components.Overlay>
-                </Components.OverlayContainer>
-            </Components.Container>
-        </Components.CenteredContainer>
+                            <Components.RightOverlayPanel $signin={signIn}>
+                                <Components.Title>
+                                    Start birding today!
+                                </Components.Title>
+                                <Components.Paragraph>
+                                    Sign up and begin your birding journey with
+                                    our growing community.
+                                </Components.Paragraph>
+                                <Components.GhostButton onClick={reset}>
+                                    Sigin Up
+                                </Components.GhostButton>
+                            </Components.RightOverlayPanel>
+                        </Components.Overlay>
+                    </Components.OverlayContainer>
+                </Components.Container>
+            </Components.CenteredContainer>
         </>
     )
 }

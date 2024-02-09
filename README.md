@@ -1,7 +1,7 @@
 ***
-# :baby_chick: :bird: :rooster: :parrot: :owl: :swan: :eagle: :duck: :turkey:
+# :baby_chick: :bird: :owl:
 # Bird Dex
-# :dove: :peacock: :penguin: :chicken: :poultry_leg: :feather: :dodo:
+# :eagle: :duck: :turkey:
 
 ## Team:
 
@@ -11,7 +11,9 @@
 - **Phil Bunker - Docs Lead - Establish Docs formatting SOP, approve Docs from team**
 
 ***
+
 ### Index
+
 [Getting Started](#getting-started-hatching_chick)
 [Design](#design)
 [Database Schemas](#database-schemas)
@@ -19,8 +21,11 @@
 [Third-Party API's](#third-party-apis)
 
 ***
+
 ***
+
 ## Getting Started :hatching_chick:
+
 [Top](#index)
 
 **Make sure you have Docker, Git, and Node.js 18.2 or above**
@@ -46,12 +51,15 @@ docker-compose up
 - View the project in the browser: http://localhost:5173/
 
 ***
+
 ***
 
 ## Design
+
 [Top](#index)
 
 ***
+
 ### Description
 
 This bird watching app comprises three main pages:
@@ -65,39 +73,53 @@ The "All Birds" page presents a grid of all bird species within the app, visuall
 With a focus on simplicity, the app aims to enhance your bird watching experience by efficiently organizing sightings and providing valuable species information.
 
 ***
+
 ### Front End Wireframe
+
 ![Front End Wireframe](docs/Wireframe.png)
 
 ***
+
 ### Project Diagram
+
 ![Project Diagram](docs/Project-Diagram.png)
 
 ***
+
 ### Entity Relationship Diagram
+
 ![Entity Relationship Diagram](docs/Entity-Relationship-Diagram.png)
 
 ***
+
 ### Definition of Terms
 
 #### User
+
 Stored as a record in the `users` table. User is expected to use their email address as their login name, which has a Unique constraint to prevent duplicate usernames. First name, last name and location are recorded on user sign up. Geocoding is performed on user creation to record latitude and longitude for the user for the "Nearby Sightings" feature utilizing the eBirds API.
 
 #### Bird
+
 Each bird is a record in the `birds` table, pulled via a poller from the Nuthatch API. Each record includes: common name, scientific name, and conservation status.
 
 #### Sighting
+
 A sighting is a recorded observation of a bird, with details such as date, location, and bird type, referencing the `birds` table for additional information. A user may have many sightings, and a bird may have many sightings.
 
 #### Image
+
 Images are stored as records in the `images` table. An image can reference either a bird from the `birds` table (Nuthatch) or a recorded sighting via the `sightings` table. A sighting may have many images, and a bird may have many images.
 
 ***
+
 ***
 
 ## Database Schemas
+
 [Top](#index)
 
 ###### Users
+
 ```
     CREATE TABLE users (
         id SERIAL PRIMARY KEY NOT NULL,
@@ -110,7 +132,9 @@ Images are stored as records in the `images` table. An image can reference eithe
         lng FLOAT NOT NULL
     )
 ```
+
 ###### Images
+
 ```
     CREATE TABLE images (
         id SERIAL PRIMARY KEY NOT NULL,
@@ -119,7 +143,9 @@ Images are stored as records in the `images` table. An image can reference eithe
         sighting INTEGER REFERENCES sightings(id) NOT NULL
     )
 ```
+
 ###### Birds
+
 ```
     CREATE TABLE birds (
         id SERIAL PRIMARY KEY NOT NULL,
@@ -128,41 +154,43 @@ Images are stored as records in the `images` table. An image can reference eithe
         conservation_status VARCHAR(100) NOT NULL
     )
 ```
+
 ###### Sightings
+
 ```
     CREATE TABLE sightings (
         id SERIAL PRIMARY KEY NOT NULL,
         date DATE NOT NULL,
         lat FLOAT NOT NULL,
         lng FLOAT NOT NULL,
-        bird INTEGER REFERENCES birds(id) NOT NULL,
+        bird_id INTEGER REFERENCES birds(id) NOT NULL,
         user_id INTEGER REFERENCES users(id) NOT NULL
     )
 ```
 
 ***
+
 ***
 
 ## Local API Descriptions:
+
 [Top](#index)
 
-### User interactions:
+### User interactions
 
 ### Authentication:
 
-Birddex uses a PostgreSQL relational database. The backend communicates with the database through a pscyopg connection.
 
-| Action                         | Method | URL                                            |
-| -                              | :-:    | -                                              |
-| Create User                    | POST   | `/api/users`                                   |
-| Login                          | POST   | `/token`                                       |
-| Check User Status              | GET    | `/token`                                       |
-| Logout                         | DELETE | `/token`                                       |
+| Action            | Method | URL          |
+| ----------------- | :----: | ------------ |
+| Create User       |  POST  | `/api/users` |
+| Login             |  POST  | `/token`     |
+| Check User Status |  GET   | `/token`     |
+| Logout            | DELETE | `/token`     |
 
 ##### Create User:
 
-To create a user ...
-
+###### Example Request:
 ```
 URL: /api/users/
 Method: POST
@@ -176,6 +204,7 @@ Method: POST
   "location": "string"
 }
 ```
+###### Example Response:
 ```json
 {
   "access_token": "string",
@@ -192,39 +221,34 @@ Method: POST
 }
 ```
 
-#### User Interactions Diagram
-
-![Birddex Users Diagram](docs\birddex-user-diagram.png)
-
-#### Check user status
-
+##### User Login:
+###### Example Request:
 ```
 URL: /token
 Method: POST
+Content-Type: application/x-www-form-urlencoded
 ```
-```json
-{
-  "email": "string",
-  "password": "string"
-}
 ```
-###### Example Response
+email=string&password=string
+```
+###### Example Response:
 ```json
 {
   "access_token": "string",
   "token_type": "Bearer"
 }
 ```
+
+#### User Interactions Diagram:
+![Birddex Users Diagram](docs/birddex-user-diagram.png)
+
 ##### Check User Status:
-
-To check a User status ...
-
+###### Example Request:
 ```
 URL: /token
 Method: GET
 ```
-
-###### Example Response
+###### Example Response:
 Returns null if no user, or:
 ```json
 {
@@ -244,81 +268,181 @@ Returns null if no user, or:
 
 ##### User Logout:
 
-To logout a user ...
-
+###### Example Request:
 ```
 URL: /token
 Method: DELETE
 ```
-
-###### Example Response
-```json
-{
-  "success": true
-}
+###### Example Response:
+```
+true
 ```
 
 ***
-### Sightings:
 
-| Action                         | Method | URL                                            |
-| -                              | :-:    | -                                              |
-| Create Sighting                | POST   | `/api/users/{user_id}/sightings`               |
-| List Sightings                 | GET    | `/api/users/{user_id}/sightings`               |
-| Show Sighting                  | GET    | `/api/users/{user_id}/sightings/{id}`          |
-| Update Sightings               | PUT    | `/api/users/{user_id}/sightings/{id}`          |
-| Delete Sighting                | DELETE | `/api/users/{user_id}/sightings/{id}`          |
+### Birds Actions
+
+| Action      | Method | URL               |
+| ----------- | :----: | ----------------- |
+| Create Bird |  POST  | `/api/birds`      |
+| List Birds  |  GET   | `/api/birds`      |
+| Get Bird    |  GET   | `/api/birds/{id}` |
+| Update Bird |  PUT   | `/api/birds/{id}` |
+| Delete Bird | DELETE | `/api/birds/{id}` |
+
+##### Create Bird:
+
+###### Example Request:
+```
+URL: /api/birds/
+Method: POST
+```
+```json
+{
+  "common_name": "string",
+  "sci_name": "string",
+  "conservation_status": "string",
+  "image": "string"
+}
+```
+###### Example Response:
+```json
+{
+  "id": 0,
+  "common_name": "string",
+  "sci_name": "string",
+  "conservation_status": "string",
+  "image": "string"
+}
+```
+
+##### List Birds:
+
+To receive information about a specific bird, supply `common_name` or `sci_name`.  Otherwise, all birds are returned.
+
+###### Example Request:
+```
+URL: /api/birds/
+Method: GET
+```
+```json
+{
+  "common_name": "string",
+  "sci_name": "string"
+}
+```
+###### Example Response:
+```json
+[
+  {
+    "id": 0,
+    "common_name": "string",
+    "sci_name": "string",
+    "conservation_status": "string",
+    "image": "string"
+  }
+]
+```
+
+***
+
+### Sightings Actions
+
+| Action           | Method | URL                                   |
+| ---------------- | :----: | ------------------------------------- |
+| Create Sighting  |  POST  | `/api/users/{user_id}/sightings`      |
+| List Sightings   |  GET   | `/api/users/{user_id}/sightings`      |
+| Show Sighting    |  GET   | `/api/users/{user_id}/sightings/{id}` |
+| Update Sightings |  PUT   | `/api/users/{user_id}/sightings/{id}` |
+| Delete Sighting  | DELETE | `/api/users/{user_id}/sightings/{id}` |
 
 ##### Create sighting:
-
-To create a sighting for a user ...
 
 ```
 URL: /api/users/{user_id}/sightings/
 Method: POST
 ```
-
-###### Example Response
 ```json
 {
-  "success": true
+  "date": "2024-01-25",
+  "location": "string",
+  "image": "string",
+  "bird_id": 0
+}
+```
+###### Example Response
+
+```json
+{
+  "id": 0,
+  "date": "2024-01-25",
+  "location": "string",
+  "lat": 0,
+  "lng": 0,
+  "image": "string",
+  "user": {
+    "id": 0,
+    "email": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "location": "string",
+    "lat": 0,
+    "lng": 0
+  },
+  "bird": {
+    "id": 0,
+    "common_name": "string",
+    "sci_name": "string",
+    "conservation_status": "string",
+    "image": "string"
+  }
 }
 ```
 
-##### List Sightings:
+##### List Sightings By User:
 
-To list all sightings for a user ...
+To receive only Sightings of a specific bird, supply `common_name`.  Otherwise, all Sightings for User are returned.
 
 ```
 URL: /api/users/{user_id}/sightings/
 Method: GET
 ```
-
-###### Example Response
 ```json
 {
-  "sightings": [
-    {
-      "id": 4,
-      "date": "2024-01-12T15:30:00Z",
-      "location": "Houston, TX",
-      "bird": {
-        "common_name": "Black-bellied Whistling-Duck",  // From `birds`
-        "sciName": "Dendrocygna autumnalis",
-        "images": [                                     // From `images`
-          "https://images.unsplash.com/photo-1643650997626-0124dbb98261",
-          "https://images.unsplash.com/photo-1644610901347-b05ec91bb9b2",
-          "https://images.unsplash.com/photo-1641995171363-9bc67bfb1b7c"
-        ]
-      }
-    }
-  ]
+    "common_name": "string",
 }
 ```
+###### Example Response
+```json
+[
+  {
+    "id": 0,
+    "date": "2024-01-25",
+    "location": "string",
+    "lat": 0,
+    "lng": 0,
+    "image": "string",
+    "user": {
+      "id": 0,
+      "email": "string",
+      "first_name": "string",
+      "last_name": "string",
+      "location": "string",
+      "lat": 0,
+      "lng": 0
+    },
+    "bird": {
+      "id": 0,
+      "common_name": "string",
+      "sci_name": "string",
+      "conservation_status": "string",
+      "image": "string"
+    }
+  }
+]
+```
 
-##### Show Sightings:
-
-To show a sighting for a user ...
+##### Get Sighting Details:
 
 ```
 URL: /api/users/{user_id}/sightings/{id}/
@@ -326,31 +450,77 @@ Method: GET
 ```
 
 ###### Example Response
+
 ```json
-{
-  "id": int,
-  "image": string, // get image from images db
-  "date": date,
-  "lat": float,
-  "lng": float,
-  "bird": int,   // birds Foreign Key
-  "user_id": int // users Foreign Key
-}
+[
+  {
+    "id": 0,
+    "date": "2024-01-25",
+    "location": "string",
+    "lat": 0,
+    "lng": 0,
+    "image": "string",
+    "user": {
+      "id": 0,
+      "email": "string",
+      "first_name": "string",
+      "last_name": "string",
+      "location": "string",
+      "lat": 0,
+      "lng": 0
+    },
+    "bird": {
+      "id": 0,
+      "common_name": "string",
+      "sci_name": "string",
+      "conservation_status": "string",
+      "image": "string"
+    }
+  }
+]
 ```
 
 ##### Update sighting:
 
-To update a sighting for a user ...
-
+###### Example Request
 ```
 URL: /api/users/{user_id}/sightings/{id}/
 Method: PUT
+```
+```json
+{
+  "date": "2024-01-25",
+  "location": "string",
+  "image": "string",
+  "bird_id": 0
+}
 ```
 
 ###### Example Response
 ```json
 {
-  ...
+  "id": 0,
+  "date": "2024-01-25",
+  "location": "string",
+  "lat": 0,
+  "lng": 0,
+  "image": "string",
+  "user": {
+    "id": 0,
+    "email": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "location": "string",
+    "lat": 0,
+    "lng": 0
+  },
+  "bird": {
+    "id": 0,
+    "common_name": "string",
+    "sci_name": "string",
+    "conservation_status": "string",
+    "image": "string"
+  }
 }
 ```
 
@@ -364,103 +534,16 @@ Method: DELETE
 ```
 
 ###### Example Response
-```json
-{
-  ...
-}
-```
 
+```
+true
+```
 ***
 
-### Birds:
-
-| Action                         | Method | URL                                            |
-| -                              | :-:    | -                                              |
-| Create Bird                    | POST   | `/api/birds`                                   |
-| List Birds                     | GET    | `/api/birds`                                   |
-| Get Bird                       | GET    | `/api/birds/{id}`                              |
-| Update Bird                    | PUT    | `/api/birds/{id}`                              |
-| Delete Bird                    | DELETE | `/api/birds/{id}`                              |
-
-##### Create Bird:
-
-To create a bird ...
-
-```
-URL: /api/birds/
-Method: POST
-```
-
-```json
-{
-  ...
-}
-```
-
-##### List Birds:
-
-To list all birds ...
-
-```
-URL: /api/birds/
-Method: GET
-```
-
-```json
-{
-  ...
-}
-```
-
-##### Get Bird:
-
-To get bird ...
-
-```
-URL: /api/birds/{id}
-Method: GET
-```
-
-```json
-{
-  ...
-}
-```
-
-##### Update Bird:
-
-To update a bird ...
-
-```
-URL: /api/birds/{id}/
-Method: POST
-```
-
-```json
-{
-  ...
-}
-```
-
-##### Create Bird:
-
-To create a bird ...
-
-```
-URL: /api/birds/{id}/
-Method: POST
-```
-
-```json
-{
-  ...
-}
-```
-
-***
 ***
 
 ## Third-Party API's
+
 [Top](#index)
 
 ***
@@ -469,7 +552,8 @@ Method: POST
 
 Used to get recent user-submitted bird sightings in the region or by User's latitude and longitude.
 
-```Recent observations in a region (eg. region_code: "US")```
+`Recent observations in a region (eg. region_code: "US")`
+
 ```
 URL: https://api.ebird.org/v2/data/obs/{region_code}/recent/
 Method: GET
@@ -478,13 +562,14 @@ Header: "X-eBirdApiToken": "{key}"
 
 ```json
 {
-  "back": 1-30             // default: 14; The number of days back to fetch observations.
+    "back": 1-30             // default: 14; The number of days back to fetch observations.
   "maxResults" 1-10000     // default: (all); Only fetch this number of observations.
   "r": "any location code" // default: (none); Fetch observations from up to 10 locations.
 }
 ```
 
-```Recent nearby observations```
+`Recent nearby observations`
+
 ```
 URL: https://api.ebird.org/v2/data/obs/geo/recent/
 Method: GET
@@ -502,6 +587,7 @@ Method: GET
 ```
 
 ###### Example Result:
+
 ```json
 [
   {
@@ -534,13 +620,18 @@ Method: GET
   }
 ]
 ```
+
 ### Nuthatch
 
-Queried on a poller to build local ```Birds``` table.  Used to provide bird information: Scientific name, common name, wingspan, and home region.  Poller will only query for results where ```hasImg``` is ```true```.  ```pageSize``` is limited to 100.
+Queried on a poller to build local ```Birds``` table.  Used to provide bird information: an image url, scientific name, common name, and conservation status.  The poller will only query for results where ```hasImg``` is ```true```.  ```pageSize``` is limited to 100.
 
-| Action                         | Method | URL                                            |
-| -                              | :-:    | -                                              |
-| List Birds                     | GET    | `https://nuthatch.lastelm.software/v2/birds`   |
+The function `get_birds(pageNum=1, pageSize=100)` can be called from the module `acl.nuthatch` and takes optional arguments for page number, and page size. It returns a list of BirdIn objects.
+
+The poller.py polls bird data from the nuthatch api every 60 minutes. It will automatically retrieve an initial instance of bird data by calling the get_bird_data function. The poller will poll a maximum of 3 pages of bird data (each consisting of 100 birds) and will reset to 1 after 3 pages.
+
+| Action     | Method | URL                                          |
+| ---------- | :----: | -------------------------------------------- |
+| List Birds |  GET   | `https://nuthatch.lastelm.software/v2/birds` |
 
 ```
 URL: https://nuthatch.lastelm.software/v2/birds/
@@ -551,6 +642,7 @@ Header:
 ```
 
 ###### Example Query Parameters:
+
 ```json
 {
   "page": 1,
@@ -561,6 +653,7 @@ Header:
 ```
 
 ###### Example Response:
+
 ```json
 {
   "entities": [
@@ -575,9 +668,7 @@ Header:
       "name": "Black-bellied Whistling-Duck",
       "id": 1,
       "sciName": "Dendrocygna autumnalis",
-      "region": [
-        "North America"
-      ],
+      "region": ["North America"],
       "family": "Anatidae",
       "order": "Anseriformes",
       "status": "Low Concern"
@@ -592,9 +683,7 @@ Header:
       "name": "Snow Goose",
       "id": 4,
       "sciName": "Anser caerulescens",
-      "region": [
-        "North America"
-      ],
+      "region": ["North America"],
       "family": "Anatidae",
       "order": "Anseriformes",
       "status": "Low Concern"
@@ -602,28 +691,33 @@ Header:
   ]
 }
 ```
+
 ***
+
 ### Google Geocoding
 
-
-| Action                         | Method | URL                                                  |
-| -                              | :-:    | -                                                    |
-| Get Geocode                    | GET    | `https://maps.googleapis.com/maps/api/geocode/json`  |
+| Action      | Method | URL                                                 |
+| ----------- | :----: | --------------------------------------------------- |
+| Get Geocode |  GET   | `https://maps.googleapis.com/maps/api/geocode/json` |
 
 ```
 URL: https://maps.googleapis.com/maps/api/geocode/json/
 Method: GET
 Header:
-  "address": "string"
+  "address": string
   "api-key": {key}
 ```
 
 ###### Example Query Parameters:
+
 ```json
+
 ```
 
 ###### Example Response:
+
 ```json
+
 ```
 
 ### (Stretch Goal) Bird Classifier
@@ -638,14 +732,18 @@ Header:
   "x-rapidapi-host": "bird-classifier.p.rapidapi.com"
   "x-rapidapi-key": "{key}"
 ```
+
 ###### Example Query Parameters:
+
 ```json
 {
   "results": 5,
   "image": "Base64-encoded binary image data"
 }
 ```
+
 ###### Example Response:
+
 ```json
 [
   {
@@ -672,4 +770,5 @@ Header:
 ```
 
 ***
+
 ***

@@ -1,111 +1,183 @@
-import {useState, useEffect} from "react";
-import { Navigate } from "react-router-dom";
-import Carousel from "../Components/Carousel"
+import Accordion from '../Components/Accordion'
+import RBCarousel from '../Components/RBCarousel'
+import {
+    useGetTokenQuery,
+    useLazyGetSightingsQuery,
+    useLazyGetObservationsQuery,
+} from '../Components/api/birddexApi'
+import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 function Dashboard() {
-    const [authUser, setAuthUser] = useState(true);
-    // GET /token, respond accordingly.
-    const getToken = async () => {
-        const url = 'http://localhost:8000/token'
+    const navigate = useNavigate()
+    // holds any active error message
+    const [err, setErr] = useState(null)
+    // loads the active user's credentials
+    const {
+        data: user,
+        error: userError,
+        isLoading: userLoading,
+    } = useGetTokenQuery()
+    // fetch function for user's sightings
+    const [
+        fetchSightings,
+        { data: sightings, error: sightingsError, isLoading: sightingsLoading },
+    ] = useLazyGetSightingsQuery()
 
-        const fetchConfig = {
-            method: 'get',
-            credentials: 'include',
-        }
+    // Query nearby observations API
+    const [
+        fetchObservations,
+        {
+            data: observations,
+            error: observationsError,
+            isLoading: observationsLoading,
+        },
+    ] = useLazyGetObservationsQuery()
 
-        try {
-            const response = await fetch(url, fetchConfig)
-
-            if (response.ok) {
-                const data = await response.json()
-                if (data === null) {
-                    setAuthUser(false)
-                }
-            } else {
-                // TODO handle unauthorized error
-                // setErr(
-                //     <div className={"alert alert-warning alert-dismissible"} role="alert">{"Invalid request at GET/token API"}</div>
-                // );
-            }
-        } catch (e) {
-            // TODO handle fetch error
-            // setErr(
-            //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
-            // );
-            console.log('Failed to fetch at Get Token API: ' + e)
-        }
-    }
-
+    // if the user is logged in and validated, fetch their sightings,
+    // if error, set the error message
     useEffect(() => {
-        getToken()
-    }, [])
-
-    const logout = async () => {
-        const url = 'http://localhost:8000/token'
-
-        const fetchConfig = {
-            method: 'delete',
-            credentials: 'include',
-            credentials: 'include',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
+        if (!userLoading && user !== null) {
+            fetchSightings(user.user.id)
+            fetchObservations()
         }
-
-        try {
-            const response = await fetch(url, fetchConfig)
-
-            if (response.ok) {
-                setAuthUser(false)
-            } else {
-                // TODO handle unauthorized error
-                // setErr(
-                //     <div className={"alert alert-warning alert-dismissible"} role="alert">{"Invalid request at Manufacturers API"}</div>
-                // );
-            }
-        } catch (e) {
-            // TODO handle fetch error
-            // setErr(
-            //     <div className={"alert alert-danger alert-dismissible"} role="alert">{"Failed to fetch at Manufacturers API: " + e}</div>
-            // );
-            console.log('Failed to fetch at Users API: ' + e)
+        if (userError) {
+            setErr(userError)
         }
-    }
+    }, [user, userError, userLoading, fetchSightings, fetchObservations])
 
-    const birds = [
-        {
-            id: 1,
-            common_name: "Blue jay",
-            image: "",
-            scientific_name: "",
-            region: "",
-            status: ""
-        },
-        {
-            id: 2,
-            common_name: "Eagle",
-            image: "",
-            scientific_name: "",
-            region: "",
-            status: ""
-        },
-        {
-            id: 3,
-            common_name: "Hawk",
-            image: "",
-            scientific_name: "",
-            region: "",
-            status: ""
-        }
-    ]
+    // if the user is logged in and validated, render the Dashboard,
+    // otherwise render a landing page directing them to '/'
     return (
         <>
-        {authUser ? null : <Navigate to="/" />}
-        <div style={{ marginTop: '30px', marginBottom: '90px' }}>
-            <Carousel cards={birds}/>
-        </div>
+            {!userLoading && user !== null ? (
+                <>
+                    <div id="title" className="d-flex">
+                        <h1 className="py-3">
+                            Welcome {user.user.first_name}!
+                        </h1>
+                    </div>
+                    <div className="row dashrow mb-5">
+                        <div className="col-md">
+                            <h3 className="py-2">Birds Seen</h3>
+                            {err ? (
+                                <div
+                                    className={
+                                        'alert alert-danger alert-dismissible'
+                                    }
+                                    role="alert"
+                                >
+                                    {err}
+                                </div>
+                            ) : null}
+                            {typeof sightingsLoading !== 'undefined' ? (
+                                sightingsLoading ? (
+                                    <p>Loading...</p>
+                                ) : sightingsError ? (
+                                    setErr(sightingsError)
+                                ) : sightings ? (
+                                    <RBCarousel info={sightings} />
+                                ) : null
+                            ) : null}
+                        </div>
+                        <div className="col-md">
+                            <h3 className="py-2">Nearby Observations</h3>
+                            {err ? (
+                                <div
+                                    className={
+                                        'alert alert-danger alert-dismissible'
+                                    }
+                                    role="alert"
+                                >
+                                    {err}
+                                </div>
+                            ) : null}
+                            {typeof observationsLoading !== 'undefined' ? (
+                                observationsLoading ? (
+                                    <p>Loading...</p>
+                                ) : observationsError ? (
+                                    setErr(observationsError)
+                                ) : observations ? (
+                                    <RBCarousel info={observations} />
+                                ) : null
+                            ) : null}
+                        </div>
+                    </div>
+                    <div className="mb-5">
+                        <div className="d-flex justify-content-evenly">
+                            <div className="col">
+                                <h3 className="py-2">All Sightings:</h3>
+                            </div>
+                            <div className="col d-flex justify-content-end pb-2">
+                                <button
+                                    className="btn btn-success btn-lg px-3"
+                                    onClick={() => navigate('/birds')}
+                                >
+                                    + Add Sighting
+                                </button>
+                            </div>
+                        </div>
+                        {err ? (
+                            <div
+                                className={
+                                    'alert alert-danger alert-dismissible'
+                                }
+                                role="alert"
+                            >
+                                {err}
+                            </div>
+                        ) : null}
+                        {typeof sightingsLoading !== 'undefined' ? (
+                            sightingsLoading ? (
+                                <p>Loading...</p>
+                            ) : sightingsError ? (
+                                setErr(sightingsError)
+                            ) : sightings ? (
+                                sightings.length > 0 ? (
+                                    <Accordion info={sightings} />
+                                ) : (
+                                    <h4 className="m-3">
+                                        You currently have no sightings. Get out
+                                        there and see some birds!
+                                    </h4>
+                                )
+                            ) : null
+                        ) : null}
+                    </div>
+                </>
+            ) : (
+                <>
+                    <h1>Birddex</h1>
+                    <div className="row justify-content-center">
+                        <div className="col text-center">
+                            <img
+                                className="hero-image"
+                                id="hero"
+                                src="\flock-of-flying-birds-vector.png"
+                                alt="Flock of flying birds"
+                            />
+                        </div>
+                    </div>
+                    {err ? (
+                        <div
+                            className={'alert alert-danger alert-dismissible'}
+                            role="alert"
+                        >
+                            {err}
+                        </div>
+                    ) : null}
+                    <div>
+                        <button
+                            className="btn btn-primary"
+                            onClick={() => navigate('/')}
+                        >
+                            Sign In
+                        </button>
+                    </div>
+                </>
+            )}
         </>
     )
 }
 
-export default Dashboard;
+export default Dashboard
