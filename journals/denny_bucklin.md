@@ -10,27 +10,58 @@
 #### Frontend
 - **Utilizes one or more hooks or RTK method**: I created the login and signup logic on `Landing.jsx`. It uses RTK Query endpoints to handle loading, posting, and deleting the token.
 - **A click-handler or use of useEffect**: I created a `useEffect` hook to handle navigating from **Landing** after a successful account creation or login.
-- **Gets/updates remote data using appropriate method**: **Landing** gets/updates the token bast on JWTdown backend logic and our server's data.
+- **Gets/updates remote data using appropriate method**: **Landing** gets/updates the token based on JWTdown backend logic and our server's data.
 
 ***
 
-#### Day X - Date: 01/17/2024
+#### Day 19 - Date: 02/09/2024
 
 ##### Tasks/Issues:
 
-something
+Today is the last day before grading. This project has been an eye opening experience. I definitely want to remember these experiences and bring what I've learned into a real production environment. In particular, journaling has been incredibly helpful, although some days I spend more time journaling and writing Merge Requests than on writing code! But I have plenty of notes to review and learn from due to this experience. Working with a group has helped me to learn about my strengths and weaknesses in a dev team, and I'm looking forward to do more collaborative work in the future.
 
-##### Progress:
-
-something
-
-##### Next Steps:
-
-Something else
+We'll merge our last changes and possibly demo today!
 
 ##### Blockers:
 
-anything
+We have polish items to achieve, but MVP is complete and we are ready to demo!
+
+***
+
+#### Day 18 - Date: 02/08/2024
+
+##### Tasks/Issues:
+
+We are deployed!
+
+##### Progress:
+
+_I created a `renderList` function on **Dashboard** to reduce ternary chaining. We have a common pattern, when using fetch data, of checking for existence and error before rendering. Accordion List broke the pattern, so I extracted the last part, and now the pattern in the JSX code is preserved._
+
+```javascript
+    {typeof observationsLoading !== 'undefined' ? (
+         observationsLoading ? (
+             <p>Loading...</p>
+         ) : observationsError ? (
+             setErr(observationsError)
+         ) : observations ? (
+             <RBCarousel info={observations} />
+         ) : null
+    ) : null}
+```
+
+I created issues for outstanding polish items and stretch goals.
+
+_The live server doesn't allow connections via url except to index._
+
+##### Next Steps:
+
+Work on stretch goals and polish the site.
+
+##### Blockers:
+
+Styled-components doesn't play well with @media for some reason.<br>
+[This may be related](https://stackoverflow.com/questions/72602422/how-to-override-styles-with-higher-specificity-styled-components)
 
 ***
 
