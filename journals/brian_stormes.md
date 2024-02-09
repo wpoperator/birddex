@@ -1,4 +1,60 @@
 
+#### Day 5 - Date: 01/26/2024
+
+##### Tasks/Issues:
+- Responsive Landing
+##### Progress:
+- 25%
+##### Next Steps:
+- finish converting landing.jsx form using styled components to standard jsx.
+##### Blockers:
+- I was trying to edit the existing code but I found it more fruitfull to start over.
+
+***
+#### Day 4 - Date: 01/25/2024
+
+##### Tasks/Issues:
+- Edit users.py and geocode error handling to ensure its in accordance with pydantic.
+- Remove unnecessary comments/ console.logs and dead code.
+##### Progress:
+- Complete
+
+##### Next Steps:
+- Stretch goals- Responsive Landing
+##### Blockers:
+- None
+
+***
+#### Day 3 - Date: 01/24/2024
+
+##### Tasks/Issues:
+- Assist team in deployment.
+- We found a small issue within my unit test which was causing it to fail on main during deployment even though it was passing on the branches and development. The code was edited and passes on deployment
+##### Progress:
+- Complete
+
+##### Next Steps:
+- Polish/ remove dead code/ remove console.logs
+##### Blockers:
+- None
+
+***
+
+#### Day 2 - Date: 01/23/2024
+
+##### Tasks/Issues:
+- Responsive Landing
+##### Progress:
+- It's not going well at all.
+##### Next Steps:
+- Seek assistance from seirs
+##### Blockers:
+- I've managed to get the forms to shift vertically but the overlays refuse to co-operate. I've tried using flex and using media quiries but to no avail. the media quiries won't even take affect and its odd as i tested the new css settings for 480 and 320 screen width directly within the css components but when i plug them into a media query they do nothing.
+
+- After speaking with seirs and Riley I was advised to convert the styled components to standard css and jsx and to put the responsive landing as a strecth goal.
+
+***
+
 #### Day 1 - Date: 02/05/2024
 
 ##### Tasks/Issues:
@@ -9,9 +65,11 @@
 - We are creating a dashboard specific card; I will edit the dashboard css accordingly to work seamlessly with the new cards.
 - I will also be creating a css file for the birds list page to properly space and center the cards.
 ##### Blockers:
-- None. 
+- None.
 
 ***
+### Week 17
+
 #### Day 4 - Date: 02/01/2024
 
 ##### Tasks/Issues:
