@@ -4,19 +4,20 @@
 
 ##### Tasks/Issues:
 
--
+-   Submit final read me and merge to main
+-   Final manual testing for bugs/errors
 
 ##### Progress:
 
--
+-   Submitting final journal entry
 
 ##### Next Steps:
 
--
+-   Review with instructor
 
 ##### Blockers:
 
--
+-   None
 
 ---
 
@@ -28,7 +29,7 @@
 
 ##### Progress:
 
--
+-   Fully rebuilt docker volume, images, containers with a successfully
 
 ##### Next Steps:
 
@@ -214,7 +215,7 @@ Week 15
 
 ##### Tasks/Issues:
 
--   Finish Backed Merges
+-   (Team) Finish Backend Merges
 
 ##### Progress:
 
@@ -323,7 +324,7 @@ Week 15
 
 ##### Tasks/Issues:
 
--   Mob programmed getting vite to work and started
+-   (Team) getting vite to work and started
     login component
 
 ##### Progress:
@@ -363,7 +364,7 @@ Week 15
 
 ##### Tasks/Issues:
 
--   Created GIT Workflow
+-   (Team) Created GIT Workflow
 
 ##### Progress:
 
