@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { Modal } from 'react-bootstrap'
 
-import SightingForm from './SightingForm'
+import SightingForm from '../SightingForm'
 
-function BirdsListAccordion(props) {
-    const bird = props.info.bird
+function Accordion(props) {
     const [sightingInfoUpdate, setSightingInfoUpdate] = useState(false)
     const [sightingInfoDelete, setSightingInfoDelete] = useState(false)
 
@@ -13,17 +12,10 @@ function BirdsListAccordion(props) {
         sightingInfoDelete ? setSightingInfoDelete(false) : 0
     }
 
-    const sortByDate = (sightings) =>
-        sightings.sort(({ date: a }, { date: b }) =>
-            a < b ? 1 : a > b ? -1 : 0
-        )
-
-    const sortedSightings = sortByDate([...props.info.sightings])
-
     return (
         <>
             <div className="accordion" id="accordion">
-                {sortedSightings.map((sighting) => {
+                {props.info.map((sighting) => {
                     return (
                         <div className="accordion-item" key={sighting.id}>
                             <h2 className="accordion-header">
@@ -35,7 +27,7 @@ function BirdsListAccordion(props) {
                                     aria-expanded="true"
                                     aria-controls={'item' + sighting.id}
                                 >
-                                    {sighting.date}, {sighting.location}
+                                    {sighting.date}, {sighting.bird.common_name}
                                 </button>
                             </h2>
                             <div
@@ -50,11 +42,11 @@ function BirdsListAccordion(props) {
                                                 sighting.image &&
                                                 sighting.image.length
                                                     ? sighting.image
-                                                    : bird.image
+                                                    : sighting.bird.image
                                             }
                                             className="card-img-top"
                                             loading="lazy"
-                                            alt={bird.common_name}
+                                            alt={sighting.bird.common_name}
                                             style={{
                                                 objectFit: 'contain',
                                                 height: '10rem',
@@ -63,6 +55,10 @@ function BirdsListAccordion(props) {
                                     </div>
                                     <div className="col --bs-body-bg">
                                         <ul className="list-group">
+                                            <li className="list-group-item">
+                                                Location:{' '}
+                                                {sighting.bird.sci_name}
+                                            </li>
                                             <li className="list-group-item">
                                                 Location: {sighting.location}
                                             </li>
@@ -79,8 +75,8 @@ function BirdsListAccordion(props) {
                                     </div>
                                     <div className="col --bs-body-bg">
                                         <button
-                                            className="btn px-1 py-1 rounded btn-primary"
                                             type="button"
+                                            className="btn px-1 py-1 rounded btn-primary"
                                             onClick={() =>
                                                 setSightingInfoUpdate(sighting)
                                             }
@@ -88,8 +84,8 @@ function BirdsListAccordion(props) {
                                             Update Sighting
                                         </button>
                                         <button
-                                            className="btn btn-danger rounded px-1 py-1 mx-2"
                                             type="button"
+                                            className="btn btn-danger rounded px-1 py-1 mx-2"
                                             onClick={() =>
                                                 setSightingInfoDelete(sighting)
                                             }
@@ -103,6 +99,8 @@ function BirdsListAccordion(props) {
                     )
                 })}
             </div>
+
+            {/* Update Modal */}
             <Modal
                 size="md"
                 show={sightingInfoUpdate}
@@ -113,18 +111,23 @@ function BirdsListAccordion(props) {
             >
                 <Modal.Header closeButton>
                     <Modal.Title id="example-modal-sizes-title-sm">
-                        Update {bird && (bird.common_name || '')} sighting
+                        Update{' '}
+                        {sightingInfoUpdate.bird &&
+                            (sightingInfoUpdate.bird.common_name || '')}{' '}
+                        sighting
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                     <SightingForm
                         action="update"
                         sightingInfo={sightingInfoUpdate}
-                        birdInfo={bird}
+                        birdInfo={sightingInfoUpdate.bird}
                         toggle={toggleEditSighting}
                     />
                 </Modal.Body>
             </Modal>
+            
+            {/* Delete Modal */}
             <Modal
                 size="md"
                 show={sightingInfoDelete}
@@ -135,14 +138,17 @@ function BirdsListAccordion(props) {
             >
                 <Modal.Header closeButton>
                     <Modal.Title id="example-modal-sizes-title-sm">
-                        Delete {bird && (bird.common_name || '')} sighting
+                        Delete{' '}
+                        {sightingInfoDelete.bird &&
+                            (sightingInfoDelete.bird.common_name || '')}{' '}
+                        sighting
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                     <SightingForm
                         action="delete"
                         sightingInfo={sightingInfoDelete}
-                        birdInfo={bird}
+                        birdInfo={sightingInfoDelete.bird}
                         toggle={toggleEditSighting}
                     />
                 </Modal.Body>
@@ -151,4 +157,4 @@ function BirdsListAccordion(props) {
     )
 }
 
-export default BirdsListAccordion
+export default Accordion

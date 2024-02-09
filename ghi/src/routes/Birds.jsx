@@ -1,65 +1,18 @@
 import { useState, useEffect } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
-import ReactPaginate from 'react-paginate'
+import { useSelector } from 'react-redux'
 import Card from '../Components/Card'
-import BirdsListAccordion from '../Components/BirdsListAccordion'
+import BirdsListAccordion from '../Components/birds/Accordion'
 import { useGetBirdsQuery } from '../Components/api/birddexApi'
 import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
-import { setListInitialState } from '../Components/listPosition/listPositionSlice'
-import { setSelectedInitialState } from '../Components/selectedCard/selectedCardSlice'
-
-function Rows({ currentRows }) {
-    return <>{currentRows && currentRows.map((row) => row)}</>
-}
-
-function PaginatedRows({ rowsPerPage, rows, currentPage, setCurrentPage }) {
-    const [rowOffset, setRowOffset] = useState(0)
-
-    const endOffset = rowOffset + rowsPerPage
-    const currentRows = rows.slice(rowOffset, endOffset)
-
-    const dispatch = useDispatch()
-
-    const handlePageChange = (event) => {
-        const newOffset = (event.selected * rowsPerPage) % rows.length
-        setRowOffset(newOffset)
-        // Close the list and unselect cards
-        dispatch(setListInitialState())
-        dispatch(setSelectedInitialState())
-        setCurrentPage(event.selected)
-    }
-
-    return (
-        <>
-            <Rows currentRows={currentRows} />
-            <div className={'d-flex justify-content-center py-5'}>
-                <ReactPaginate
-                    pageCount={Math.ceil(rows.length / rowsPerPage)}
-                    pageRangeDisplayed={5}
-                    marginPagesDisplayed={1}
-                    onPageChange={handlePageChange}
-                    forcePage={currentPage}
-                    containerClassName={'pagination'}
-                    activeClassName={'active'}
-                    pageClassName={'page-item'}
-                    pageLinkClassName={'page-link'}
-                    previousClassName={'page-item'}
-                    previousLinkClassName={'page-link'}
-                    nextClassName={'page-item'}
-                    nextLinkClassName={'page-link'}
-                    breakClassName={'page-item'}
-                    breakLinkClassName={'page-link'}
-                />
-            </div>
-        </>
-    )
-}
+import PaginatedRows from '../Components/birds/PaginatedRows'
 
 function BirdsPage() {
     // holds any active error message
     const [err, setErr] = useState(null)
     // tracks the current pagination state
     const [currentPage, setCurrentPage] = useState(0)
+    // tracks the current order state
+    const [orderSelection, setOrderSelection] = useState('most-order')
     // fetch Birds list
     const {
         data: birds,
@@ -87,7 +40,7 @@ function BirdsPage() {
     }
 
     // filters the birds list
-    let filteredBirds = birds.filter((bird) => {
+    const filteredBirds = birds.filter((bird) => {
         let keep = true
         if (filterSightings) keep = keep && bird.sightings.length > 0
         if (filterSearch)
@@ -101,31 +54,82 @@ function BirdsPage() {
                         .includes(filterSearch.toLowerCase()))
         return keep
     })
+    // orders the birds list
+    if (filteredBirds && filteredBirds.length > 0) {
+        switch (orderSelection) {
+            case 'date-order':
+                filteredBirds.sort(({ sightings: a }, { sightings: b }) => {
+                    let dateA = "0000-00-00"
+                    let dateB = "0000-00-00"
+                    for (const sighting of a) {
+                        if (sighting.date > dateA) {
+                            dateA = sighting.date
+                        }
+                    }
+                    for (const sighting of b) {
+                        if (sighting.date > dateB) {
+                            dateB = sighting.date
+                        }
+                    }
+                    return dateA < dateB ? 1 : dateA > dateB ? -1 : 0
+                })
+                break
+            case 'most-order':
+                filteredBirds.sort(({ sightings: a }, { sightings: b }) =>
+                    a.length < b.length ? 1 : a.length > b.length ? -1 : 0
+                )
+                break
+            case 'least-order':
+                filteredBirds.sort(({ sightings: a }, { sightings: b }) =>
+                    a.length < b.length ? -1 : a.length > b.length ? 1 : 0
+                )
+                break
+            case 'common-order':
+                filteredBirds.sort((a, b) =>
+                    a.common_name
+                        .toLowerCase()
+                        .localeCompare(b.common_name.toLowerCase())
+                )
+                break
+            case 'sci-order':
+                filteredBirds.sort((a, b) =>
+                    a.sci_name
+                        .toLowerCase()
+                        .localeCompare(b.sci_name.toLowerCase())
+                )
+                break
+        }
+    }
 
-    // functions to  the filter state changes
+    // functions to handle the filter state changes
     const filterSightingsToggle = () => {
         setFilterSightings(!filterSightings)
         setCurrentPage(0)
     }
 
-    function filterSearchChange(event) {
+    const filterSearchChange = (event) => {
         setFilterSearch(event.target.value)
         setCurrentPage(0)
     }
 
+    const handleOrderSelect = (e) => {
+        setOrderSelection(e.target.value)
+        setCurrentPage(0)
+    }
+
     // builds the rows of cards
-    const rowBuilder = (birds, cardIndex, row) => {
+    const rowBuilder = (filteredBirds, cardIndex, row) => {
         const newRow = []
         // create a card box for each place in the row,
         // and exit when the row length = rowModulus
         do {
-            // if there are more birds, create a card, else add an empty box
-            if (cardIndex < birds.length) {
+            // if there are more filteredBirds, create a card, else add an empty box
+            if (cardIndex < filteredBirds.length) {
                 newRow.push(
                     <Card
-                        key={birds[cardIndex].id}
+                        key={filteredBirds[cardIndex].id}
                         rowNum={row}
-                        info={birds[cardIndex]}
+                        info={filteredBirds[cardIndex]}
                     />
                 )
             } else {
@@ -191,6 +195,31 @@ function BirdsPage() {
                 onChange={filterSearchChange}
                 className="search-bar"
             />
+            <select
+                onChange={handleOrderSelect}
+                value={orderSelection}
+                required
+                id="order"
+                name="order"
+                className="m-1 p-1"
+            >
+                Order By:
+                <option value="most-order" key="most-order">
+                    # sightings - Descending
+                </option>
+                <option value="least-order" key="least-order">
+                    # sightings - Ascending
+                </option>
+                <option value="date-order" key="date-order">
+                    Recent sighting
+                </option>
+                <option value="common-order" key="common-order">
+                    Common Name - A-Z
+                </option>
+                <option value="sci-order" key="sci-order">
+                    Scientific Name - A-Z
+                </option>
+            </select>
 
             <p>Results: {filteredBirds.length} birds</p>
             {err ? (

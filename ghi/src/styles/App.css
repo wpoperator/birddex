@@ -42,6 +42,10 @@ h1 {
     margin-bottom: 3rem;
 }
 
+#sightings-box {
+    min-height: 80vh;
+}
+
 @media only screen and (max-width: 600px) {
     #hero {
         object-fit: cover;
