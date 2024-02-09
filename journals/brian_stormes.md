@@ -1,5 +1,5 @@
 
-#### Day 5 - Date: 01/26/2024
+#### Day 5 - Date: 02/9/2024
 
 ##### Tasks/Issues:
 - Responsive Landing
@@ -11,7 +11,7 @@
 - I was trying to edit the existing code but I found it more fruitfull to start over.
 
 ***
-#### Day 4 - Date: 01/25/2024
+#### Day 4 - Date: 02/8/2024
 
 ##### Tasks/Issues:
 - Edit users.py and geocode error handling to ensure its in accordance with pydantic.
@@ -25,7 +25,7 @@
 - None
 
 ***
-#### Day 3 - Date: 01/24/2024
+#### Day 3 - Date: 02/7/2024
 
 ##### Tasks/Issues:
 - Assist team in deployment.
@@ -40,7 +40,7 @@
 
 ***
 
-#### Day 2 - Date: 01/23/2024
+#### Day 2 - Date: 02/6/2024
 
 ##### Tasks/Issues:
 - Responsive Landing
