@@ -7,6 +7,7 @@ import {
     useUpdateSightingMutation,
     useDeleteSightingMutation,
 } from '../Components/api/birddexApi.js'
+import { setSelectedCard } from './selectedCard/selectedCardSlice.js'
 
 function SightingForm({
     action = '',
@@ -72,6 +73,7 @@ function SightingForm({
         toggle()
         // Closes the accordion so the list can update
         dispatch(setListPosition(-1))
+        dispatch(setSelectedCard(-1))
     }
 
     // updates form data state

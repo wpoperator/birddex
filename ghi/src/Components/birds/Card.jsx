@@ -1,20 +1,19 @@
 import { useState } from 'react'
 import { Modal } from 'react-bootstrap'
 import Button from 'react-bootstrap/Button'
-import { useGetTokenQuery } from './api/birddexApi'
+import { useGetTokenQuery } from '../api/birddexApi'
 import { useSelector, useDispatch } from 'react-redux'
-import { setSelectedCard } from './selectedCard/selectedCardSlice'
-import { setListPosition, setListItems } from './listPosition/listPositionSlice'
-import SightingForm from './SightingForm'
-import '../styles/Card.css'
-
+import { setSelectedCard } from '../selectedCard/selectedCardSlice'
+import {
+    setListPosition,
+    setListItems,
+} from '../listPosition/listPositionSlice'
+import SightingForm from '../SightingForm'
+import '../../styles/Card.css'
 
 function Card(props) {
     // get the user token
-    const {
-        data: token,
-        isLoading: tokenLoading,
-    } = useGetTokenQuery()
+    const { data: token, isLoading: tokenLoading } = useGetTokenQuery()
     // visibility state of the add sighting modal
     const [addSighting, setAddSighting] = useState(false)
     // the currently selected card state
@@ -67,6 +66,7 @@ function Card(props) {
     const toggle = () => {
         setAddSighting(!addSighting)
     }
+
     return (
         <>
             <div
@@ -81,7 +81,7 @@ function Card(props) {
                     <div className="card-background">
                         <div className="image-container">
                             <img
-                                src={props.info.image}
+                                src={props.info.image + '?w=225'}
                                 className="card-img-top"
                                 loading="lazy"
                                 alt={props.info.common_name}
@@ -99,7 +99,7 @@ function Card(props) {
                             <div>
                                 <ul className="list-group list-group-flush">
                                     <li className="list-group-item">
-                                        <strong>Latin: </strong>
+                                        <strong>Scientific Name: </strong>
                                         {props.info.sci_name}
                                     </li>
                                     <li className="list-group-item">
@@ -167,4 +167,4 @@ function Card(props) {
     )
 }
 
-export default Card;
+export default Card

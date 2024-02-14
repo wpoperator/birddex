@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Modal } from 'react-bootstrap'
 
-import SightingForm from './SightingForm'
+import SightingForm from '../SightingForm'
 
 function Accordion(props) {
     const [sightingInfoUpdate, setSightingInfoUpdate] = useState(false)
@@ -12,17 +12,10 @@ function Accordion(props) {
         sightingInfoDelete ? setSightingInfoDelete(false) : 0
     }
 
-    const sortByDate = (sightings) =>
-        sightings.sort(({ date: a }, { date: b }) =>
-            a < b ? 1 : a > b ? -1 : 0
-        )
-
-    const sortedSightings = sortByDate([...props.info])
-
     return (
         <>
             <div className="accordion" id="accordion">
-                {sortedSightings.map((sighting) => {
+                {props.info.map((sighting) => {
                     return (
                         <div className="accordion-item" key={sighting.id}>
                             <h2 className="accordion-header">
@@ -48,8 +41,9 @@ function Accordion(props) {
                                             src={
                                                 sighting.image &&
                                                 sighting.image.length
-                                                    ? sighting.image
-                                                    : sighting.bird.image
+                                                    ? sighting.image + '?w=225'
+                                                    : sighting.bird.image +
+                                                      '?w=225'
                                             }
                                             className="card-img-top"
                                             loading="lazy"
@@ -62,6 +56,10 @@ function Accordion(props) {
                                     </div>
                                     <div className="col --bs-body-bg">
                                         <ul className="list-group">
+                                            <li className="list-group-item">
+                                                Location:{' '}
+                                                {sighting.bird.sci_name}
+                                            </li>
                                             <li className="list-group-item">
                                                 Location: {sighting.location}
                                             </li>
@@ -103,6 +101,7 @@ function Accordion(props) {
                     )
                 })}
             </div>
+
             {/* Update Modal */}
             <Modal
                 size="md"
@@ -129,6 +128,7 @@ function Accordion(props) {
                     />
                 </Modal.Body>
             </Modal>
+
             {/* Delete Modal */}
             <Modal
                 size="md"
