@@ -22,19 +22,18 @@
 .card-container-selected {
     background-image: radial-gradient(
         circle,
-        #ffffff,
-        #fffdff,
-        #fffafa,
-        #fff8f1,
-        #fff9ea,
-        #fffadb,
-        #fffccc,
-        #fdfebe,
-        #feffa2,
-        #feff84,
-        #ffff63,
-        #ffff39
-    );
+        #998b00,
+        #ab9f00,
+        #bcb400,
+        #cdca00,
+        #dee000,
+        #dfe100,
+        #dfe100,
+        #e0e200,
+        #d0cd00,
+        #c0b800,
+        #b0a400,
+        #9f9100);
 }
 
 .card {
