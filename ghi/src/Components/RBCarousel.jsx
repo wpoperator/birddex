@@ -25,7 +25,7 @@ function RBCarousel(props) {
                         <img
                             src={bird.image}
                             alt={`Bird ${index + 1}`}
-                            className="w-100 h-100 object-fit-cover object-position-center"
+                            className="w-100 h-100 object-fit-cover object-position-center shadow p-2"
                         />
                         <div
                             className="overlay position-absolute top-0 start-0 w-100 h-100"

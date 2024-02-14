@@ -79,16 +79,17 @@ function Accordion(props) {
                                     <div className="col --bs-body-bg">
                                         <button
                                             type="button"
-                                            className="btn px-1 py-1 rounded btn-primary"
-                                            onClick={() =>
+                                            style={{ marginTop: '.3125rem', marginBottom: '.3125rem'}}
+                                            className="btn btn-success px-1 py-1
+                                            custom mx-2" onClick=
+                                            {() =>
                                                 setSightingInfoUpdate(sighting)
                                             }
-                                        >
-                                            Update Sighting
+                                            > Update Sighting
                                         </button>
                                         <button
                                             type="button"
-                                            className="btn btn-danger rounded px-1 py-1 mx-2"
+                                            className="btn btn-outline-danger px-1 py-1 custom mx-2"
                                             onClick={() =>
                                                 setSightingInfoDelete(sighting)
                                             }

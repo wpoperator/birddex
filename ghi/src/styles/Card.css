@@ -100,15 +100,21 @@
     padding: 0;
 }
 
+.custom {
+    width: 8.125rem;
+    border-radius: .85rem;
+}
 .btn {
     padding: 0rem;
 }
+
 .btn:focus {
     outline: none;
     background-color: none;
     border-color: none;
     box-shadow: none;
 }
+
 .btn-primary:focus {
     outline: none;
     background-color: none;

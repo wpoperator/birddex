@@ -4,9 +4,10 @@ export const CenteredContainer = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: transparent
 `
 export const Container = styled.div`
-    background-color: #fff;
+    background-color: transparent;
     border-radius: 10px;
     overflow: hidden;
     width: 678px;
@@ -60,7 +61,7 @@ export const Title = styled.h1`
 `
 
 export const Input = styled.input`
-    background-color: #eee;
+    background-color: #e5dad1;
     border: none;
     padding: 12px 15px;
     margin: 8px 0;
@@ -68,8 +69,8 @@ export const Input = styled.input`
 `
 
 export const Button = styled.button`
-    border-radius: 20px;
-    border: 1px solid #339966;
+    border-radius: 20px 20px 50px 50px;
+    border: 2px solid #339966;
     background-color: #339966;
     color: #ffffff;
     font-size: 12px;
@@ -86,8 +87,9 @@ export const Button = styled.button`
     }
 `
 export const GhostButton = styled(Button)`
-    background-color: transparent;
-    border-color: #ffffff;
+    color: #000000;
+    background-color: #e5dad1;
+    border-color: #e5dad1;
 `
 
 export const Anchor = styled.a`

@@ -15,3 +15,14 @@ code {
 .bg-image {
     background-image: url("/feather-background.png");
 }
+
+.page-item.active .page-link {
+    z-index: 3;
+    color: #fff;
+    background-color: #010101;
+    border-color: #000000;
+}
+
+.page-link {
+  color:black
+}
