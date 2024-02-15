@@ -5,8 +5,13 @@ import BirdsListAccordion from '../Components/birds/Accordion'
 import { useGetBirdsQuery } from '../Components/api/birddexApi'
 import useWindowDimensions from '../Components/windowDimensions/windowDimensions'
 import PaginatedRows from '../Components/birds/PaginatedRows'
+import {useDispatch} from 'react-redux'
+import { setListInitialState } from '../Components/listPosition/listPositionSlice'
+import { setSelectedCard } from '../Components/selectedCard/selectedCardSlice'
+
 
 function BirdsPage() {
+    const dispatch = useDispatch()
     // holds any active error message
     const [err, setErr] = useState(null)
     // tracks the current pagination state
@@ -26,6 +31,7 @@ function BirdsPage() {
     // tracks the state of the filters
     const [filterSightings, setFilterSightings] = useState(false)
     const [filterSearch, setFilterSearch] = useState('')
+
 
     // Check for fetching errors
     useEffect(() => {
@@ -104,17 +110,23 @@ function BirdsPage() {
     // functions to handle the filter state changes
     const filterSightingsToggle = () => {
         setFilterSightings(!filterSightings)
+        dispatch(setListInitialState())
+        dispatch(setSelectedCard())
         setCurrentPage(0)
     }
 
     const filterSearchChange = (event) => {
         setFilterSearch(event.target.value)
         setCurrentPage(0)
+        dispatch(setListInitialState())
+        dispatch(setSelectedCard())
     }
 
     const handleOrderSelect = (e) => {
         setOrderSelection(e.target.value)
         setCurrentPage(0)
+        dispatch(setListInitialState())
+        dispatch(setSelectedCard())
     }
 
     // builds the rows of cards
@@ -155,7 +167,7 @@ function BirdsPage() {
                         </>
                     )}
                 </div>
-            </div>,
+            </div>
         ]
     }
 
