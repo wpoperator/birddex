@@ -192,7 +192,7 @@ function BirdsPage() {
                 <h1>Birds List</h1>
             </div>
             <button
-                onClick={() => filterSightingsToggle}
+                onClick={() => filterSightingsToggle()}
                 className={
                     filterSightings
                         ? 'btn btn-primary px-2 py-2 me-2'
