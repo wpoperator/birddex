@@ -166,7 +166,7 @@ function Landing() {
                                 value={userInfo.password}
                                 onChange={handleChange}
                             />
-                            <Components.Button>Sigin In</Components.Button>
+                            <Components.Button>Sign In</Components.Button>
                         </Components.Form>
                     </Components.SignInContainer>
 
